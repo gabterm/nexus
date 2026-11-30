@@ -63,6 +63,7 @@ function createWindow() {
     minWidth: 1100,
     minHeight: 700,
     backgroundColor: '#05080d',
+    icon: path.join(__dirname, '..', 'build', 'icons', '256x256.png'), // barra de tarefas e Alt+Tab
     autoHideMenuBar: true,
     show: false,
     title: 'NEXUS',

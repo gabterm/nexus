@@ -238,6 +238,7 @@ sudo bash scripts/apparmor-dev.sh            # para desfazer: sudo bash scripts/
 | `npm run dist` | Gera o AppImage e o `.deb` em `dist/` |
 | `npm run screenshots` | Regera as capturas do README (modo demo) |
 | `npm run demo` | Grava a demo animada (`docs/demo.webp` e `docs/demo.gif`) |
+| `npm run icons` | Gera o ícone do app a partir de `build/icon.svg` e `build/icon-small.svg` em `build/icons/` |
 
 ## Atalhos
 

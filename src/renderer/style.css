@@ -181,21 +181,28 @@ body::after {
 }
 .intro.on { opacity: 1; }
 
-/* 2. ícone traçado à mão: moldura, cantos, ❯ e _ (pathLength 100 deixa todos iguais) */
-.intro-mark { width: 124px; height: 96px; overflow: visible; }
+/* 2. o ícone traçado à mão: anel em 3 arcos, arcos finos, régua de ticks, ❯ e _ (pathLength 100 deixa todos iguais;
+   medidas no viewBox de 512 do build/icon.svg) */
+.intro-mark { width: 132px; height: 132px; overflow: visible; }
 .intro-mark .draw {
   fill: none;
   stroke: rgb(var(--rgb));
-  stroke-width: 3;
+  stroke-width: 14;
   stroke-linecap: square;
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
   filter: drop-shadow(0 0 4px rgba(var(--rgb), 0.6));
 }
 .intro-mark .corner, .intro-mark .chevron { stroke: rgb(var(--accent-rgb)); filter: drop-shadow(0 0 5px rgba(var(--accent-rgb), 0.8)); }
-.intro-mark .chevron { stroke-width: 6; }
-.intro-mark .cursor { stroke-width: 6; }
+.intro-mark .chevron { stroke-width: 22; }
+.intro-mark .cursor { stroke-width: 20; }
+.intro-mark .corner { stroke-width: 7; }
+.intro-mark .ticks { stroke-width: 3; stroke-dasharray: none; stroke-dashoffset: 0; opacity: 0; stroke: rgba(var(--rgb), 0.55); }
 .intro.on .draw { animation: draw 0.6s ease-out forwards; }
+.intro.on .f2 { animation-delay: 0.08s; }
+.intro.on .f3 { animation-delay: 0.16s; }
+.intro.on .ticks { animation: ticks-in 0.4s ease-out 0.3s forwards; }
+@keyframes ticks-in { to { opacity: 1; } }
 .intro.on .corner { animation-delay: 0.15s; }
 .intro.on .c2 { animation-delay: 0.25s; }
 .intro.on .chevron { animation-delay: 0.35s; }

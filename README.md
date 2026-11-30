@@ -237,6 +237,7 @@ sudo bash scripts/apparmor-dev.sh            # undo: sudo bash scripts/apparmor-
 | `npm run dist` | Builds the AppImage and `.deb` into `dist/` |
 | `npm run screenshots` | Regenerates the README screenshots (demo mode) |
 | `npm run demo` | Records the animated demo (`docs/demo.webp` and `docs/demo.gif`) |
+| `npm run icons` | Renders the app icon from `build/icon.svg` and `build/icon-small.svg` into `build/icons/` |
 
 ## Shortcuts
 

@@ -3,6 +3,7 @@
   "version": "0.2.0",
   "description": "A sci-fi terminal for Linux with live system panels",
   "main": "src/main.js",
+  "desktopName": "nexus.desktop",
   "private": true,
   "scripts": {
     "start": "electron .",
@@ -10,6 +11,7 @@
     "screenshots": "bash scripts/screenshots.sh",
     "dist": "electron-builder --linux AppImage deb",
     "demo": "bash scripts/demo.sh",
+    "icons": "electron scripts/icons.js",
     "promo": "bash scripts/promo.sh"
   },
   "license": "MIT",
@@ -45,6 +47,7 @@
     },
     "files": [
       "src/**",
+      "build/icons/256x256.png",
       "package.json"
     ],
     "linux": {
@@ -53,7 +56,7 @@
         "deb"
       ],
       "category": "System",
-      "icon": "build/icon.png",
+      "icon": "build/icons",
       "executableName": "nexus",
       "synopsis": "Sci-fi terminal with live system panels",
       "maintainer": "gabterm <86240279+gabterm@users.noreply.github.com>"
