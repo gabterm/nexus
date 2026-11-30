@@ -56,20 +56,20 @@ function hexDump(buf) {
 }
 
 async function readForView(dir, name) {
-  if (!validName(name)) return { error: 'nome inválido' };
+  if (!validName(name)) return { error: 'invalid name' };
   const file = path.join(dir, name);
   let st;
   try {
     st = await fs.stat(file);
   } catch (err) {
-    return { error: err.code === 'EACCES' ? 'sem permissão' : 'arquivo não encontrado' };
+    return { error: err.code === 'EACCES' ? 'permission denied' : 'file not found' };
   }
-  if (!st.isFile()) return { error: 'não é um arquivo comum' };
+  if (!st.isFile()) return { error: 'not a regular file' };
   const base = { name, size: st.size, mtime: st.mtimeMs };
   const ext = path.extname(name).slice(1).toLowerCase();
   try {
     if (IMAGES[ext]) {
-      if (st.size > IMAGE_MAX) return { ...base, error: 'imagem grande demais para mostrar (máx. 10 MB)' };
+      if (st.size > IMAGE_MAX) return { ...base, error: 'image too large to show (max. 10 MB)' };
       const buf = await fs.readFile(file);
       return { ...base, kind: 'image', data: `data:${IMAGES[ext]};base64,${buf.toString('base64')}` };
     }
@@ -78,7 +78,7 @@ async function readForView(dir, name) {
     if (looksBinary(buf)) return { ...base, kind: 'binary', text: hexDump(buf.subarray(0, HEX_BYTES)) };
     return { ...base, kind: 'text', text: buf.toString('utf8'), truncated: st.size > TEXT_MAX };
   } catch (err) {
-    return { ...base, error: err.code === 'EACCES' ? 'sem permissão' : 'não deu para ler o arquivo' };
+    return { ...base, error: err.code === 'EACCES' ? 'permission denied' : "couldn't read the file" };
   }
 }
 

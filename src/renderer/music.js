@@ -37,7 +37,7 @@
   });
   $('music-forget').addEventListener('click', () => {
     api.forget()
-      .then(() => window.NexusToast?.('ok', 'Música', 'Você saiu da conta do YouTube Music.'))
+      .then(() => window.NexusToast?.('ok', 'Music', 'You signed out of YouTube Music.'))
       .catch((err) => console.error('[nexus] sair da conta:', err));
     frame.show(false);
   });
@@ -69,7 +69,7 @@
     $('np-time').textContent = dur > 0 ? `${clock(p)} / ${clock(dur)}` : '';
     seek.setAttribute('aria-valuemax', String(Math.round(dur)));
     seek.setAttribute('aria-valuenow', String(Math.round(p)));
-    seek.setAttribute('aria-valuetext', dur > 0 ? `${clock(p)} de ${clock(dur)}` : 'sem duração');
+    seek.setAttribute('aria-valuetext', dur > 0 ? `${clock(p)} of ${clock(dur)}` : 'no duration');
     if (preview !== undefined) $('np-time').textContent = `→ ${clock(preview)} / ${clock(dur)}`;
   }
   function jump(f) {
@@ -128,13 +128,13 @@
       frame.setHasPage(false);
       np.hidden = true;
       lastTitle = '';
-      status.textContent = 'Desligado';
+      status.textContent = 'Off';
       return;
     }
     frame.setHasPage(true);
     if (s.error) {
-      if (status.textContent !== `Erro: ${s.error}`) sound.play('error');
-      status.textContent = `Erro: ${s.error}`;
+      if (status.textContent !== `Error: ${s.error}`) sound.play('error');
+      status.textContent = `Error: ${s.error}`;
     }
     else if (s.title) status.textContent = `${s.playing ? '▶' : '❚❚'} ${s.title}${s.artist ? ` · ${s.artist}` : ''}`;
     else status.textContent = 'YouTube Music';
@@ -153,9 +153,9 @@
     $('np-artist').textContent = [s.artist, s.album].filter(Boolean).join(' · ');
     disco.art(s.art);
     np.classList.toggle('playing', s.playing);
-    $('np-state').textContent = s.playing ? 'Tocando agora' : 'Pausado';
+    $('np-state').textContent = s.playing ? 'Now playing' : 'Paused';
     $('np-toggle').textContent = s.playing ? '❚❚' : '▶';
-    $('np-toggle').setAttribute('aria-label', s.playing ? 'Pausar' : 'Tocar');
+    $('np-toggle').setAttribute('aria-label', s.playing ? 'Pause' : 'Play');
     dur = s.dur > 0 ? s.dur : 0;
     if (!dragging && Date.now() >= holdUntil) {
       pos = s.pos > 0 ? s.pos : 0;

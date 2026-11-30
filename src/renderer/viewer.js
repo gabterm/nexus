@@ -28,7 +28,7 @@
     while (v >= 1024 && i < u.length - 1) { v /= 1024; i++; }
     return `${v.toFixed(v >= 100 || i === 0 ? 0 : 1)} ${u[i]}`;
   };
-  const when = (ms) => new Date(ms).toLocaleString('pt-BR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const when = (ms) => new Date(ms).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
   const shellQuote = (s) => `'${s.replace(/'/g, "'\\''")}'`;
 
   function paintWrap() {
@@ -73,11 +73,11 @@
     frame.setHasPage(r.kind === 'pdf');
     if (r.error) {
       message(r.error);
-      status.textContent = r.size !== undefined ? `${size(r.size)} · ${when(r.mtime)}` : 'Erro';
+      status.textContent = r.size !== undefined ? `${size(r.size)} · ${when(r.mtime)}` : 'Error';
       sound.play('error');
       return;
     }
-    const meta = `${size(r.size)} · modificado ${when(r.mtime)}`;
+    const meta = `${size(r.size)} · modified ${when(r.mtime)}`;
     if (r.kind === 'pdf') {
       body.replaceChildren();
       status.textContent = `PDF · ${meta}`;
@@ -86,23 +86,23 @@
       img.className = 'viewer-img';
       img.alt = r.name;
       img.src = r.data;
-      img.addEventListener('load', () => { status.textContent = `imagem · ${img.naturalWidth}×${img.naturalHeight} · ${meta}`; });
-      img.addEventListener('error', () => message('não deu para mostrar esta imagem'));
+      img.addEventListener('load', () => { status.textContent = `image · ${img.naturalWidth}×${img.naturalHeight} · ${meta}`; });
+      img.addEventListener('error', () => message("couldn't show this image"));
       const box = document.createElement('div');
       box.className = 'viewer-imgbox';
       box.append(img);
       body.replaceChildren(box);
-      status.textContent = `imagem · ${meta}`;
+      status.textContent = `image · ${meta}`;
     } else if (r.kind === 'binary') {
       const pre = document.createElement('pre');
       pre.className = 'viewer-hex';
       pre.textContent = r.text;
       body.replaceChildren(pre);
-      status.textContent = `binário · mostrando o começo em hexadecimal · ${meta}`;
+      status.textContent = `binary · showing the start in hex · ${meta}`;
     } else {
       const n = renderText(r.text || '');
-      const cut = r.truncated || n > MAX_LINES ? ' · mostrando só o começo' : '';
-      status.textContent = `texto · ${n.toLocaleString('pt-BR')} linhas · ${meta}${cut}`;
+      const cut = r.truncated || n > MAX_LINES ? ' · showing only the start' : '';
+      status.textContent = `text · ${n.toLocaleString('en-US')} lines · ${meta}${cut}`;
     }
   }
 
@@ -110,13 +110,13 @@
     frame.show(true);
     frame.setHasPage(false);
     $('viewer-name').textContent = name;
-    message('Carregando…');
+    message('Loading…');
     status.textContent = '…';
     try {
       render(await window.nexus.readFile(name));
     } catch (err) {
       console.error('[nexus] visualizador:', err);
-      render({ name, error: 'não deu para ler o arquivo' });
+      render({ name, error: "couldn't read the file" });
     }
   }
 

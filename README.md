@@ -86,7 +86,7 @@ security and performance in mind.
   known ad networks and trackers and hides the usual ad slots; no extension or filter list download.
 
 **Music**
-- The **Música** button opens the official [YouTube Music](https://music.youtube.com) site in its own floating
+- The **Music** button opens the official [YouTube Music](https://music.youtube.com) site in its own floating
   window. Hide it and the music keeps playing.
 - A mini player in the files panel shows cover, track, artist and progress, with previous, play/pause and next.
 - No API key and no unofficial API: the mini player reads what the site publishes about the current track and
@@ -99,15 +99,16 @@ security and performance in mind.
 - HUD-style layout: thin rules instead of boxes, a dot-grid backdrop, an angled terminal tab and floating keys.
 - 8 themes with muted, monitor-like palettes: **Tron**, **Cyberpunk** and **Amber**, plus five two-tone themes in
   complementary colors (text and HUD in one, cores and frame in the other): **Arctic** (ice blue/orange), **Toxic**
-  (lime/violet), **Synthwave** (lilac/cyan), **Crimson** (red/teal) and **Imperial** (gold/royal blue). The **Tema**
+  (lime/violet), **Synthwave** (lilac/cyan), **Crimson** (red/teal) and **Imperial** (gold/royal blue). The **Theme**
   button opens a menu with a swatch of each; the terminal follows.
 - An opening sequence: the screen switches on like a CRT, the icon draws itself and the name decodes (any key skips it).
 - Synthesized UI sounds (no audio files), boot scan, theme glitch, CRT-style windows; all respect *reduce motion*,
-  and the **Som** button mutes them.
+  and the **Sound** button mutes them.
 - Alerts: panels turn red and a toast appears when CPU, temperature or memory hit the limit, or when the network
   drops.
 
-> The interface text is in Brazilian Portuguese for now. An English UI is on the [roadmap](#roadmap).
+> The interface is in English. The on-screen keyboard follows the Brazilian ABNT2 layout; other layouts are on the
+> [roadmap](#roadmap).
 
 ## Visual tour
 
@@ -232,7 +233,7 @@ sudo bash scripts/apparmor-dev.sh            # undo: sudo bash scripts/apparmor-
 - The mini browser is a separate, sandboxed view: no Node, no access to the app's bridge, in-memory session
   (cookies are gone when you quit), permissions and downloads denied, http/https only.
 - The music window is another sandboxed view with its own saved session (so you stay signed in), separate from the
-  mini browser and the app. It only navigates to YouTube and Google sign-in, and **Sair da conta** erases that
+  mini browser and the app. It only navigates to YouTube and Google sign-in, and **Sign out** erases that
   session.
 - Screenshots and the demo run in **demo mode** with fake user, host, network, processes, memory and files, in a
   temporary profile, so nothing of yours ends up in an image.
@@ -271,7 +272,8 @@ src/
 - [x] YouTube Music window with a mini player
 - [ ] File explorer: path bar, search, list view, sorting, hidden files, right-click menu
 - [ ] Customization: theme picker, more themes, color intensity, panel transparency
-- [ ] English interface and more keyboard layouts (US, ISO)
+- [x] English interface
+- [ ] More on-screen keyboard layouts (US, ISO)
 - [ ] Terminal tabs and splits
 - [ ] Process manager, sensors panel, notification center
 

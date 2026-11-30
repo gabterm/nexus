@@ -87,7 +87,7 @@ em segurança e desempenho.
   sem extensão nem download de lista de filtros.
 
 **Música**
-- O botão **Música** abre o site oficial do [YouTube Music](https://music.youtube.com) numa janela flutuante própria.
+- O botão **Music** abre o site oficial do [YouTube Music](https://music.youtube.com) numa janela flutuante própria.
   Esconda a janela e a música continua.
 - Um mini player no painel de arquivos mostra capa, faixa, artista e progresso, com anterior, tocar/pausar e próxima.
 - Sem chave de API e sem API não oficial: o mini player lê o que o site publica sobre a faixa atual e aperta os
@@ -100,13 +100,16 @@ em segurança e desempenho.
 - Visual de HUD: linhas finas no lugar de caixas, fundo com grade de pontos, aba angulada no terminal e teclas flutuantes.
 - 8 temas com paletas suaves, de monitor: **Tron**, **Cyberpunk** e **Âmbar**, mais cinco de duas cores complementares
   (texto e HUD numa, núcleos e moldura na outra): **Ártico** (azul-gelo/laranja), **Tóxico** (limão/violeta),
-  **Synthwave** (lilás/ciano), **Carmesim** (vermelho/turquesa) e **Imperial** (dourado/azul-royal). O botão **Tema**
+  **Synthwave** (lilás/ciano), **Carmesim** (vermelho/turquesa) e **Imperial** (dourado/azul-royal). O botão **Theme**
   abre um menu com uma amostra de cada; o terminal muda junto.
 - Abertura: a tela liga como um monitor CRT, o ícone se desenha e o nome é decodificado (qualquer tecla pula).
 - Sons sintetizados (sem arquivos de áudio), varredura no boot, falha de sinal ao trocar de tema e janelas estilo CRT;
-  tudo respeita *reduzir movimento* e o botão **Som** desliga.
+  tudo respeita *reduzir movimento* e o botão **Sound** desliga.
 - Alertas: o painel fica vermelho e aparece um aviso quando CPU, temperatura ou memória chegam ao limite, ou quando a
   rede cai.
+
+> A interface é em inglês. O teclado na tela segue o layout brasileiro ABNT2; outros layouts estão nos
+> [próximos passos](#próximos-passos).
 
 ## Tour visual
 
@@ -232,7 +235,7 @@ sudo bash scripts/apparmor-dev.sh            # para desfazer: sudo bash scripts/
 - O mini navegador é uma view separada e em sandbox: sem Node, sem acesso à ponte do app, sessão só em memória
   (cookies somem ao fechar), permissões e downloads negados, só http/https.
 - A janela de música é outra view em sandbox, com sessão salva própria (para você continuar logado), separada do mini
-  navegador e do app. Só navega no YouTube e no login do Google, e **Sair da conta** apaga essa sessão.
+  navegador e do app. Só navega no YouTube e no login do Google, e **Sign out** apaga essa sessão.
 - Capturas e a demo rodam em **modo demo**, com usuário, máquina, rede, processos, memória e arquivos fictícios, num
   perfil temporário: nada seu vai parar numa imagem.
 
@@ -270,7 +273,8 @@ src/
 - [x] Janela do YouTube Music com mini player
 - [ ] Explorador de arquivos: barra de caminho, busca, lista, ordenação, ocultos, menu de contexto
 - [ ] Personalização: seletor de temas, mais temas, intensidade das cores, transparência dos painéis
-- [ ] Interface em inglês e outros layouts de teclado (US, ISO)
+- [x] Interface em inglês
+- [ ] Outros layouts do teclado na tela (US, ISO)
 - [ ] Abas e divisão do terminal
 - [ ] Gerenciador de processos, painel de sensores, central de notificações
 

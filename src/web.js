@@ -125,7 +125,7 @@ function setupWeb(getWin) {
     ses.setPermissionCheckHandler(() => false);
     ses.on('will-download', (e) => {
       e.preventDefault();
-      emit({ error: 'downloads desativados no mini navegador' });
+      emit({ error: 'downloads are disabled in the mini browser' });
     });
     if (!adblockReady) { // a sessão é a mesma ao reabrir a view
       adblock.attachAdblock(ses, countBlocked);
@@ -201,7 +201,7 @@ function setupWeb(getWin) {
   ipcMain.on('web:open', (_e, input) => {
     const url = toURL(input);
     if (!url) {
-      emit({ error: 'endereço inválido (só http e https)' });
+      emit({ error: 'invalid address (http and https only)' });
       return;
     }
     ensureView()?.webContents.loadURL(url).catch(() => {}); // erro chega pelo did-fail-load

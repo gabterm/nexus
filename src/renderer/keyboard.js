@@ -5,7 +5,7 @@
   const ROWS = [
     [['Escape', 'Esc', '', 'w15', '\x1b'], ['Backquote', "'", '"'], ['Digit1', '1', '!'], ['Digit2', '2', '@'], ['Digit3', '3', '#'],
       ['Digit4', '4', '$'], ['Digit5', '5', '%'], ['Digit6', '6', '¨'], ['Digit7', '7', '&'], ['Digit8', '8', '*'],
-      ['Digit9', '9', '('], ['Digit0', '0', ')'], ['Minus', '-', '_'], ['Equal', '=', '+'], ['Backspace', 'Apagar', '', 'w2', '\x7f']],
+      ['Digit9', '9', '('], ['Digit0', '0', ')'], ['Minus', '-', '_'], ['Equal', '=', '+'], ['Backspace', 'Backspace', '', 'w2', '\x7f']],
     [['Tab', 'Tab', '', 'w15', '\t'], ['KeyQ', 'Q'], ['KeyW', 'W'], ['KeyE', 'E'], ['KeyR', 'R'], ['KeyT', 'T'], ['KeyY', 'Y'],
       ['KeyU', 'U'], ['KeyI', 'I'], ['KeyO', 'O'], ['KeyP', 'P'], ['BracketLeft', '´', '`'], ['BracketRight', '[', '{'], ['Enter', 'Enter', '', 'w15', '\r']],
     [['CapsLock', 'Caps', '', 'w175', ''], ['KeyA', 'A'], ['KeyS', 'S'], ['KeyD', 'D'], ['KeyF', 'F'], ['KeyG', 'G'], ['KeyH', 'H'],
@@ -43,7 +43,7 @@
           btn.className = `key ${width}`.trim();
           btn.dataset.code = code;
           btn.tabIndex = -1;
-          btn.setAttribute('aria-label', label || (code === 'Space' ? 'espaço' : code));
+          btn.setAttribute('aria-label', label || (code === 'Space' ? 'space' : code));
           if (shifted) {
             const s = document.createElement('small');
             s.textContent = shifted;

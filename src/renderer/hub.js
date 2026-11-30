@@ -47,7 +47,7 @@
       x.type = 'button';
       x.className = 'hub-x';
       x.textContent = '✕';
-      x.setAttribute('aria-label', `Fechar ${main}`);
+      x.setAttribute('aria-label', `Close ${main}`);
       x.addEventListener('click', () => close(name));
       tab.append(sel, x);
       els.push(tab);
@@ -55,7 +55,7 @@
     tabs.replaceChildren(...els);
     plus.hidden = open.size === ORDER.length; // tudo aberto: nada para o + oferecer
     if (open.size === ORDER.length) showMenu(false);
-    title.textContent = active ? apps[active].title : 'INÍCIO';
+    title.textContent = active ? apps[active].title : 'HOME';
   }
 
   function emit() {
@@ -127,7 +127,7 @@
       b.innerHTML = `<span class="hub-ico" aria-hidden="true">${name === 'shell' ? '▸_' : '◎'}</span>`;
       b.append(NAMES[name]);
       const k = document.createElement('kbd');
-      k.textContent = isOpen ? 'aberto' : KEYS[name];
+      k.textContent = isOpen ? 'open' : KEYS[name];
       b.append(k);
       b.addEventListener('click', () => openApp(name));
       return b;

@@ -34,7 +34,7 @@
 
   hub.register('web', {
     label: () => ['Web', host],
-    title: 'NAVEGADOR',
+    title: 'BROWSER',
     show(on) {
       box.hidden = !on;
       frame.refresh();
@@ -67,7 +67,7 @@
   try { adblock = localStorage.getItem('nexus.adblock') !== 'off'; } catch { /* sem localStorage: ligado */ }
   const paintAdblock = () => {
     adBtn.setAttribute('aria-pressed', String(adblock));
-    adBtn.title = adblock ? 'Bloqueando anúncios e rastreadores no navegador e na música (clique para desligar)' : 'Bloqueador desligado (clique para ligar)';
+    adBtn.title = adblock ? 'Blocking ads and trackers in the browser and in music (click to turn off)' : 'Blocker off (click to turn on)';
   };
   paintAdblock();
   api.adblock(adblock);
@@ -86,7 +86,7 @@
   try { dark = localStorage.getItem('nexus.web.dark') !== 'off'; } catch { /* padrão: ligado */ }
   const paintDark = () => {
     darkBtn.setAttribute('aria-pressed', String(dark));
-    darkBtn.title = dark ? 'Pedindo aos sites a versão escura (clique para a clara)' : 'Sites na versão clara (clique para a escura)';
+    darkBtn.title = dark ? 'Asking sites for their dark version (click for light)' : 'Sites in their light version (click for dark)';
   };
   paintDark();
   api.dark(dark);
@@ -112,14 +112,14 @@
   // ---------- Estado vindo da página ----------
   api.onState((s) => {
     slot.classList.toggle('has-page', !s.closed);
-    blockedEl.textContent = !s.closed && s.adblock && s.blocked ? `${s.blocked} bloqueados` : '';
+    blockedEl.textContent = !s.closed && s.adblock && s.blocked ? `${s.blocked} blocked` : '';
     if (s.closed) {
       hasPage = false;
       frame.setHasPage(false);
       if (!s.error) input.value = '';
       if (s.error) sound.play('error');
       wasLoading = false;
-      status.textContent = s.error ? `Erro: ${s.error}` : 'Pronto';
+      status.textContent = s.error ? `Error: ${s.error}` : 'Ready';
       status.dataset.loading = '0';
       $('web-back').disabled = true;
       $('web-fwd').disabled = true;
@@ -142,7 +142,7 @@
     if (s.error) sound.play('error');
     else if (wasLoading && !s.loading) sound.play('loaded');
     wasLoading = s.loading;
-    if (s.error) status.textContent = `Erro: ${s.error}`;
-    else status.textContent = s.loading ? 'Carregando…' : (s.title || s.url || 'Pronto');
+    if (s.error) status.textContent = `Error: ${s.error}`;
+    else status.textContent = s.loading ? 'Loading…' : (s.title || s.url || 'Ready');
   });
 })();

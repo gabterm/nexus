@@ -209,8 +209,8 @@ function send(channel, payload) {
 function spawnShell(cols, rows) {
   if (!pty) {
     send('pty:data',
-      '\r\n\x1b[1;31m[ node-pty não instalado ]\x1b[0m\r\n\r\n' +
-      '  Rode no terminal:\r\n' +
+      '\r\n\x1b[1;31m[ node-pty not installed ]\x1b[0m\r\n\r\n' +
+      '  Run in a terminal:\r\n' +
       '    sudo apt install -y build-essential\r\n' +
       '    cd ~/projetos/nexus-term && npm run setup-pty\r\n');
     return;
@@ -273,7 +273,7 @@ async function pollCwd() {
     const { total, items } = await listDir(cwd);
     send('fs:list', { cwd, home: homeDir(), total, items });
   } catch (err) {
-    send('fs:list', { cwd, home: homeDir(), total: 0, items: [], error: err.code || 'erro' });
+    send('fs:list', { cwd, home: homeDir(), total: 0, items: [], error: err.code || 'error' });
   }
 }
 
@@ -290,7 +290,7 @@ ipcMain.handle('fs:read', async (_e, name) => {
   const { file, ...rest } = r;
   if (await pdf.load(file)) return rest;
   pdf.close();
-  return { ...rest, kind: undefined, error: 'não deu para abrir o PDF' };
+  return { ...rest, kind: undefined, error: "couldn't open the PDF" };
 });
 
 // ---------- Métricas ----------

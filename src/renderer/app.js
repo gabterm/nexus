@@ -7,8 +7,8 @@
 
   const THEMES = ['tron', 'cyberpunk', 'ambar', 'artico', 'toxico', 'synthwave', 'carmesim', 'imperial'];
   const THEME_NAMES = {
-    tron: 'Tron', cyberpunk: 'Cyberpunk', ambar: 'Âmbar', artico: 'Ártico', toxico: 'Tóxico', synthwave: 'Synthwave',
-    carmesim: 'Carmesim', imperial: 'Imperial',
+    tron: 'Tron', cyberpunk: 'Cyberpunk', ambar: 'Amber', artico: 'Arctic', toxico: 'Toxic', synthwave: 'Synthwave',
+    carmesim: 'Crimson', imperial: 'Imperial',
   };
   const ANSI = {
     // cores ANSI do terminal no mesmo tom dessaturado da interface
@@ -53,7 +53,7 @@
 
   // ---------- Formatação ----------
   const pad = (n) => String(n).padStart(2, '0');
-  const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  const MESES = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
   function bytes(n, suffix = '') {
     const u = ['B', 'KB', 'MB', 'GB', 'TB'];
     let i = 0;
@@ -110,7 +110,7 @@
   let shellTitle = '';
   hub.register('shell', {
     label: () => ['Terminal', shellTitle],
-    get title() { return shellTitle || 'SHELL PRINCIPAL'; },
+    get title() { return shellTitle || 'MAIN SHELL'; },
     show: (on) => { if (on && term.element) requestAnimationFrame(() => fit.fit()); },
     focus: () => term.focus(),
     close: () => {},
@@ -255,7 +255,7 @@
       const stack = document.createElement('div');
       stack.className = 'core-stack';
       col.append(stack);
-      col.title = `Núcleo ${i + 1}`;
+      col.title = `Core ${i + 1}`;
       box.append(col);
       coreBars.push({ col, set: hud.faixa(stack, 8) });
     }
@@ -275,11 +275,11 @@
   let gpuStatic = null;
   window.nexus.staticInfo().then((info) => {
     $('cpu-model').textContent = info.cpu;
-    $('cpu-model').title = `${info.cpu} · ${info.cores} núcleos`;
+    $('cpu-model').title = `${info.cpu} · ${info.cores} cores`;
     $('host').textContent = `${info.user}@${info.hostname} · ${info.distro} · kernel ${info.kernel}`;
     ensureCoreBars(info.cores);
     gpuStatic = info.gpus[0] || null;
-    $('gpu-model').textContent = gpuStatic ? `GPU ${gpuName(gpuStatic)}` : 'sem GPU detectada';
+    $('gpu-model').textContent = gpuStatic ? `GPU ${gpuName(gpuStatic)}` : 'no GPU detected';
     $('gpu-model').title = gpuStatic ? `${gpuStatic.vendor} ${gpuStatic.model}` : '';
     renderGpu(null);
   }).catch(() => {});
@@ -291,14 +291,14 @@
     }
     const vram = gpuStatic.vram ? `${gpuStatic.vram >= 1024 ? `${(gpuStatic.vram / 1024).toFixed(0)} GB` : `${gpuStatic.vram} MB`} VRAM` : '';
     if (live && Number.isFinite(live.util)) {
-      const parts = [`uso ${Math.round(live.util)}%`];
+      const parts = [`load ${Math.round(live.util)}%`];
       if (Number.isFinite(live.temp)) parts.push(`${Math.round(live.temp)}°C`);
       if (live.memUsed && live.memTotal) parts.push(`${(live.memUsed / 1024).toFixed(1)}/${(live.memTotal / 1024).toFixed(0)} GB`);
       $('gpu-info').textContent = parts.join(' · ');
     } else {
       // Intel/AMD não expõem uso sem root
-      $('gpu-info').textContent = [vram, 'uso n/d'].filter(Boolean).join(' · ');
-      $('gpu-info').title = 'O driver desta GPU não informa uso sem permissão de root';
+      $('gpu-info').textContent = [vram, 'load n/a'].filter(Boolean).join(' · ');
+      $('gpu-info').title = "This GPU's driver doesn't report load without root permission";
     }
   }
 
@@ -310,7 +310,7 @@
     cpuHistory.push(t.load);
     if (cpuHistory.length > CPU_HISTORY) cpuHistory.shift();
     cpuAverages();
-    $('cpu-avgs').title = `Carga do sistema (load average 1/5/15 min): ${t.loadavg.map((v) => v.toFixed(2)).join(' / ')}`;
+    $('cpu-avgs').title = `System load (load average 1/5/15 min): ${t.loadavg.map((v) => v.toFixed(2)).join(' / ')}`;
     cpuCore.set(t.load / 100);
     cpuCore.valor(`${t.load.toFixed(0)}%`);
     cpuCore.sinal(t.temp >= 70);
@@ -343,12 +343,12 @@
       netCore.set(rxPeak ? t.net.rx / rxPeak : 0, txPeak ? t.net.tx / txPeak : 0);
       $('rx-peak').textContent = bytes(rxPeak, '/s');
       $('tx-peak').textContent = bytes(txPeak, '/s');
-      $('net-total').textContent = `Total desde o boot ↓ ${bytes(t.net.rxTotal)} · ↑ ${bytes(t.net.txTotal)}`;
+      $('net-total').textContent = `Total since boot ↓ ${bytes(t.net.rxTotal)} · ↑ ${bytes(t.net.txTotal)}`;
     }
     alerts({ cpu: t.load >= 90, temp: t.temp >= 85, mem: ratio >= 0.9 });
     $('power').textContent = t.battery
       ? `${Math.round(t.battery.percent)}%${t.battery.charging ? ' ⚡' : ''}`
-      : 'Tomada';
+      : 'AC';
   });
 
   // ---------- Avisos (toasts) ----------
@@ -380,9 +380,9 @@
   // Alerta: painel pulsa e toca um aviso (no máximo uma vez por minuto para cada tipo).
   const ALERT_BLOCKS = { cpu: $('cpu-graph').closest('.block'), temp: $('temp'), mem: $('mem-seg').closest('.block') };
   const ALERT_TEXT = {
-    cpu: ['CPU no limite', 'Uso acima de 90%.'],
-    temp: ['Temperatura alta', 'Processador acima de 85 °C.'],
-    mem: ['Memória quase cheia', 'Mais de 90% da RAM em uso.'],
+    cpu: ['CPU maxed out', 'Usage above 90%.'],
+    temp: ['High temperature', 'Processor above 85 °C.'],
+    mem: ['Memory almost full', 'Over 90% of RAM in use.'],
   };
   const lastAlert = {};
   function alerts(state) {
@@ -402,7 +402,7 @@
   function renderDisks(disks) {
     const box = $('disks');
     if (!disks.length) {
-      box.textContent = 'Nenhum disco encontrado';
+      box.textContent = 'No disks found';
       return;
     }
     box.replaceChildren(...disks.map((d) => {
@@ -413,7 +413,7 @@
       name.textContent = d.mount;
       const detail = document.createElement('small');
       detail.className = 'dim';
-      detail.textContent = `${bytes(d.used)} de ${bytes(d.size)}`;
+      detail.textContent = `${bytes(d.used)} of ${bytes(d.size)}`;
       const pct = document.createElement('b');
       pct.className = 'num';
       pct.textContent = `${Math.round(d.use)}%`;
@@ -450,8 +450,8 @@
 
     const n = s.net;
     if (wasOnline !== null && wasOnline !== n.online && !SNAPSHOT) {
-      if (n.online) toast('ok', 'Rede conectada', `${n.conn} · ${n.ip4}`);
-      else toast('warn', 'Rede desconectada', 'Sem endereço IPv4 na interface principal.');
+      if (n.online) toast('ok', 'Network connected', `${n.conn} · ${n.ip4}`);
+      else toast('warn', 'Network disconnected', 'No IPv4 address on the main interface.');
     }
     wasOnline = n.online;
     $('net-state').textContent = n.online ? 'Online' : 'Offline';
@@ -475,7 +475,7 @@
     $('mount-text').hidden = !other;
     $('mount-seg').hidden = !other;
     if (other) {
-      $('mount-text').textContent = `Disco ${s.mount.mount}: ${Math.round(s.mount.use)}% usado`;
+      $('mount-text').textContent = `Disk ${s.mount.mount}: ${Math.round(s.mount.use)}% used`;
       mountSeg(s.mount.use / 100);
     }
   });
@@ -485,17 +485,17 @@
   const ICON_FILE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5z"/></svg>';
   // Tipo pela extensão: escolhe o ícone (folha com uma marca recortada) e o nome no rodapé do painel.
   const KINDS = {
-    code: { label: 'código', mark: '<path class="mk-s" d="M9.5 12l-2.5 3 2.5 3M14.5 12l2.5 3-2.5 3"/>',
+    code: { label: 'code', mark: '<path class="mk-s" d="M9.5 12l-2.5 3 2.5 3M14.5 12l2.5 3-2.5 3"/>',
       ext: 'js mjs cjs ts tsx jsx py sh bash zsh fish json html htm css scss c h cpp hpp go rs java kt rb php lua toml yaml yml xml sql vue svelte' },
-    image: { label: 'imagem', mark: '<path class="mk" d="M6 19l3.5-4.5 2.5 3 2-2.5 4 4z"/><circle class="mk" cx="15.5" cy="12" r="1.6"/>',
+    image: { label: 'image', mark: '<path class="mk" d="M6 19l3.5-4.5 2.5 3 2-2.5 4 4z"/><circle class="mk" cx="15.5" cy="12" r="1.6"/>',
       ext: 'png jpg jpeg gif webp svg bmp ico avif tif tiff' },
     pdf: { label: 'PDF', mark: '<path class="mk" d="M5 14h14v5H5z"/>', ext: 'pdf' },
-    text: { label: 'texto', mark: '<path class="mk-s" d="M7 12h10M7 15h10M7 18h6"/>', ext: 'md txt rst log csv tsv ini conf cfg env' },
-    archive: { label: 'compactado', mark: '<path class="mk-s" d="M10 3v2h2v2h-2v2h2v2h-2v2"/>',
+    text: { label: 'text', mark: '<path class="mk-s" d="M7 12h10M7 15h10M7 18h6"/>', ext: 'md txt rst log csv tsv ini conf cfg env' },
+    archive: { label: 'archive', mark: '<path class="mk-s" d="M10 3v2h2v2h-2v2h2v2h-2v2"/>',
       ext: 'zip tar gz tgz xz bz2 zst 7z rar deb rpm appimage' },
-    audio: { label: 'áudio', mark: '<path class="mk" d="M13 11v5.2a2.2 2.2 0 1 1-1.4-2V11z"/><path class="mk-s" d="M13 11.5l3-1"/>',
+    audio: { label: 'audio', mark: '<path class="mk" d="M13 11v5.2a2.2 2.2 0 1 1-1.4-2V11z"/><path class="mk-s" d="M13 11.5l3-1"/>',
       ext: 'mp3 flac ogg oga wav m4a opus aac' },
-    video: { label: 'vídeo', mark: '<path class="mk" d="M9.5 11.5v7l6-3.5z"/>', ext: 'mp4 mkv webm avi mov m4v' },
+    video: { label: 'video', mark: '<path class="mk" d="M9.5 11.5v7l6-3.5z"/>', ext: 'mp4 mkv webm avi mov m4v' },
   };
   const EXT_KIND = {};
   for (const [k, v] of Object.entries(KINDS)) for (const e of v.ext.split(' ')) EXT_KIND[e] = k;
@@ -510,7 +510,7 @@
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `file ${kind}`;
-    btn.title = kind === 'file' ? `${name}\nClique: abrir · Shift+clique: colar o nome no prompt` : name;
+    btn.title = kind === 'file' ? `${name}\nClick: open · Shift+click: paste the name into the prompt` : name;
     btn.innerHTML = kind === 'up' ? ICON_UP : kind === 'dir' ? ICON_DIR : fileIcon(name); // SVG fixo; o nome só escolhe qual
     const label = document.createElement('span');
     label.textContent = name;
@@ -538,9 +538,9 @@
     let i = 0;
     let v = n;
     while (v >= 1024 && i < u.length - 1) { v /= 1024; i++; }
-    return `${v.toLocaleString('pt-BR', { maximumFractionDigits: v >= 100 || i === 0 ? 0 : 1 })} ${u[i]}`;
+    return `${v.toLocaleString('en-US', { maximumFractionDigits: v >= 100 || i === 0 ? 0 : 1 })} ${u[i]}`;
   };
-  const fmtWhen = (ms) => new Date(ms).toLocaleString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const fmtWhen = (ms) => new Date(ms).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   function showInfo(name) {
     clearTimeout(infoTimer);
     infoFor = name;
@@ -552,9 +552,9 @@
       const i = await window.nexus.fileInfo(name).catch(() => null);
       if (infoFor !== name) return; // o mouse já saiu
       const parts = [name];
-      if (i?.dir) parts.push('pasta', `${i.count} ${i.count === 1 ? 'item' : 'itens'}`);
-      else if (i) parts.push(KINDS[kindOf(name)]?.label || 'arquivo', fmtSize(i.size));
-      if (i) parts.push(`modificado ${fmtWhen(i.mtime)}`);
+      if (i?.dir) parts.push('folder', `${i.count} ${i.count === 1 ? 'item' : 'items'}`);
+      else if (i) parts.push(KINDS[kindOf(name)]?.label || 'file', fmtSize(i.size));
+      if (i) parts.push(`modified ${fmtWhen(i.mtime)}`);
       infoEl.textContent = parts.join(' · ');
     }, 120);
   }
@@ -582,20 +582,20 @@
     if (f.error) {
       const p = document.createElement('div');
       p.className = 'empty';
-      p.textContent = `Sem acesso a esta pasta (${f.error})`;
+      p.textContent = `No access to this folder (${f.error})`;
       nodes.push(p);
     } else if (f.total > f.items.length) {
       const p = document.createElement('div');
       p.className = 'empty';
-      p.textContent = `… e mais ${f.total - f.items.length} itens`;
+      p.textContent = `… and ${f.total - f.items.length} more items`;
       nodes.push(p);
     }
     nodes.forEach((n, i) => n.style.setProperty('--i', Math.min(i, 30)));
     box.replaceChildren(...nodes);
     const dirs = f.items.filter((it) => it.dir).length;
     const files = f.items.length - dirs;
-    summary = f.error ? '' : `${dirs} ${dirs === 1 ? 'pasta' : 'pastas'} · ${files} ${files === 1 ? 'arquivo' : 'arquivos'}`
-      + (f.total > f.items.length ? ` · ${f.total} no total` : '') + ' · passe o mouse num item para ver detalhes';
+    summary = f.error ? '' : `${dirs} ${dirs === 1 ? 'folder' : 'folders'} · ${files} ${files === 1 ? 'file' : 'files'}`
+      + (f.total > f.items.length ? ` · ${f.total} in total` : '') + ' · hover an item for details';
     if (!infoFor) infoEl.textContent = summary;
     if (changed) {
       replay(box, 'enter');
@@ -665,7 +665,7 @@
     document.documentElement.dataset.theme = theme;
     try { localStorage.setItem('nexus.theme', theme); } catch { /* ignora */ }
     term.options.theme = termTheme();
-    $('theme-btn').textContent = `Tema: ${THEME_NAMES[theme]}`;
+    $('theme-btn').textContent = `Theme: ${THEME_NAMES[theme]}`;
     replay($('ui'), 'glitch');
     sound.play('theme');
     hub.focus();
@@ -679,7 +679,7 @@
   // ---------- Som ----------
   const soundBtn = $('sound-btn');
   function paintSound() {
-    soundBtn.textContent = `Som: ${sound.enabled ? 'on' : 'off'}`;
+    soundBtn.textContent = `Sound: ${sound.enabled ? 'on' : 'off'}`;
     soundBtn.setAttribute('aria-pressed', String(sound.enabled));
   }
   soundBtn.addEventListener('click', () => {
@@ -689,19 +689,19 @@
     hub.focus();
   });
   paintSound();
-  $('theme-btn').textContent = `Tema: ${THEME_NAMES[theme]}`;
+  $('theme-btn').textContent = `Theme: ${THEME_NAMES[theme]}`;
 
   // ---------- Abertura ----------
   // 1) CRT ligando  2) ícone traçado  3) nome decodificado  4) slogan + log com barra  5) revelação.
   // ~2,5 s; qualquer tecla ou clique pula. Reduzir movimento: logo parado por meio segundo.
   // Capturas de tela pulam a abertura; a gravação da demo mostra.
   const BOOT = [
-    'Inicializando módulos de telemetria ............ OK',
-    'Conectando ao barramento do sistema ............ OK',
-    'Mapeando interfaces de rede .................... OK',
-    'Carregando matriz de memória ................... OK',
-    'Renderizando globo ............................. OK',
-    'Abrindo shell seguro ........................... OK',
+    'Initializing telemetry modules ................. OK',
+    'Connecting to the system bus ................... OK',
+    'Mapping network interfaces ..................... OK',
+    'Loading memory matrix .......................... OK',
+    'Rendering globe ................................ OK',
+    'Opening secure shell ........................... OK',
   ];
   const RECORD = new URLSearchParams(location.search).has('record');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -763,7 +763,7 @@
   async function intro() {
     const box = $('intro');
     const version = await window.nexus.staticInfo().then((i) => i.version).catch(() => '');
-    const tag = `SISTEMA DE COMANDO${version ? ` · v${version}` : ''}`;
+    const tag = `COMMAND SYSTEM${version ? ` · v${version}` : ''}`;
     if (SNAPSHOT && !RECORD) return finishIntro();
     if (reduce) {
       box.classList.add('on');
