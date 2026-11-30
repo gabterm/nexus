@@ -508,7 +508,7 @@ if (CAPTURE && process.env.NEXUS_DEMO_MUSIC === '1') {
   });
   setInterval(() => {
     send('music:state', {
-      open: true, title: 'Grid Runner', artist: 'Neon Circuit', album: 'Sinal', art,
+      open: true, title: 'Grid Runner', artist: 'Neon Circuit', album: 'Signal', art,
       playing: process.env.NEXUS_DEMO_MUSIC_PAUSED !== '1', pos: Math.min(now(), dur), dur,
     });
   }, 1000);

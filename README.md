@@ -131,14 +131,30 @@ security and performance in mind.
   </tr>
   <tr>
     <td colspan="2" align="center">
+      <img src="docs/screenshots/detail-hub.png" alt="The hub's home screen: a live core with the time, CPU and memory, and cards to open the Terminal or the Web with an address field"><br>
+      <sub><b>App hub</b>: with everything closed, a live core (time, CPU outside, memory inside) and cards for Terminal and Web; the <b>+</b> opens whichever is closed</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/screenshots/detail-files.png" alt="Files panel with icons by file type, a folder summary and the mini player playing a track with a spinning disc and a timeline"><br>
+      <sub><b>Files and now playing</b>: icons by type, folder summary or details of the hovered item, and the YouTube Music mini player with timeline</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/screenshots/detail-viewer.png" alt="File viewer showing a README with line numbers"><br>
+      <sub><b>File viewer</b>: click a file to read it inside the HUD: text with line numbers, images, PDFs and a hex view for binaries</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
       <img src="docs/screenshots/detail-keyboard.png" alt="On-screen keyboard with floating keys in the Amber theme"><br>
       <sub><b>On-screen keyboard</b>: floating keys that light up as you type and type on click</sub>
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center">
-      <img src="docs/screenshots/themes.png" alt="The same screen in the Tron, Cyberpunk and Amber themes"><br>
-      <sub><b>Tron · Cyberpunk · Amber</b>: muted, monitor-like palettes; strong color only for details and alerts</sub>
+      <img src="docs/screenshots/themes.png" alt="The same screen in the eight themes: Tron, Cyberpunk, Amber, Arctic, Toxic, Synthwave, Crimson and Imperial"><br>
+      <sub><b>Tron · Cyberpunk · Amber · Arctic · Toxic · Synthwave · Crimson · Imperial</b>: muted, monitor-like palettes; the last five pair complementary colors. Pick one from the <b>Theme</b> menu</sub>
     </td>
   </tr>
 </table>
@@ -161,6 +177,14 @@ security and performance in mind.
   <tr>
     <td align="center"><b>Cyberpunk</b></td>
     <td align="center"><b>Amber</b></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/nexus-synthwave.png" alt="NEXUS with the Synthwave theme running fastfetch"></td>
+    <td><img src="docs/screenshots/nexus-carmesim.png" alt="NEXUS with the Crimson theme showing a README"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Synthwave</b></td>
+    <td align="center"><b>Crimson</b></td>
   </tr>
 </table>
 

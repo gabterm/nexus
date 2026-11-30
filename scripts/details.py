@@ -14,7 +14,11 @@ CROPS = {
     "detail-system.png": ("nexus-tron.png", (0, 0, 340, 575)),
     "detail-network.png": ("nexus-cyberpunk.png", (1258, 0, 1600, 575)),
     "detail-keyboard.png": ("nexus-ambar.png", (735, 630, 1600, 895)),
+    "detail-hub.png": ("nexus-hub.png", (345, 0, 1255, 575)),
+    "detail-viewer.png": ("nexus-viewer.png", (413, 67, 1179, 592)),
+    "detail-files.png": ("nexus-player.png", (0, 585, 718, 895)),
 }
+THEMES = ("tron", "cyberpunk", "ambar", "artico", "toxico", "synthwave", "carmesim", "imperial")
 
 
 def crop(src: str, box: tuple[int, int, int, int]) -> Image.Image:
@@ -23,12 +27,13 @@ def crop(src: str, box: tuple[int, int, int, int]) -> Image.Image:
 
 
 def themes_strip() -> Image.Image:
-    """Os três temas lado a lado, mesma cena, com um fio entre eles."""
-    w, h, gap = 1060, 596, 10
-    strip = Image.new("RGB", (3 * w + 2 * gap, h), (5, 8, 13))
-    for i, name in enumerate(("tron", "cyberpunk", "ambar")):
+    """Os oito temas em grade 4x2, com um fio entre eles."""
+    w, h, gap, cols = 800, 450, 10, 4
+    rows = -(-len(THEMES) // cols)
+    strip = Image.new("RGB", (cols * w + (cols - 1) * gap, rows * h + (rows - 1) * gap), (5, 8, 13))
+    for i, name in enumerate(THEMES):
         im = Image.open(SHOTS / f"nexus-{name}.png").convert("RGB").resize((w, h), Image.LANCZOS)
-        strip.paste(im, (i * (w + gap), 0))
+        strip.paste(im, ((i % cols) * (w + gap), (i // cols) * (h + gap)))
     return strip
 
 

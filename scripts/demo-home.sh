@@ -5,24 +5,24 @@ DEMO_HOME=$(mktemp -d)
 trap 'rm -rf "$DEMO_HOME"' EXIT
 
 # ---------- Pasta pessoal de exemplo ----------
-mkdir -p "$DEMO_HOME"/{Documentos,Downloads,Imagens,Música,Vídeos,.config}
-mkdir -p "$DEMO_HOME"/projetos/nexus/{src/renderer,docs,scripts} "$DEMO_HOME"/projetos/{site,api,dotfiles}
-touch "$DEMO_HOME"/projetos/nexus/{package.json,LICENSE} "$DEMO_HOME"/projetos/nexus/src/{main.js,preload.js}
-touch "$DEMO_HOME"/projetos/nexus/src/renderer/{app.js,globe.js,keyboard.js,style.css}
-touch "$DEMO_HOME"/{notas.md,todo.txt} "$DEMO_HOME"/Imagens/wallpaper.png
-cat > "$DEMO_HOME/projetos/nexus/README.md" <<'EOF'
+mkdir -p "$DEMO_HOME"/{Documents,Downloads,Pictures,Music,Videos,.config}
+mkdir -p "$DEMO_HOME"/projects/nexus/{src/renderer,docs,scripts} "$DEMO_HOME"/projects/{site,api,dotfiles}
+touch "$DEMO_HOME"/projects/nexus/{package.json,LICENSE,logo.png,manual.pdf} "$DEMO_HOME"/projects/nexus/src/{main.js,preload.js}
+touch "$DEMO_HOME"/projects/nexus/src/renderer/{app.js,globe.js,keyboard.js,style.css}
+touch "$DEMO_HOME"/{notes.md,todo.txt} "$DEMO_HOME"/Pictures/wallpaper.png
+cat > "$DEMO_HOME/projects/nexus/README.md" <<'EOF'
 # NEXUS
 
-Terminal sci-fi com painéis de sistema.
+Sci-fi terminal with live system panels.
 
-## Painéis
+## Panels
 
-- Relógio, uptime e energia
-- CPU por núcleo, temperatura e tarefas
-- Memória em grade de pontos
-- Rede: estado, IP, ping e tráfego
-- Arquivos da pasta atual do shell
-- Teclado na tela
+- Clock, uptime and power
+- CPU per core, temperature and tasks
+- Memory and swap bands
+- Network: status, IP, ping and traffic
+- Files of the shell's current folder
+- On-screen keyboard
 EOF
 
 [ -f "$HOME/.config/starship.toml" ] && cp "$HOME/.config/starship.toml" "$DEMO_HOME/.config/"

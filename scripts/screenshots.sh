@@ -29,12 +29,28 @@ WEB_JS="NexusHub.open('web');
 document.getElementById('web-url').value = 'github.com/gabterm/nexus';
 document.getElementById('web-form').requestSubmit()"
 
-shot tron      nexus-tron.png      "clear && cd ~/projetos/nexus && $FETCH"
-shot cyberpunk nexus-cyberpunk.png "clear && cd ~/projetos/nexus && $TREE"
-shot ambar     nexus-ambar.png     "clear && cd ~/projetos/nexus && $BAT --paging=never README.md"
-shot tron      nexus-web.png       "clear && cd ~/projetos/nexus" "$WEB_JS" 16000 # a página do GitHub demora para pintar
+shot tron      nexus-tron.png      "clear && cd ~/projects/nexus && $FETCH"
+shot cyberpunk nexus-cyberpunk.png "clear && cd ~/projects/nexus && $TREE"
+shot ambar     nexus-ambar.png     "clear && cd ~/projects/nexus && $BAT --paging=never README.md"
+shot tron      nexus-web.png       "clear && cd ~/projects/nexus" "$WEB_JS" 16000 # a página do GitHub demora para pintar
+
+# Temas de cores complementares (faixa dos temas)
+shot artico    nexus-artico.png    "clear && cd ~/projects/nexus && $FETCH"
+shot toxico    nexus-toxico.png    "clear && cd ~/projects/nexus && $TREE"
+shot synthwave nexus-synthwave.png "clear && cd ~/projects/nexus && $FETCH"
+shot carmesim  nexus-carmesim.png  "clear && cd ~/projects/nexus && $BAT --paging=never README.md"
+shot imperial  nexus-imperial.png  "clear && cd ~/projects/nexus && $TREE"
+
+# Tour: tela inicial do hub (tudo fechado), visualizador de arquivos e o mini player tocando (faixa fictícia)
+shot synthwave nexus-hub.png       "clear" "NexusHub.close('shell')"
+shot imperial  nexus-viewer.png    "clear && cd ~/projects/nexus" "setTimeout(() => NexusViewer.open('README.md'), 1500)"
+export NEXUS_DEMO_MUSIC=1
+shot cyberpunk nexus-player.png "clear && cd ~/projects/nexus"
+unset NEXUS_DEMO_MUSIC
 
 echo "Pronto: $(ls "$OUT")"
 
 # Recortes de detalhe e faixa dos temas para o tour do README
 python3 scripts/details.py
+# capturas que só servem de origem para os recortes e a faixa: não vão para o repositório
+rm -f "$OUT"/nexus-{artico,toxico,imperial,hub,viewer,player}.png

@@ -132,14 +132,30 @@ em segurança e desempenho.
   </tr>
   <tr>
     <td colspan="2" align="center">
+      <img src="docs/screenshots/detail-hub.png" alt="Tela inicial do hub: núcleo vivo com hora, CPU e memória, e cartões para abrir o Terminal ou o Web com campo de endereço"><br>
+      <sub><b>Hub de apps</b>: com tudo fechado, um núcleo vivo (hora, CPU por fora, memória por dentro) e cartões do Terminal e do Web; o <b>+</b> abre o que estiver fechado</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/screenshots/detail-files.png" alt="Painel de arquivos com ícones por tipo, resumo da pasta e o mini player tocando uma faixa com disco girando e linha do tempo"><br>
+      <sub><b>Arquivos e música</b>: ícone por tipo, resumo da pasta ou detalhes do item sob o mouse, e o mini player do YouTube Music com linha do tempo</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/screenshots/detail-viewer.png" alt="Visualizador de arquivos mostrando um README com números de linha"><br>
+      <sub><b>Visualizador</b>: clique num arquivo para ler dentro do HUD: texto com números de linha, imagens, PDF e hexadecimal para binários</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
       <img src="docs/screenshots/detail-keyboard.png" alt="Teclado na tela com teclas flutuantes no tema Âmbar"><br>
       <sub><b>Teclado na tela</b>: teclas flutuantes que acendem enquanto você digita e digitam no clique</sub>
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center">
-      <img src="docs/screenshots/themes.png" alt="A mesma tela nos temas Tron, Cyberpunk e Âmbar"><br>
-      <sub><b>Tron · Cyberpunk · Âmbar</b>: paletas suaves, de monitor; cor forte só em detalhes e alertas</sub>
+      <img src="docs/screenshots/themes.png" alt="A mesma tela nos oito temas: Tron, Cyberpunk, Âmbar, Ártico, Tóxico, Synthwave, Carmesim e Imperial"><br>
+      <sub><b>Tron · Cyberpunk · Âmbar · Ártico · Tóxico · Synthwave · Carmesim · Imperial</b>: paletas suaves, de monitor; os cinco últimos usam cores complementares. Escolha no menu <b>Theme</b></sub>
     </td>
   </tr>
 </table>
@@ -162,6 +178,14 @@ em segurança e desempenho.
   <tr>
     <td align="center"><b>Cyberpunk</b></td>
     <td align="center"><b>Âmbar</b></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/nexus-synthwave.png" alt="NEXUS no tema Synthwave rodando o fastfetch"></td>
+    <td><img src="docs/screenshots/nexus-carmesim.png" alt="NEXUS no tema Carmesim mostrando um README"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Synthwave</b></td>
+    <td align="center"><b>Carmesim</b></td>
   </tr>
 </table>
 

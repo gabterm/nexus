@@ -19,7 +19,7 @@
     window.dispatchEvent(new KeyboardEvent('keyup', { code: 'Enter' }));
   };
   await sleep(3600);
-  await type('cd ~/projetos/nexus');
+  await type('cd ~/projects/nexus');
   await sleep(700);
   await type('eza --tree --level=2 --icons=always');
   await sleep(1300);

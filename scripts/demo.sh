@@ -34,7 +34,7 @@ read -r -d '' SCENE <<'JS' || true
     window.dispatchEvent(new KeyboardEvent('keyup', { code: 'Enter' }));
   };
   await sleep(3500); // depois da abertura (uma tecla antes disso pularia a abertura)
-  await type('cd ~/projetos/nexus');
+  await type('cd ~/projects/nexus');
   await sleep(900);
   await type('eza --tree --level=2 --icons=always');
   await sleep(1500);
