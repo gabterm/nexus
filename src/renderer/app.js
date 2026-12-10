@@ -32,13 +32,53 @@
   const ANSI_KEYS = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white',
     'brightBlack', 'brightRed', 'brightGreen', 'brightYellow', 'brightBlue', 'brightMagenta', 'brightCyan', 'brightWhite'];
 
-  let theme = 'tron';
-  try {
-    const saved = localStorage.getItem('nexus.theme');
-    if (THEMES.includes(saved)) theme = saved;
-  } catch { /* sem localStorage: fica o padrão */ }
+  // Temas vindos de arquivo (config.js): os de ~/.config/nexus/themes ('user:<nome>') e o do pywal ('wal').
+  // Os embutidos vêm do CSS por data-theme; os de arquivo entram como variáveis CSS na raiz.
+  const custom = new Map();
+  let cfg = null; // config.toml já validado
+  const VARS = ['--rgb', '--accent-rgb', '--hud-rgb', '--bg', '--warn-rgb', '--alert-rgb', '--sig-rgb'];
+  const hexRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(', ');
+  const themeName = (t) => THEME_NAMES[t] || custom.get(t)?.name || t;
+  const known = (t) => THEMES.includes(t) || custom.has(t);
+  const ansiFor = (t) => custom.get(t)?.ansi || ANSI[t] || ANSI.tron;
+  // nome na config.toml → id: embutido, "wal" ou arquivo de themes/
+  const fromConfig = (n) => (!n ? null : THEMES.includes(n) || n === 'wal' ? n : `user:${n}`);
+  function themeVars(el, c) {
+    el.style.setProperty('--rgb', hexRgb(c.text));
+    el.style.setProperty('--accent-rgb', hexRgb(c.accent));
+    el.style.setProperty('--hud-rgb', hexRgb(c.hud));
+    el.style.setProperty('--bg', c.bg);
+    for (const [k, v] of [['--warn-rgb', c.warn], ['--alert-rgb', c.alert], ['--sig-rgb', c.warn]]) {
+      if (v) el.style.setProperty(k, hexRgb(v)); else el.style.removeProperty(k);
+    }
+  }
+  function applyTheme(t) {
+    const root = document.documentElement;
+    const c = custom.get(t);
+    if (c) themeVars(root, c);
+    else VARS.forEach((k) => root.style.removeProperty(k));
+    root.dataset.theme = c ? t.replace(':', '-') : t; // muda o atributo: quem observa o tema (globo) relê as cores
+    applyPageBg();
+  }
+  // fundo translúcido (opacity < 1 na config, janela criada transparente): o compositor faz o blur por trás
+  function applyPageBg() {
+    const root = document.documentElement;
+    const op = cfg?.transparent ? cfg.opacity : 1;
+    root.classList.toggle('translucent', op < 1);
+    if (op < 1) {
+      const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
+      root.style.setProperty('--page-bg', `rgba(${hexRgb(bg)}, ${op})`);
+    } else root.style.removeProperty('--page-bg');
+  }
+
+  // Tema inicial: o escolhido no menu (salvo) ou o NEXUS_THEME das capturas. Um tema de arquivo só é aplicado quando
+  // a config chega; se a config.toml define theme, ela vence.
+  let wanted = null;
+  try { wanted = localStorage.getItem('nexus.theme'); } catch { /* sem localStorage: fica o padrão */ }
   const forced = new URLSearchParams(location.search).get('theme'); // NEXUS_THEME
-  if (THEMES.includes(forced)) theme = forced;
+  const FORCED = THEMES.includes(forced);
+  if (FORCED) wanted = forced;
+  let theme = THEMES.includes(wanted) ? wanted : 'tron';
   document.documentElement.dataset.theme = theme;
 
   const sound = window.NexusSound;
@@ -89,7 +129,8 @@
       cursorAccent: bg,
       selectionBackground: `rgba(${rgb},0.3)`,
     };
-    ANSI[theme].forEach((c, i) => { t[ANSI_KEYS[i]] = c; });
+    ansiFor(theme).forEach((c, i) => { t[ANSI_KEYS[i]] = c; });
+    if (cfg?.transparent && cfg.opacity < 1) t.background = 'rgba(0,0,0,0)'; // o fundo translúcido da página aparece
     return t;
   }
 
@@ -101,6 +142,7 @@
     cursorStyle: 'block',
     scrollback: 10000,
     allowProposedApi: false,
+    allowTransparency: true, // fundo translúcido (opacity na config)
     theme: termTheme(),
   });
   const fit = new window.FitAddon.FitAddon();
@@ -633,17 +675,19 @@
     themeMenu.hidden = !on;
     $('theme-btn').setAttribute('aria-expanded', String(on));
     if (!on) return;
-    const items = THEMES.map((t) => {
+    const items = [...THEMES, ...custom.keys()].map((t) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.setAttribute('role', 'menuitemradio');
       b.setAttribute('aria-checked', String(t === theme));
+      if (custom.has(t) && t === [...custom.keys()][0]) b.classList.add('sep'); // divisória antes dos temas de arquivo
       const sw = document.createElement('span');
       sw.className = 'theme-sw';
-      sw.dataset.theme = t;
+      if (custom.has(t)) themeVars(sw, custom.get(t)); // cores do arquivo direto na amostra
+      else sw.dataset.theme = t;
       sw.setAttribute('aria-hidden', 'true');
       sw.append(document.createElement('i'), document.createElement('i'));
-      b.append(sw, THEME_NAMES[t]);
+      b.append(sw, themeName(t));
       b.addEventListener('click', () => {
         showThemeMenu(false);
         if (t !== theme) setTheme(t);
@@ -668,16 +712,80 @@
     }
   });
 
-  function setTheme(t) {
-    theme = t;
-    document.documentElement.dataset.theme = theme;
+  function setTheme(t, { quiet = false } = {}) {
+    theme = known(t) ? t : 'tron';
+    applyTheme(theme);
     try { localStorage.setItem('nexus.theme', theme); } catch { /* ignora */ }
     term.options.theme = termTheme();
-    $('theme-btn').textContent = `Theme: ${THEME_NAMES[theme]}`;
+    $('theme-btn').textContent = `Theme: ${themeName(theme)}`;
+    if (quiet) return;
     replay($('ui'), 'glitch');
     sound.play('theme');
     hub.focus();
   }
+
+  // ---------- Modo print ("rice shot") ----------
+  // Esconde o que a config pede (IP, usuário/máquina, processos, pasta), tira o print pelo processo principal (PNG +
+  // área de transferência) e devolve tudo. O texto do próprio terminal (prompt com usuário@máquina) não é mexido.
+  let shooting = false;
+  async function takeShot() {
+    if (shooting) return;
+    shooting = true;
+    const hide = new Set(cfg?.shot?.hide || ['ip', 'user', 'host']);
+    const saved = [];
+    const mask = (el, text) => {
+      if (!el) return;
+      saved.push([el, el.textContent]);
+      el.textContent = text;
+    };
+    if (hide.has('ip')) ['ip4', 'ip6', 'gw', 'dns'].forEach((id) => mask($(id), '•••'));
+    if (hide.has('user') || hide.has('host')) mask($('host'), 'user@nexus');
+    if (hide.has('processes')) document.querySelectorAll('#procs td:nth-child(2)').forEach((td) => mask(td, '•••'));
+    if (hide.has('cwd')) mask($('cwd'), '~');
+    const root = document.documentElement;
+    root.classList.add('shooting');
+    await new Promise((r) => { requestAnimationFrame(() => requestAnimationFrame(r)); }); // pinta antes de capturar
+    const res = await window.nexus.shot().catch(() => ({ error: 'capture failed' }));
+    saved.reverse().forEach(([el, text]) => { el.textContent = text; });
+    root.classList.remove('shooting');
+    shooting = false;
+    if (res.error) {
+      toast('warn', 'Shot', res.error);
+      sound.play('error');
+      return;
+    }
+    const flash = document.createElement('div');
+    flash.className = 'shot-flash';
+    flash.addEventListener('animationend', () => flash.remove());
+    document.body.append(flash);
+    sound.play('select');
+    toast('ok', 'Shot saved', `${res.file}${res.copied ? ' · copied to the clipboard' : ''}`);
+  }
+  window.NexusShot = takeShot;
+  $('shot-btn').addEventListener('click', () => { takeShot(); hub.focus(); });
+
+  // ---------- Config em arquivo (~/.config/nexus) ----------
+  // Chega na abertura e de novo a cada vez que config.toml, um tema de themes/ ou as cores do pywal mudam.
+  const TERM_FONT = '"MesloLGS NF", "JetBrains Mono", monospace';
+  function loadConfig(snap, first) {
+    if (!snap?.config) return;
+    const prev = cfg;
+    cfg = { ...snap.config, transparent: Boolean(snap.transparent) };
+    custom.clear();
+    if (snap.wal) custom.set('wal', snap.wal);
+    for (const t of snap.themes || []) custom.set(t.id, t);
+    term.options.fontFamily = cfg.font ? `"${cfg.font.replace(/"/g, '')}", ${TERM_FONT}` : TERM_FONT;
+    term.options.fontSize = cfg.fontSize || 14;
+    if (term.element && $('terminal').offsetWidth) requestAnimationFrame(() => fit.fit());
+    const want = fromConfig(cfg.theme);
+    let target = theme;
+    if (first) target = FORCED ? theme : (want && known(want) ? want : known(wanted) ? wanted : theme);
+    else if (want && known(want) && want !== fromConfig(prev?.theme)) target = want; // mudou o theme na config
+    setTheme(target, { quiet: true }); // sempre reaplica: as cores do tema (ou do pywal) podem ter mudado
+    if (!first) window.NexusToast?.('info', 'Config', 'reloaded ~/.config/nexus');
+  }
+  window.nexus.config.get().then((snap) => loadConfig(snap, true)).catch((err) => console.error('[nexus] config:', err));
+  window.nexus.config.onChange((snap) => loadConfig(snap, false));
   // scripts de captura (demo, promo) trocam o tema por aqui
   window.NexusTheme = { set: setTheme, next: () => setTheme(THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length]) };
   $('ui').addEventListener('animationend', (e) => {
@@ -697,7 +805,7 @@
     hub.focus();
   });
   paintSound();
-  $('theme-btn').textContent = `Theme: ${THEME_NAMES[theme]}`;
+  $('theme-btn').textContent = `Theme: ${themeName(theme)}`;
 
   // ---------- Abertura ----------
   // 1) CRT ligando  2) ícone traçado  3) nome decodificado  4) slogan + log com barra  5) revelação.

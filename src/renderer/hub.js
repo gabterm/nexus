@@ -177,9 +177,10 @@
   // ---------- Atalhos ----------
   function shortcut(key) {
     if (SHORTCUTS[key]) openApp(SHORTCUTS[key]);
+    else if (key === 'S') window.NexusShot?.(); // modo print (app.js)
   }
   window.addEventListener('keydown', (e) => {
-    if (!e.ctrlKey || !e.shiftKey || e.altKey || !/^Key[TBGD]$/.test(e.code)) return;
+    if (!e.ctrlKey || !e.shiftKey || e.altKey || !/^Key[TBGDS]$/.test(e.code)) return;
     e.preventDefault();
     e.stopPropagation(); // não chega ao shell
     shortcut(e.code.slice(3));

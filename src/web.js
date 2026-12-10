@@ -160,7 +160,7 @@ function setupWeb(getWin) {
     // atalhos do hub (Ctrl+Shift+T/B/G/D) também valem com o foco na página
     wc.on('before-input-event', (e, input) => {
       if (input.type !== 'keyDown' || !input.control || !input.shift || input.alt) return;
-      const key = /^Key[TBGD]$/.test(input.code) ? input.code.slice(3) : null;
+      const key = /^Key[TBGDS]$/.test(input.code) ? input.code.slice(3) : null;
       if (!key) return;
       e.preventDefault();
       const win = getWin();
@@ -252,6 +252,8 @@ function setupWeb(getWin) {
 
   // Capturas de tela: o capturePage da janela não inclui esta view, então ela é fotografada à parte.
   return {
+    // posição da página na janela (para o modo print colar a imagem dela no lugar certo)
+    bounds: () => (view && view.getVisible() ? view.getBounds() : null),
     async capture() {
       if (!view || !view.getVisible()) return null;
       // página que nunca termina de pintar não pode travar a captura: desiste em 5 s

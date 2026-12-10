@@ -95,6 +95,10 @@ html {
   scrollbar-width: thin;
   scrollbar-color: rgba(var(--rgb), 0.4) transparent;
 }
+/* fundo translúcido (opacity na config): troca só a cor de fundo da página; o resto do desenho segue igual */
+html.translucent, html.translucent body { background-color: var(--page-bg) !important; }
+html.translucent body { background-image: radial-gradient(rgba(var(--rgb), 0.07) 1px, transparent 1.2px), radial-gradient(ellipse 80% 60% at 50% -10%, rgba(var(--rgb), 0.06), transparent 70%); background-size: 22px 22px, auto; }
+html.translucent .xterm .xterm-viewport { background: transparent !important; }
 html, body {
   margin: 0;
   height: 100%;
@@ -693,6 +697,7 @@ canvas.graph.tall { height: 46px; }
 }
 .theme-menu button:hover, .theme-menu button:focus-visible { background: rgba(var(--hud-rgb), 0.14); outline: none; }
 .theme-menu button[aria-checked="true"] { color: rgb(var(--hud-rgb)); }
+.theme-menu button.sep { border-top: 1px solid rgba(var(--rgb), 0.25); margin-top: 4px; padding-top: 10px; }
 .theme-menu button[aria-checked="true"]::after { content: "●"; margin-left: auto; font-size: 9px; }
 .theme-sw {
   display: flex;
@@ -1013,7 +1018,11 @@ canvas.graph.tall { height: 46px; }
 .mount { display: flex; align-items: center; gap: 10px; font-size: 12px; }
 .mount .seg { flex: 1; min-width: 40px; height: 8px; }
 .mount #mount-text[hidden], .mount .seg[hidden] { display: none; }
-.mount #sound-btn { margin-left: auto; } /* sem o disco, os botões ficam à direita */
+.mount #shot-btn { margin-left: auto; } /* sem o disco, os botões ficam à direita */
+/* modo print: some o que não deve sair no PNG; depois, um flash de câmera */
+html.shooting .toasts, html.shooting .theme-menu, html.shooting .hub-menu { visibility: hidden !important; }
+.shot-flash { position: fixed; inset: 0; z-index: 90; pointer-events: none; background: rgb(var(--accent-rgb)); animation: shot-flash 0.45s ease-out forwards; }
+@keyframes shot-flash { from { opacity: 0.45; } to { opacity: 0; } }
 .foot-btn {
   background: none;
   color: inherit;

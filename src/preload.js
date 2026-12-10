@@ -17,6 +17,11 @@ contextBridge.exposeInMainWorld('nexus', {
   onSlow: (cb) => on('sys:slow', cb),
   onFiles: (cb) => on('fs:list', cb),
   onFocus: (cb) => on('win:focus', cb), // foco da janela (modo econômico)
+  shot: () => ipcRenderer.invoke('shot:take'), // modo print: salva PNG e copia
+  config: {
+    get: () => ipcRenderer.invoke('config:get'),
+    onChange: (cb) => on('config:changed', cb), // config.toml, themes/ ou pywal mudaram
+  },
   readFile: (name) => ipcRenderer.invoke('fs:read', String(name)),
   fileInfo: (name) => ipcRenderer.invoke('fs:info', String(name)),
   pdf: {

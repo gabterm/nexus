@@ -13,6 +13,8 @@ const { readForView, infoForPanel } = require('./viewer');
 const { setupPdf } = require('./pdfview');
 const { setupGit } = require('./git');
 const { setupDocker } = require('./docker');
+const { setupConfig, readConfig } = require('./config');
+const { setupShot } = require('./shot');
 
 let pty = null;
 try {
@@ -57,6 +59,11 @@ if (CAPTURE) {
   app.setPath('userData', profile);
 }
 
+// Config do usuário (~/.config/nexus). Capturas usam o padrão, para o README não depender dos dotfiles de quem roda
+// (NEXUS_CONFIG_TEST=1 lê a config de verdade, para testar). Opacidade < 1 cria a janela transparente (só na abertura).
+const USE_CONFIG = !CAPTURE || process.env.NEXUS_CONFIG_TEST === '1';
+const TRANSPARENT = USE_CONFIG && readConfig().opacity < 1;
+
 function createWindow() {
   const snapshotMode = Boolean(CAPTURE);
   win = new BrowserWindow({
@@ -64,7 +71,8 @@ function createWindow() {
     height: 950,
     minWidth: 1100,
     minHeight: 700,
-    backgroundColor: '#05080d',
+    backgroundColor: TRANSPARENT ? '#00000000' : '#05080d',
+    transparent: TRANSPARENT,
     icon: path.join(__dirname, '..', 'build', 'icons', '256x256.png'), // barra de tarefas e Alt+Tab
     autoHideMenuBar: true,
     show: false,
@@ -496,6 +504,9 @@ const web = setupWeb(() => win);
 const pdf = setupPdf(() => win);
 setupGit(ipcMain, () => lastCwd || homeDir()); // aba Git: repositório da pasta atual do shell
 setupDocker(ipcMain);
+setupShot(ipcMain, () => win, web, () => (USE_CONFIG ? readConfig().shot.dir : null)); // modo print (Ctrl+Shift+S)
+if (USE_CONFIG) setupConfig(ipcMain, send, { create: !CAPTURE, extra: () => ({ transparent: TRANSPARENT }) });
+else ipcMain.handle('config:get', () => ({ config: readConfig.defaults, themes: [], wal: null, transparent: false }));
 if (!CAPTURE) setupMusic(() => win); // capturas não abrem o player (usam perfil temporário)
 // Capturas com NEXUS_DEMO_MUSIC=1: uma faixa fictícia tocando, para o mini player aparecer.
 if (CAPTURE && process.env.NEXUS_DEMO_MUSIC === '1') {

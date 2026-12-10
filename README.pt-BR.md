@@ -246,6 +246,33 @@ sudo bash scripts/apparmor-dev.sh            # para desfazer: sudo bash scripts/
 | `npm run demo` | Grava a demo animada (`docs/demo.webp` e `docs/demo.gif`) |
 | `npm run icons` | Gera o ícone do app a partir de `build/icon.svg` e `build/icon-small.svg` em `build/icons/` |
 
+## Personalização (ricing)
+
+O NEXUS lê as configurações de arquivos, então cabe nos seus dotfiles. Na primeira execução ele cria
+`~/.config/nexus/` com um `config.toml` comentado e um tema de exemplo; salve um arquivo e o NEXUS recarrega na hora.
+
+```toml
+# ~/.config/nexus/config.toml
+[appearance]
+theme = "wal"                  # um tema embutido, "wal" ou um arquivo de themes/ (ex.: "gruvbox")
+opacity = 0.9                  # fundo translúcido para o blur do compositor (vale depois de reabrir)
+font = "JetBrainsMono Nerd Font"
+font_size = 14
+
+[shot]
+hide = ["ip", "user", "host"]  # também: processes, cwd
+dir = "~/Pictures/rice"
+```
+
+- **Temas próprios:** um `.toml` em `~/.config/nexus/themes/` com `text`, `accent` e `bg` (e, se quiser, `hud`,
+  `warn`, `alert` e as 16 cores `ansi`) aparece no menu **Theme**.
+- **pywal:** o tema `wal` pega as cores de `~/.cache/wal/colors.json` (pywal, ou wallust/matugen gerando o mesmo
+  arquivo): fundo e texto da paleta, a cor mais saturada como destaque e o tom mais distante dela para o HUD. Trocou
+  o wallpaper, o NEXUS acompanha.
+- **Print limpo:** **Shot** (ou `Ctrl+Shift+S`) esconde os seus IPs, usuário e máquina (e o que mais estiver em
+  `hide`), salva um PNG em `~/Pictures/nexus` (ou em `dir`) e copia para a área de transferência. O texto do próprio
+  terminal não é mexido: limpe a tela ou rode o fastfetch antes.
+
 ## Atalhos
 
 | Tecla | Ação |
@@ -253,6 +280,7 @@ sudo bash scripts/apparmor-dev.sh            # para desfazer: sudo bash scripts/
 | `F11` | Tela cheia |
 | `Ctrl+Shift+C` / `Ctrl+Shift+V` | Copiar / colar |
 | `Ctrl+Shift+T` / `B` / `G` / `D` | Abrir ou trazer o Terminal / Web / Git / Docker no hub |
+| `Ctrl+Shift+S` | Print limpo (esconde IPs, usuário e máquina; salva e copia um PNG) |
 | `Ctrl+Shift+F12` | DevTools |
 | `exit` ou `Alt+F4` | Fechar |
 
@@ -280,6 +308,8 @@ src/
 ├── pdfview.js       PDF no visualizador (leitor embutido do Chromium, view isolada)
 ├── git.js           aba Git (roda o git na pasta do shell, caminhos validados)
 ├── docker.js        aba Docker (containers, uso, logs, iniciar/parar/reiniciar)
+├── config.js        ~/.config/nexus: config.toml, temas em arquivo e cores do pywal, recarregados ao salvar
+├── shot.js          print limpo: janela + página do Web, PNG e área de transferência
 ├── adblock.js       bloqueador de anúncios e rastreadores do mini navegador
 ├── music.js         view do YouTube Music e leitura da faixa atual
 ├── preload.js       ponte IPC exposta como window.nexus

@@ -245,6 +245,33 @@ sudo bash scripts/apparmor-dev.sh            # undo: sudo bash scripts/apparmor-
 | `npm run demo` | Records the animated demo (`docs/demo.webp` and `docs/demo.gif`) |
 | `npm run icons` | Renders the app icon from `build/icon.svg` and `build/icon-small.svg` into `build/icons/` |
 
+## Ricing
+
+NEXUS reads its settings from files, so it fits in your dotfiles. On first run it creates `~/.config/nexus/` with a
+commented `config.toml` and an example theme; save a file and NEXUS reloads it on the spot.
+
+```toml
+# ~/.config/nexus/config.toml
+[appearance]
+theme = "wal"                  # a built-in theme, "wal", or a file in themes/ (e.g. "gruvbox")
+opacity = 0.9                  # translucent background for your compositor's blur (applies after a restart)
+font = "JetBrainsMono Nerd Font"
+font_size = 14
+
+[shot]
+hide = ["ip", "user", "host"]  # also: processes, cwd
+dir = "~/Pictures/rice"
+```
+
+- **Your own themes:** drop a `.toml` in `~/.config/nexus/themes/` with `text`, `accent` and `bg` (plus optional
+  `hud`, `warn`, `alert` and 16 `ansi` colors) and it shows up in the **Theme** menu.
+- **pywal:** the `wal` theme takes its colors from `~/.cache/wal/colors.json` (pywal, or wallust/matugen writing the
+  same file): background and text from the palette, the most saturated color as the accent and the farthest hue for
+  the HUD. Change your wallpaper and NEXUS follows.
+- **Clean screenshots:** **Shot** (or `Ctrl+Shift+S`) hides your IPs, user and host (and whatever else `hide` lists),
+  saves a PNG to `~/Pictures/nexus` (or `dir`) and copies it to the clipboard. The terminal text itself is left as is,
+  so clear it or run fastfetch first.
+
 ## Shortcuts
 
 | Key | Action |
@@ -252,6 +279,7 @@ sudo bash scripts/apparmor-dev.sh            # undo: sudo bash scripts/apparmor-
 | `F11` | Fullscreen |
 | `Ctrl+Shift+C` / `Ctrl+Shift+V` | Copy / paste |
 | `Ctrl+Shift+T` / `B` / `G` / `D` | Open or bring up the Terminal / Web / Git / Docker in the hub |
+| `Ctrl+Shift+S` | Clean screenshot (hides IPs, user and host; saves and copies a PNG) |
 | `Ctrl+Shift+F12` | DevTools |
 | `exit` or `Alt+F4` | Quit |
 
@@ -279,6 +307,8 @@ src/
 ├── pdfview.js       PDF in the viewer (Chromium's built-in reader, isolated view)
 ├── git.js           Git tab backend (runs git in the shell's folder, validated paths)
 ├── docker.js        Docker tab backend (containers, stats, logs, start/stop/restart)
+├── config.js        ~/.config/nexus: config.toml, theme files and pywal colors, reloaded on save
+├── shot.js          clean screenshot: window + web page, PNG and clipboard
 ├── adblock.js       ad and tracker blocker for the mini browser
 ├── music.js         YouTube Music view and now-playing reader
 ├── preload.js       IPC bridge exposed as window.nexus
