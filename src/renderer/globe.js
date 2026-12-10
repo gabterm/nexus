@@ -178,7 +178,7 @@
     bindInput() {
       const cv = this.canvas;
       let drag = null;
-      const R0 = () => (this.size ? (Math.min(this.size.w, this.size.h) * 0.42) / this.size.dpr : 100);
+      const R0 = () => (this.size ? (Math.min(this.size.w, this.size.h) * 0.46) / this.size.dpr : 100);
       cv.addEventListener('pointerdown', (e) => {
         if (e.button !== 0) return;
         drag = { x: e.clientX, y: e.clientY, t: performance.now(), moved: 0 };
@@ -361,7 +361,7 @@
       const { w, h, dpr } = this.size;
       const ctx = this.ctx;
       const c = this.colors;
-      const R = Math.min(w, h) * 0.42 * this.zoom;
+      const R = Math.min(w, h) * 0.46 * this.zoom;
       const cx = w / 2;
       const cy = h / 2;
       const cr = Math.cos(this.rot);

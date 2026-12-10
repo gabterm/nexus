@@ -66,14 +66,15 @@ security and performance in mind.
 - **Storage and GPU**: every real disk with used/total; GPU model and VRAM (usage and temperature on drivers that
   expose them without root, such as NVIDIA).
 - **Processes**: top 6 by CPU and the task count.
+- **Global view:** a globe with real-time day and night (computed from the sun's position), you on the map (from
+  your system time zone) and world cities. Drag to rotate, scroll to zoom, double-click to reset; hover a city for
+  its local time and click it to pin a clock to the panel (up to 4). It sits at the bottom of the
+  system panel and shows when the window is at least ~940 px tall.
 
 **Network**
 - Connection (Ethernet speed or Wi-Fi name), interface, full IPv4 and IPv6, gateway and DNS.
 - Latency and packet loss to your gateway (local network only).
 - 90 s download/upload chart with peaks and totals.
-- **Global view:** a globe with real-time day and night (computed from the sun's position), you on the map (from
-  your system time zone) and world cities. Drag to rotate, scroll to zoom, double-click to reset; hover a city for
-  its local time and click it to pin a clock to the panel (up to 4).
 
 **App hub**
 - The center is a hub with apps in tabs: **Terminal**, **Web**, **Git** and **Docker**; **+** opens whichever is

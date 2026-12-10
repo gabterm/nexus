@@ -66,14 +66,15 @@ em segurança e desempenho.
 - **Armazenamento e GPU**: cada disco real com usado/total; modelo e VRAM da GPU (uso e temperatura nos drivers que
   informam isso sem root, como NVIDIA).
 - **Processos**: os 6 que mais usam CPU e o total de tarefas.
+- **Global view:** globo com dia e noite em tempo real (pela posição do sol), você no mapa (pelo fuso horário do
+  sistema) e cidades do mundo. Arraste para girar, use a roda para zoom e duplo clique para voltar; passe o mouse numa
+  cidade para ver a hora de lá e clique para fixar um relógio no painel (até 4). Fica no fim do painel de
+  sistema e aparece com a janela a partir de ~940 px de altura.
 
 **Rede**
 - Conexão (velocidade da Ethernet ou nome do Wi-Fi), interface, IPv4 e IPv6 completos, gateway e DNS.
 - Latência e perda de pacotes até o gateway (só a rede local).
 - Gráfico de 90 s de download/upload com picos e totais.
-- **Global view:** globo com dia e noite em tempo real (pela posição do sol), você no mapa (pelo fuso horário do
-  sistema) e cidades do mundo. Arraste para girar, use a roda para zoom e duplo clique para voltar; passe o mouse numa
-  cidade para ver a hora de lá e clique para fixar um relógio no painel (até 4).
 
 **Hub de apps**
 - O centro é um hub com apps em abas: **Terminal**, **Web**, **Git** e **Docker**; o **+** abre o que estiver fechado

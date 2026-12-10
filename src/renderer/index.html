@@ -51,7 +51,7 @@
         </div>
       </div>
 
-      <div class="block grow">
+      <div class="block">
         <div class="block-title"><span>CPU usage</span><span id="cpu-model" class="dim">—</span></div>
         <div class="core-row">
           <svg id="cpu-core" class="core-svg" viewBox="-100 -100 200 200" role="img" aria-label="CPU usage"></svg>
@@ -84,6 +84,15 @@
         <div class="block-title"><span>Storage</span><span id="gpu-model" class="dim">—</span></div>
         <div id="disks" class="disks"></div>
         <div class="kv-row"><small>GPU</small><span id="gpu-info" class="num">—</span></div>
+      </div>
+
+      <div class="block grow globe-block">
+        <div class="block-title"><span>Global view</span><span class="dim">day · night · world clocks</span></div>
+        <canvas id="globe" tabindex="0" role="img"
+                aria-label="Globe with day and night, your time zone and world cities. Drag to rotate, scroll to zoom, double-click to reset, click a city to pin its clock"
+                title="Drag to rotate · scroll to zoom · double-click to reset · click a city to pin its clock"></canvas>
+        <div id="globe-tip" class="globe-tip" hidden></div>
+        <div id="globe-clocks" class="globe-clocks" hidden></div>
       </div>
 
     </section>
@@ -215,6 +224,7 @@
           <dt>DNS</dt><dd id="dns" class="num">—</dd>
           <dt>Latency</dt><dd><span id="ping" class="num">—</span> <small class="dim">loss</small> <span id="loss" class="num">—</span></dd>
         </dl>
+        <small class="dim host-line" id="host">—</small>
       </div>
 
       <div class="block">
@@ -223,17 +233,6 @@
           <thead><tr><th>pid</th><th>name</th><th>cpu</th><th>mem</th></tr></thead>
           <tbody id="procs"></tbody>
         </table>
-      </div>
-
-      <div class="block grow globe-block">
-        <div class="block-title"><span>Global view</span><span class="dim">day · night · world clocks</span></div>
-        <canvas id="globe" tabindex="0" role="img"
-                aria-label="Globe with day and night, your time zone and world cities. Drag to rotate, scroll to zoom, double-click to reset, click a city to pin its clock"
-                title="Drag to rotate · scroll to zoom · double-click to reset · click a city to pin its clock"></canvas>
-        <div id="globe-tip" class="globe-tip" hidden></div>
-        <div id="globe-clocks" class="globe-clocks" hidden></div>
-        <div class="regua" aria-hidden="true"></div>
-        <small class="dim" id="host">—</small>
       </div>
 
       <div class="block">
