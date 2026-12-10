@@ -73,9 +73,15 @@ em segurança e desempenho.
 - Gráfico de 90 s de download/upload com picos e totais.
 
 **Hub de apps**
-- O centro é um hub com dois apps em abas, **Terminal** e **Web**; o **+** abre o que estiver fechado
-  (`Ctrl+Shift+T` e `Ctrl+Shift+B` também). Fechar o Terminal só esconde: o shell continua rodando.
+- O centro é um hub com apps em abas: **Terminal**, **Web**, **Git** e **Docker**; o **+** abre o que estiver fechado
+  (`Ctrl+Shift+T`, `B`, `G` e `D` também). Fechar o Terminal só esconde: o shell continua rodando.
 - Com tudo fechado aparece a tela inicial do hub, com um campo de endereço que já abre o Web.
+- **Git** trabalha no repositório da pasta atual do shell: arquivos em stage, alterados e fora do git, o diff do
+  arquivo selecionado, o log, stage/unstage (clique em **±** ou espaço), commit, fetch, pull (só fast-forward) e push
+  (pergunta antes). Usa o seu `git`; operações de rede nunca pedem senha.
+- **Docker** lista todos os containers com CPU, memória, portas e status, filtra por rodando ou projeto do Compose,
+  segue os logs do selecionado e inicia, para ou reinicia (parar e reiniciar perguntam antes). Usa o seu `docker`,
+  então o seu usuário precisa de acesso ao socket do Docker.
 
 **Mini navegador**
 - Aba **Web** do hub, com endereço/busca, voltar, avançar e recarregar. Com ela na frente, o teclado na tela
@@ -246,7 +252,7 @@ sudo bash scripts/apparmor-dev.sh            # para desfazer: sudo bash scripts/
 |---|---|
 | `F11` | Tela cheia |
 | `Ctrl+Shift+C` / `Ctrl+Shift+V` | Copiar / colar |
-| `Ctrl+Shift+T` / `Ctrl+Shift+B` | Abrir ou trazer o Terminal / o Web no hub |
+| `Ctrl+Shift+T` / `B` / `G` / `D` | Abrir ou trazer o Terminal / Web / Git / Docker no hub |
 | `Ctrl+Shift+F12` | DevTools |
 | `exit` ou `Alt+F4` | Fechar |
 
@@ -272,6 +278,8 @@ src/
 ├── web.js           mini navegador (WebContentsView isolada)
 ├── viewer.js        lê um arquivo da pasta atual para o visualizador
 ├── pdfview.js       PDF no visualizador (leitor embutido do Chromium, view isolada)
+├── git.js           aba Git (roda o git na pasta do shell, caminhos validados)
+├── docker.js        aba Docker (containers, uso, logs, iniciar/parar/reiniciar)
 ├── adblock.js       bloqueador de anúncios e rastreadores do mini navegador
 ├── music.js         view do YouTube Music e leitura da faixa atual
 ├── preload.js       ponte IPC exposta como window.nexus
@@ -284,7 +292,9 @@ src/
     ├── keyboard.js  teclado ABNT2 na tela
     ├── sound.js     sons de interface sintetizados (Web Audio)
     ├── floatwin.js  moldura das janelas flutuantes (arrastar, abrir/fechar como CRT, ordem)
-    ├── hub.js       hub de apps no centro (abas Terminal e Web, botão +, tela inicial)
+    ├── hub.js       hub de apps no centro (abas, botão +, tela inicial, confirmação)
+    ├── gitapp.js    aba Git
+    ├── dockerapp.js aba Docker
     ├── web.js       janela do mini navegador
     ├── viewer.js    janela do visualizador de arquivos
     └── music.js     janela de música e mini player

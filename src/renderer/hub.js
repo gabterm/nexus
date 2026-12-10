@@ -1,8 +1,8 @@
 'use strict';
-// NEXUS — hub de apps no centro: Terminal e Web como abas (o + abre o que estiver fechado). Fechar o Terminal só
+// NEXUS — hub de apps no centro: Terminal, Web, Git e Docker como abas (o + abre o que estiver fechado). Fechar o Terminal só
 // esconde (o shell continua rodando); com tudo fechado aparece a tela inicial do hub. Música e visualizador
 // continuam flutuando. Cada app se registra com { label() → [nome, detalhe], title, show(on), focus(), close() }.
-// Atalhos: Ctrl+Shift+T abre/traz o Terminal, Ctrl+Shift+B o Web.
+// Atalhos: Ctrl+Shift+T abre/traz o Terminal, Ctrl+Shift+B o Web, Ctrl+Shift+G o Git e Ctrl+Shift+D o Docker.
 (function () {
   const $ = (id) => document.getElementById(id);
   const tabs = $('hub-tabs');
@@ -10,9 +10,11 @@
   const title = $('term-title');
   const plus = $('hub-plus');
   const menu = $('hub-menu');
-  const ORDER = ['shell', 'web'];
-  const NAMES = { shell: 'Terminal', web: 'Web' };
-  const KEYS = { shell: 'Ctrl+Shift+T', web: 'Ctrl+Shift+B' };
+  const ORDER = ['shell', 'web', 'git', 'docker'];
+  const NAMES = { shell: 'Terminal', web: 'Web', git: 'Git', docker: 'Docker' };
+  const KEYS = { shell: 'Ctrl+Shift+T', web: 'Ctrl+Shift+B', git: 'Ctrl+Shift+G', docker: 'Ctrl+Shift+D' };
+  const ICONS = { shell: '▸_', web: '◎', git: '⎇', docker: '▣' };
+  const SHORTCUTS = { T: 'shell', B: 'web', G: 'git', D: 'docker' };
   const apps = {};
   const open = new Set(['shell']);
   const listeners = [];
@@ -124,7 +126,7 @@
       b.setAttribute('role', 'menuitem');
       const isOpen = open.has(name);
       b.disabled = isOpen;
-      b.innerHTML = `<span class="hub-ico" aria-hidden="true">${name === 'shell' ? '▸_' : '◎'}</span>`;
+      b.innerHTML = `<span class="hub-ico" aria-hidden="true">${ICONS[name]}</span>`; // ícone fixo, sem dado do usuário
       b.append(NAMES[name]);
       const k = document.createElement('kbd');
       k.textContent = isOpen ? 'open' : KEYS[name];
@@ -174,16 +176,57 @@
 
   // ---------- Atalhos ----------
   function shortcut(key) {
-    if (key === 'T') openApp('shell');
-    else if (key === 'B') openApp('web');
+    if (SHORTCUTS[key]) openApp(SHORTCUTS[key]);
   }
   window.addEventListener('keydown', (e) => {
-    if (!e.ctrlKey || !e.shiftKey || e.altKey || (e.code !== 'KeyT' && e.code !== 'KeyB')) return;
+    if (!e.ctrlKey || !e.shiftKey || e.altKey || !/^Key[TBGD]$/.test(e.code)) return;
     e.preventDefault();
     e.stopPropagation(); // não chega ao shell
     shortcut(e.code.slice(3));
   }, true);
   window.nexus.web.onHubKey((key) => shortcut(key)); // vindo da página do Web (ela tem o foco do teclado)
+
+  // ---------- Confirmação (Push, parar container...) ----------
+  // Caixa no estilo do HUD; Enter confirma, Esc cancela. Devolve uma promise com true/false.
+  function confirmBox(title, text, okLabel = 'Confirm') {
+    return new Promise((resolve) => {
+      const back = document.createElement('div');
+      back.className = 'confirm-back';
+      const box = document.createElement('div');
+      box.className = 'confirm';
+      box.setAttribute('role', 'alertdialog');
+      box.setAttribute('aria-modal', 'true');
+      const h = document.createElement('b');
+      h.textContent = title;
+      const p = document.createElement('p');
+      p.textContent = text;
+      const row = document.createElement('div');
+      row.className = 'confirm-row';
+      const no = document.createElement('button');
+      no.type = 'button';
+      no.textContent = 'Cancel';
+      const yes = document.createElement('button');
+      yes.type = 'button';
+      yes.className = 'danger';
+      yes.textContent = okLabel;
+      row.append(no, yes);
+      box.append(h, p, row);
+      back.append(box);
+      document.body.append(back);
+      const done = (v) => {
+        back.remove();
+        resolve(v);
+      };
+      no.addEventListener('click', () => done(false));
+      yes.addEventListener('click', () => done(true));
+      back.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') done(false);
+      });
+      back.addEventListener('pointerdown', (e) => { if (e.target === back) done(false); });
+      yes.focus();
+    });
+  }
+  window.NexusConfirm = confirmBox;
 
   window.NexusHub = {
     register(name, app) { apps[name] = app; paint(); },

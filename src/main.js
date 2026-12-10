@@ -11,6 +11,8 @@ const { setupWeb } = require('./web');
 const { setupMusic } = require('./music');
 const { readForView, infoForPanel } = require('./viewer');
 const { setupPdf } = require('./pdfview');
+const { setupGit } = require('./git');
+const { setupDocker } = require('./docker');
 
 let pty = null;
 try {
@@ -492,6 +494,8 @@ function loop(fn, ms, { slowOnEco = false } = {}) {
 ipcMain.handle('sys:static', () => staticInfo());
 const web = setupWeb(() => win);
 const pdf = setupPdf(() => win);
+setupGit(ipcMain, () => lastCwd || homeDir()); // aba Git: repositório da pasta atual do shell
+setupDocker(ipcMain);
 if (!CAPTURE) setupMusic(() => win); // capturas não abrem o player (usam perfil temporário)
 // Capturas com NEXUS_DEMO_MUSIC=1: uma faixa fictícia tocando, para o mini player aparecer.
 if (CAPTURE && process.env.NEXUS_DEMO_MUSIC === '1') {

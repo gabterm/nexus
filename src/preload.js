@@ -39,6 +39,20 @@ contextBridge.exposeInMainWorld('nexus', {
     onSnapshot: (cb) => on('web:snapshot', cb), // só no modo de capturas
     onHubKey: (cb) => on('web:hubkey', cb), // atalho do hub apertado com o foco na página
   },
+  git: {
+    status: () => ipcRenderer.invoke('git:status'),
+    log: () => ipcRenderer.invoke('git:log'),
+    diff: (p, staged, untracked) => ipcRenderer.invoke('git:diff', { path: String(p), staged: Boolean(staged), untracked: Boolean(untracked) }),
+    stage: (p, unstage) => ipcRenderer.invoke('git:stage', { path: String(p), unstage: Boolean(unstage) }),
+    commit: (message) => ipcRenderer.invoke('git:commit', { message: String(message) }),
+    remote: (op) => ipcRenderer.invoke('git:remote', { op: String(op) }),
+  },
+  docker: {
+    list: () => ipcRenderer.invoke('docker:list'),
+    stats: () => ipcRenderer.invoke('docker:stats'),
+    action: (id, action) => ipcRenderer.invoke('docker:action', { id: String(id), action: String(action) }),
+    logs: (id) => ipcRenderer.invoke('docker:logs', { id: String(id) }),
+  },
   music: {
     open: () => ipcRenderer.send('music:open'),
     bounds: (rect) => ipcRenderer.send('music:bounds', rect),

@@ -73,9 +73,15 @@ security and performance in mind.
 - 90 s download/upload chart with peaks and totals.
 
 **App hub**
-- The center is a hub with two apps in tabs, **Terminal** and **Web**; **+** opens whichever is closed
-  (so do `Ctrl+Shift+T` and `Ctrl+Shift+B`). Closing the Terminal only hides it: the shell keeps running.
+- The center is a hub with apps in tabs: **Terminal**, **Web**, **Git** and **Docker**; **+** opens whichever is
+  closed (so do `Ctrl+Shift+T`, `B`, `G` and `D`). Closing the Terminal only hides it: the shell keeps running.
 - With everything closed you get the hub's home screen, with an address field that opens the Web right away.
+- **Git** works on the repository of the shell's current folder: staged, changed and untracked files, the diff of the
+  selected file, the log, stage/unstage (click **±** or press space), commit, fetch, pull (fast-forward only) and
+  push (asks first). It uses your `git`; network operations never prompt for a password.
+- **Docker** lists every container with CPU, memory, ports and status, filters by running or Compose project, follows
+  the logs of the selected one and starts, stops or restarts it (stop and restart ask first). It uses your `docker`,
+  so your user needs access to the Docker socket.
 
 **Mini browser**
 - The hub's **Web** tab, with address/search bar, back, forward and reload. While it's in front, the on-screen
@@ -245,7 +251,7 @@ sudo bash scripts/apparmor-dev.sh            # undo: sudo bash scripts/apparmor-
 |---|---|
 | `F11` | Fullscreen |
 | `Ctrl+Shift+C` / `Ctrl+Shift+V` | Copy / paste |
-| `Ctrl+Shift+T` / `Ctrl+Shift+B` | Open or bring up the Terminal / the Web in the hub |
+| `Ctrl+Shift+T` / `B` / `G` / `D` | Open or bring up the Terminal / Web / Git / Docker in the hub |
 | `Ctrl+Shift+F12` | DevTools |
 | `exit` or `Alt+F4` | Quit |
 
@@ -271,6 +277,8 @@ src/
 ├── web.js           mini browser (isolated WebContentsView)
 ├── viewer.js        reads a file of the current folder for the viewer
 ├── pdfview.js       PDF in the viewer (Chromium's built-in reader, isolated view)
+├── git.js           Git tab backend (runs git in the shell's folder, validated paths)
+├── docker.js        Docker tab backend (containers, stats, logs, start/stop/restart)
 ├── adblock.js       ad and tracker blocker for the mini browser
 ├── music.js         YouTube Music view and now-playing reader
 ├── preload.js       IPC bridge exposed as window.nexus
@@ -283,7 +291,9 @@ src/
     ├── keyboard.js  on-screen ABNT2 keyboard
     ├── sound.js     synthesized UI sounds (Web Audio)
     ├── floatwin.js  floating window frame (drag, CRT open/close, stacking)
-    ├── hub.js       app hub in the center (Terminal and Web tabs, + button, home screen)
+    ├── hub.js       app hub in the center (tabs, + button, home screen, confirm dialog)
+    ├── gitapp.js    Git tab
+    ├── dockerapp.js Docker tab
     ├── web.js       mini browser window
     ├── viewer.js    file viewer window
     └── music.js     music window and mini player

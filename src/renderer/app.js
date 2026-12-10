@@ -604,6 +604,13 @@
   });
 
   // ---------- Teclado ----------
+  function fieldKey(seq) {
+    const el = document.activeElement;
+    if (!(el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement)) return;
+    if (seq === '\x7f') el.value = el.value.slice(0, -1);
+    else if (seq === '\r' && el instanceof HTMLTextAreaElement) el.value += '\n';
+    else if ([...seq].length === 1 && seq >= ' ') el.value += seq;
+  }
   function homeKey(seq) {
     const input = $('hub-web-url');
     if (seq === '\r') $('hub-web-form').requestSubmit();
@@ -614,7 +621,8 @@
     sound.play(seq === '\r' ? 'enter' : seq === ' ' ? 'space' : seq === '\x7f' ? 'back' : 'key');
     if (hub.active() === 'web') window.nexus.web.key(seq); // Web na frente: digita na página
     else if (hub.active() === 'shell') window.nexus.write(seq);
-    else homeKey(seq); // tela inicial: digita no endereço do Web
+    else if (!hub.active()) homeKey(seq); // tela inicial: digita no endereço do Web
+    else fieldKey(seq); // Git/Docker: digita no campo com foco (ex.: mensagem de commit)
     hub.focus();
   });
 

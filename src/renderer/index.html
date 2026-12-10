@@ -121,6 +121,65 @@
           </div>
           <footer class="webwin-status web-foot"><span id="web-status">Ready</span><span id="web-blocked" class="web-blocked"></span></footer>
         </section>
+        <!-- aba Git: repositório da pasta atual do shell (gitapp.js) -->
+        <section id="git" class="hubapp" hidden aria-label="Git">
+          <div class="app-bar">
+            <span id="git-branch" class="app-chip">—</span>
+            <span id="git-ab" class="app-chip acc" hidden></span>
+            <span id="git-where" class="app-dim"></span>
+            <span class="app-actions">
+              <button id="git-fetch" type="button">Fetch</button>
+              <button id="git-pull" type="button">Pull</button>
+              <button id="git-commit" type="button" aria-expanded="false">Commit…</button>
+              <button id="git-push" type="button">Push</button>
+            </span>
+          </div>
+          <div id="git-empty" class="app-empty" hidden></div>
+          <div id="git-main" class="git-main">
+            <div class="app-col git-files">
+              <div id="git-compose" class="git-compose" hidden>
+                <textarea id="git-msg" rows="3" spellcheck="false" placeholder="commit message (Ctrl+Enter to commit)" aria-label="Commit message"></textarea>
+                <div class="git-compose-row"><span id="git-compose-info" class="app-dim"></span><button id="git-do-commit" type="button">Commit</button></div>
+              </div>
+              <div id="git-list" class="git-list" tabindex="0" role="listbox" aria-label="Changed files"></div>
+              <div class="app-dim git-hint">click: diff · space or ±: stage / unstage</div>
+            </div>
+            <div class="app-col git-diff-col">
+              <div class="app-h"><span id="git-diff-name">no file selected</span><span id="git-diff-stat"></span></div>
+              <pre id="git-diff" class="git-diff"></pre>
+            </div>
+            <div class="app-col git-log-col">
+              <div class="app-h"><span>Log</span><span id="git-log-branch"></span></div>
+              <div id="git-log" class="git-log"></div>
+            </div>
+          </div>
+        </section>
+        <!-- aba Docker: containers da máquina (dockerapp.js) -->
+        <section id="docker" class="hubapp" hidden aria-label="Docker">
+          <div class="app-bar">
+            <span id="dk-version" class="app-chip">Docker</span>
+            <span id="dk-count" class="app-chip acc">—</span>
+            <span id="dk-images" class="app-dim"></span>
+            <span class="app-actions">
+              <button id="dk-all" type="button" aria-pressed="true">All</button>
+              <button id="dk-running" type="button" aria-pressed="false">Running</button>
+              <select id="dk-project" aria-label="Compose project"><option value="">All projects</option></select>
+            </span>
+          </div>
+          <div id="dk-empty" class="app-empty" hidden></div>
+          <div id="dk-main" class="dk-main">
+            <div class="app-col dk-table-col">
+              <table class="dk-table">
+                <thead><tr><th></th><th>name</th><th>image</th><th>ports</th><th>cpu</th><th>mem</th><th>status</th><th></th></tr></thead>
+                <tbody id="dk-rows"></tbody>
+              </table>
+            </div>
+            <div class="app-col dk-logs-col">
+              <div class="app-h"><span id="dk-logs-name">Logs</span><button id="dk-follow" class="app-link" type="button" aria-pressed="true">follow ●</button></div>
+              <pre id="dk-logs" class="dk-logs"></pre>
+            </div>
+          </div>
+        </section>
         <!-- tela inicial do hub: aparece com tudo fechado -->
         <div id="hub-home" class="hub-home">
           <svg id="hub-core" class="core-svg" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
@@ -283,6 +342,8 @@
   <script src="app.js"></script>
   <script src="floatwin.js"></script>
   <script src="web.js"></script>
+  <script src="gitapp.js"></script>
+  <script src="dockerapp.js"></script>
   <script src="music.js"></script>
   <script src="viewer.js"></script>
 </body>
