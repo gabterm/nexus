@@ -201,7 +201,7 @@
     hub.focus();
   }
   document.addEventListener('mouseup', (e) => {
-    if (e.target instanceof Element && e.target.closest('#web')) return; // mini navegador cuida do foco
+    if (e.target instanceof Element && e.target.closest('#web, #globe')) return; // navegador e globo cuidam do foco
     if (!window.getSelection()?.toString()) hub.focus();
   });
 
@@ -309,7 +309,7 @@
     netGraph.data[0] = netGraph.data[0].map((_, i) => 180e3 + 140e3 * Math.max(0, Math.sin(i / 7)) + 40e3 * Math.sin(i * 1.7));
     netGraph.data[1] = netGraph.data[1].map((_, i) => 30e3 + 25e3 * Math.max(0, Math.sin(i / 5 + 1)));
   }
-  new window.NexusGlobe($('globe'));
+  window.NexusGlobeView = new window.NexusGlobe($('globe')); // referência para scripts de captura e testes
 
   // ---------- Dados fixos ----------
   // "CoffeeLake-S GT2 [UHD Graphics 630]" → "UHD Graphics 630"

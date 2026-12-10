@@ -226,8 +226,12 @@
       </div>
 
       <div class="block grow globe-block">
-        <div class="block-title"><span>Global view</span><span class="dim">network · active nodes</span></div>
-        <canvas id="globe"></canvas>
+        <div class="block-title"><span>Global view</span><span class="dim">day · night · world clocks</span></div>
+        <canvas id="globe" tabindex="0" role="img"
+                aria-label="Globe with day and night, your time zone and world cities. Drag to rotate, scroll to zoom, double-click to reset, click a city to pin its clock"
+                title="Drag to rotate · scroll to zoom · double-click to reset · click a city to pin its clock"></canvas>
+        <div id="globe-tip" class="globe-tip" hidden></div>
+        <div id="globe-clocks" class="globe-clocks" hidden></div>
         <div class="regua" aria-hidden="true"></div>
         <small class="dim" id="host">—</small>
       </div>

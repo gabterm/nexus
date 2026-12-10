@@ -71,6 +71,9 @@ em segurança e desempenho.
 - Conexão (velocidade da Ethernet ou nome do Wi-Fi), interface, IPv4 e IPv6 completos, gateway e DNS.
 - Latência e perda de pacotes até o gateway (só a rede local).
 - Gráfico de 90 s de download/upload com picos e totais.
+- **Global view:** globo com dia e noite em tempo real (pela posição do sol), você no mapa (pelo fuso horário do
+  sistema) e cidades do mundo. Arraste para girar, use a roda para zoom e duplo clique para voltar; passe o mouse numa
+  cidade para ver a hora de lá e clique para fixar um relógio no painel (até 4).
 
 **Hub de apps**
 - O centro é um hub com apps em abas: **Terminal**, **Web**, **Git** e **Docker**; o **+** abre o que estiver fechado
@@ -289,7 +292,7 @@ dir = "~/Pictures/rice"
 - A interface roda com `sandbox` e `contextIsolation`, sem `nodeIntegration`, e só fala com o processo principal por
   uma ponte IPC mínima (`src/preload.js`). Uma CSP rígida bloqueia scripts e conexões externas.
 - **Nenhuma chamada para a internet por conta própria.** Ping e perda de pacotes vão só até o gateway local, as fontes
-  vêm embutidas e o globo não geolocaliza nada. A rede só é usada quando você abre uma página no mini navegador ou
+  vêm embutidas e o globo não geolocaliza nada (o seu ponto vem do fuso horário do sistema). A rede só é usada quando você abre uma página no mini navegador ou
   a janela de música.
 - O mini navegador é uma view separada e em sandbox: sem Node, sem acesso à ponte do app, sessão só em memória
   (cookies somem ao fechar), permissões e downloads negados, só http/https.
@@ -318,7 +321,7 @@ src/
     ├── style.css    tokens de design, temas e grade
     ├── app.js       liga terminal, painéis, alertas e avisos
     ├── graphs.js    gráficos em canvas
-    ├── globe.js     globo wireframe (desenho em lote)
+    ├── globe.js     globo interativo: dia/noite, fuso, relógios do mundo (desenho em lote)
     ├── keyboard.js  teclado ABNT2 na tela
     ├── sound.js     sons de interface sintetizados (Web Audio)
     ├── floatwin.js  moldura das janelas flutuantes (arrastar, abrir/fechar como CRT, ordem)
