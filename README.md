@@ -66,15 +66,15 @@ security and performance in mind.
 - **Storage and GPU**: every real disk with used/total; GPU model and VRAM (usage and temperature on drivers that
   expose them without root, such as NVIDIA).
 - **Processes**: top 6 by CPU and the task count.
-- **Global view:** a globe with real-time day and night (computed from the sun's position), you on the map (from
-  your system time zone) and world cities. Drag to rotate, scroll to zoom, double-click to reset; hover a city for
-  its local time and click it to pin a clock to the panel (up to 4). It sits at the bottom of the
-  system panel and shows when the window is at least ~940 px tall.
 
 **Network**
 - Connection (Ethernet speed or Wi-Fi name), interface, full IPv4 and IPv6, gateway and DNS.
 - Latency and packet loss to your gateway (local network only).
-- 90 s download/upload chart with peaks and totals.
+- Live download and upload (hover it for the total since boot).
+- **Global view:** a globe with real-time day and night (computed from the sun's position), you on the map (from
+  your system time zone) and world cities. Drag to rotate, scroll to zoom, double-click to reset; hover a city for
+  its local time and click it to pin a clock to the panel (up to 4). It sits under the processes
+  and hides on screens under ~820 px tall.
 
 **App hub**
 - The center is a hub with apps in tabs: **Terminal**, **Web**, **Git** and **Docker**; **+** opens whichever is
@@ -135,8 +135,8 @@ security and performance in mind.
       <sub><b>System</b>: CPU core gauge, history, segmented per-core bars, 1/5/15 min averages, memory and swap bands, disks and GPU</sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="docs/screenshots/detail-network.png" alt="Network panel: connection, IPv4, IPv6, gateway, DNS, latency, top processes with CPU blocks, traffic gauge and chart"><br>
-      <sub><b>Network</b>: full addresses, DNS, latency and packet loss, top processes and a traffic gauge (download outside, upload inside, latency in the middle)</sub>
+      <img src="docs/screenshots/detail-network.png" alt="Network panel: connection, IPv4, IPv6, gateway, DNS, latency, traffic, top processes with CPU blocks and the globe"><br>
+      <sub><b>Network</b>: full addresses, DNS, latency and packet loss, live traffic, top processes and the interactive globe</sub>
     </td>
   </tr>
   <tr>

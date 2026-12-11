@@ -246,7 +246,6 @@
   hud.planta($('planta'));
   hud.moldura($('term-moldura'), $('term-frame'));
   const cpuCore = hud.nucleo($('cpu-core'), { rotulo: 'CPU' });
-  const netCore = hud.nucleo($('net-core'), { rotulo: 'MS', interna: true });
   const memSeg = hud.faixa($('mem-seg'), 30);
   const swapSeg = hud.faixa($('swap-seg'), 30);
   const mountSeg = hud.faixa($('mount-seg'), 40);
@@ -303,12 +302,6 @@
     }
   }
 
-  // ---------- Rede (gráfico) ----------
-  const netGraph = new LineGraph($('net-graph'), { series: 2, size: 90, area: true, yLabels: true, format: (v) => bytes(v, '/s') });
-  if (SNAPSHOT) {
-    netGraph.data[0] = netGraph.data[0].map((_, i) => 180e3 + 140e3 * Math.max(0, Math.sin(i / 7)) + 40e3 * Math.sin(i * 1.7));
-    netGraph.data[1] = netGraph.data[1].map((_, i) => 30e3 + 25e3 * Math.max(0, Math.sin(i / 5 + 1)));
-  }
   window.NexusGlobeView = new window.NexusGlobe($('globe')); // referência para scripts de captura e testes
 
   // ---------- Dados fixos ----------
@@ -345,8 +338,6 @@
   }
 
   // ---------- Tick rápido (1 s) ----------
-  let rxPeak = 0;
-  let txPeak = 0;
   window.nexus.onTick((t) => {
     cpuGraph.push(t.load);
     cpuHistory.push(t.load);
@@ -377,15 +368,10 @@
     $('swap-text').textContent = bytes(t.swapUsed);
 
     if (t.net) {
-      netGraph.push(t.net.rx, t.net.tx);
-      rxPeak = Math.max(...netGraph.data[0]);
-      txPeak = Math.max(...netGraph.data[1]);
+      // tráfego: uma linha no Network status (o painel com gráfico deu lugar ao globo); total desde o boot na dica
       $('rx').textContent = bytes(t.net.rx, '/s');
       $('tx').textContent = bytes(t.net.tx, '/s');
-      netCore.set(rxPeak ? t.net.rx / rxPeak : 0, txPeak ? t.net.tx / txPeak : 0);
-      $('rx-peak').textContent = bytes(rxPeak, '/s');
-      $('tx-peak').textContent = bytes(txPeak, '/s');
-      $('net-total').textContent = `Total since boot ↓ ${bytes(t.net.rxTotal)} · ↑ ${bytes(t.net.txTotal)}`;
+      $('traffic').title = `Total since boot ↓ ${bytes(t.net.rxTotal)} · ↑ ${bytes(t.net.txTotal)}`;
     }
     alerts({ cpu: t.load >= 90, temp: t.temp >= 85, mem: ratio >= 0.9 });
     $('power').textContent = t.battery
@@ -505,8 +491,6 @@
     $('gw').textContent = n.gw || '—';
     $('dns').textContent = n.dns.length ? n.dns.join(' · ') : '—';
     $('ping').textContent = ms(n.ping);
-    netCore.valor(!Number.isFinite(n.ping) || n.ping < 0 ? '—' : n.ping < 1 ? '<1' : String(Math.round(n.ping)));
-    netCore.sinal(n.loss >= 1);
     $('loss').textContent = Number.isFinite(n.loss) ? `${n.loss.toFixed(0)}%` : '—';
     level($('loss'), n.loss || 0, 1, 10);
 

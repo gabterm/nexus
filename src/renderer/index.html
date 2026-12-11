@@ -51,7 +51,7 @@
         </div>
       </div>
 
-      <div class="block">
+      <div class="block grow">
         <div class="block-title"><span>CPU usage</span><span id="cpu-model" class="dim">—</span></div>
         <div class="core-row">
           <svg id="cpu-core" class="core-svg" viewBox="-100 -100 200 200" role="img" aria-label="CPU usage"></svg>
@@ -86,14 +86,6 @@
         <div class="kv-row"><small>GPU</small><span id="gpu-info" class="num">—</span></div>
       </div>
 
-      <div class="block grow globe-block">
-        <div class="block-title"><span>Global view</span><span class="dim">day · night · world clocks</span></div>
-        <canvas id="globe" tabindex="0" role="img"
-                aria-label="Globe with day and night, your time zone and world cities. Drag to rotate, scroll to zoom, double-click to reset, click a city to pin its clock"
-                title="Drag to rotate · scroll to zoom · double-click to reset · click a city to pin its clock"></canvas>
-        <div id="globe-tip" class="globe-tip" hidden></div>
-        <div id="globe-clocks" class="globe-clocks" hidden></div>
-      </div>
 
     </section>
 
@@ -222,6 +214,7 @@
           <dt>IPv6</dt><dd id="ip6" class="num">—</dd>
           <dt>Gateway</dt><dd id="gw" class="num">—</dd>
           <dt>DNS</dt><dd id="dns" class="num">—</dd>
+          <dt>Traffic</dt><dd id="traffic"><small class="down">↓</small> <span id="rx" class="num">—</span> <small class="up">↑</small> <span id="tx" class="num">—</span></dd>
           <dt>Latency</dt><dd><span id="ping" class="num">—</span> <small class="dim">loss</small> <span id="loss" class="num">—</span></dd>
         </dl>
         <small class="dim host-line" id="host">—</small>
@@ -235,21 +228,13 @@
         </table>
       </div>
 
-      <div class="block">
-        <div class="block-title"><span>Network traffic</span><span class="dim">last 90 s</span></div>
-        <div class="core-row">
-          <svg id="net-core" class="core-svg" viewBox="-100 -100 200 200" role="img"
-               aria-label="Download (outer band), upload (inner band) and latency (center)"></svg>
-          <div class="core-side">
-            <small class="down">↓ now</small><b id="rx" class="num">0 B/s</b>
-            <small class="up">↑ now</small><b id="tx" class="num">0 B/s</b>
-            <small>↓ peak</small><b id="rx-peak" class="num">—</b>
-            <small>↑ peak</small><b id="tx-peak" class="num">—</b>
-          </div>
-        </div>
-        <canvas id="net-graph" class="graph tall" aria-label="Network traffic: download and upload"></canvas>
-        <div class="regua" aria-hidden="true"></div>
-        <small class="dim" id="net-total">Total —</small>
+      <div class="block grow globe-block">
+        <div class="block-title"><span>Global view</span><span class="dim">day · night · world clocks</span></div>
+        <canvas id="globe" tabindex="0" role="img"
+                aria-label="Globe with day and night, your time zone and world cities. Drag to rotate, scroll to zoom, double-click to reset, click a city to pin its clock"
+                title="Drag to rotate · scroll to zoom · double-click to reset · click a city to pin its clock"></canvas>
+        <div id="globe-tip" class="globe-tip" hidden></div>
+        <div id="globe-clocks" class="globe-clocks" hidden></div>
       </div>
     </section>
 
