@@ -6,9 +6,10 @@
         content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'">
   <title>NEXUS</title>
   <link rel="stylesheet" href="../../node_modules/@xterm/xterm/css/xterm.css">
-  <link rel="stylesheet" href="../../node_modules/@fontsource/rajdhani/latin-500.css">
-  <link rel="stylesheet" href="../../node_modules/@fontsource/rajdhani/latin-600.css">
-  <link rel="stylesheet" href="../../node_modules/@fontsource/share-tech-mono/latin-400.css">
+  <link rel="stylesheet" href="../../node_modules/@fontsource/noto-sans/latin-400.css">
+  <link rel="stylesheet" href="../../node_modules/@fontsource/noto-sans/latin-500.css">
+  <link rel="stylesheet" href="../../node_modules/@fontsource/noto-sans/latin-600.css">
+  <link rel="stylesheet" href="../../node_modules/@fontsource/jetbrains-mono/latin-400.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -39,7 +40,7 @@
   <main id="ui" class="hidden">
     <!-- Coluna esquerda -->
     <section class="col col-left">
-      <header class="panel-head"><span>PANEL</span><span>SYSTEM</span></header>
+      <header class="panel-head"><span>Panel</span><span>System</span></header>
 
       <div class="block">
         <div id="clock" class="clock">00:00:00</div>
@@ -91,7 +92,7 @@
 
     <!-- Hub: Terminal e Web -->
     <section class="col col-center">
-      <header class="panel-head"><span>HUB</span><span id="term-title">MAIN SHELL</span></header>
+      <header class="panel-head"><span>Hub</span><span id="term-title">Main shell</span></header>
       <div class="term-frame" id="term-frame" data-app="shell">
         <svg class="term-moldura" id="term-moldura" aria-hidden="true"></svg>
         <div class="term-tabs">
@@ -203,7 +204,7 @@
 
     <!-- Coluna direita -->
     <section class="col col-right">
-      <header class="panel-head"><span>PANEL</span><span>NETWORK</span></header>
+      <header class="panel-head"><span>Panel</span><span>Network</span></header>
 
       <div class="block">
         <div class="block-title"><span>Network status</span><b id="net-state" class="badge">—</b></div>
@@ -240,7 +241,7 @@
 
     <!-- Arquivos -->
     <section class="col col-files">
-      <header class="panel-head"><span>FILES</span><span id="cwd">~</span></header>
+      <header class="panel-head"><span>Files</span><span id="cwd">~</span></header>
       <div id="files" class="files"></div>
       <div id="files-info" class="files-info" aria-live="polite"></div>
       <!-- Mini player: aparece quando o YouTube Music está tocando algo -->

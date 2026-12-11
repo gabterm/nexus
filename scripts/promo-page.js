@@ -100,14 +100,14 @@ function hook(t) {
   backdrop();
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.font = '500 60px Rajdhani';
+  ctx.font = '500 60px "Noto Sans"';
   ctx.fillStyle = 'rgba(170,207,209,0.75)';
   ctx.fillText(decode(TXT.hook1, t / 0.9), W / 2, H / 2 - 70);
   if (t > 1.1) {
     const p = easeOut((t - 1.1) / 0.35);
     ctx.save();
     ctx.globalAlpha = p;
-    ctx.font = '600 118px Rajdhani';
+    ctx.font = '600 118px "Noto Sans"';
     ctx.fillStyle = 'rgba(236,248,250,0.98)';
     ctx.shadowColor = `rgba(${ACC},0.8)`;
     ctx.shadowBlur = 30;
@@ -135,16 +135,16 @@ function label(shot, u, local) {
   const x = 96;
   const title = TXT.labels[shot.label];
   ctx.save();
-  ctx.font = '600 112px Rajdhani';
+  ctx.font = '600 112px "Noto Sans"';
   const tw = ctx.measureText(title).width;
   ctx.beginPath();
   ctx.rect(x - 10, H - 330, (tw + 40) * inP, 260); // revelação da esquerda para a direita
   ctx.clip();
   ctx.globalAlpha = outP;
-  ctx.font = '500 30px ShareTech';
+  ctx.font = '500 30px "JetBrains Mono"';
   ctx.fillStyle = `rgb(${ACC})`;
   ctx.fillText(`0${shot.label + 1} / 04`, x + 4, H - 250);
-  ctx.font = '600 112px Rajdhani';
+  ctx.font = '600 112px "Noto Sans"';
   ctx.fillStyle = 'rgba(236,248,250,0.98)';
   ctx.shadowColor = 'rgba(0,0,0,0.6)';
   ctx.shadowBlur = 20;
@@ -157,9 +157,9 @@ function label(shot, u, local) {
 
 async function loadFonts() {
   const fonts = [
-    ['Rajdhani', 'rajdhani/files/rajdhani-latin-500-normal.woff2', '500'],
-    ['Rajdhani', 'rajdhani/files/rajdhani-latin-600-normal.woff2', '600'],
-    ['ShareTech', 'share-tech-mono/files/share-tech-mono-latin-400-normal.woff2', '500'],
+    ['Noto Sans', 'noto-sans/files/noto-sans-latin-500-normal.woff2', '500'],
+    ['Noto Sans', 'noto-sans/files/noto-sans-latin-600-normal.woff2', '600'],
+    ['JetBrains Mono', 'jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2', '500'],
   ];
   for (const [family, file, weight] of fonts) {
     const face = new FontFace(family, `url(${url(path.join(CONFIG.root, 'node_modules/@fontsource', file))})`, { weight });
@@ -275,7 +275,7 @@ async function loadFonts() {
     ctx.drawImage(icon, -100, -100, 200, 200);
     ctx.restore();
     ctx.textAlign = 'center';
-    ctx.font = '600 170px Rajdhani';
+    ctx.font = '600 170px "Noto Sans"';
     ctx.letterSpacing = '44px';
     ctx.fillStyle = 'rgba(236,248,250,0.98)';
     ctx.shadowColor = 'rgba(170,207,209,0.55)';
@@ -285,22 +285,22 @@ async function loadFonts() {
     ctx.letterSpacing = '0px';
     const fade = (a) => clamp((t - a) / 0.35);
     ctx.globalAlpha = fade(1.0);
-    ctx.font = '500 54px Rajdhani';
+    ctx.font = '500 54px "Noto Sans"';
     ctx.fillStyle = 'rgba(170,207,209,0.92)';
     ctx.fillText(TXT.tagline, cx, 680);
     ctx.globalAlpha = fade(1.2);
-    ctx.font = '500 36px Rajdhani';
+    ctx.font = '500 36px "Noto Sans"';
     ctx.fillStyle = 'rgba(170,207,209,0.6)';
     ctx.fillText(TXT.meta, cx, 740);
     ctx.globalAlpha = 1;
     const link = 'github.com/gabterm/nexus';
     const n = Math.floor(clamp((t - 1.4) / 0.8) * link.length);
-    ctx.font = '500 48px ShareTech';
+    ctx.font = '500 48px "JetBrains Mono"';
     ctx.fillStyle = `rgb(${ACC})`;
     ctx.fillText(link.slice(0, n) + (n < link.length && t > 1.4 ? '_' : ''), cx, 850);
     if (t > 2.3) {
       ctx.globalAlpha = fade(2.3) * (0.75 + 0.25 * Math.sin((t - 2.3) * 5));
-      ctx.font = '600 40px Rajdhani';
+      ctx.font = '600 40px "Noto Sans"';
       ctx.fillStyle = `rgb(${PINK})`;
       ctx.fillText(TXT.cta, cx, 940);
       ctx.globalAlpha = 1;

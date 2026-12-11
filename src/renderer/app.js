@@ -152,7 +152,7 @@
   let shellTitle = '';
   hub.register('shell', {
     label: () => ['Terminal', shellTitle],
-    get title() { return shellTitle || 'MAIN SHELL'; },
+    get title() { return shellTitle || 'Main shell'; },
     show: (on) => { if (on && term.element) requestAnimationFrame(() => fit.fit()); },
     focus: () => term.focus(),
     close: () => {},
@@ -863,7 +863,7 @@
   async function intro() {
     const box = $('intro');
     const version = await window.nexus.staticInfo().then((i) => i.version).catch(() => '');
-    const tag = `COMMAND SYSTEM${version ? ` · v${version}` : ''}`;
+    const tag = `Command system${version ? ` · v${version}` : ''}`;
     if (SNAPSHOT && !RECORD) return finishIntro();
     if (reduce) {
       box.classList.add('on');

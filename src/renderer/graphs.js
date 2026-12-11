@@ -106,7 +106,7 @@ class LineGraph {
 
     if (this.yLabels) {
       // rótulos da escala sobre uma plaqueta da cor do fundo: um pico alto passa por trás e o texto segue legível
-      ctx.font = `${9 * dpr}px "Share Tech Mono", monospace`;
+      ctx.font = `${9 * dpr}px "JetBrains Mono", monospace`;
       ctx.textAlign = 'right';
       const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#000';
       const label = (text, y, base) => {

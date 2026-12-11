@@ -557,7 +557,7 @@
 
       // cidades (fixadas e sob o mouse em destaque, com o nome); guarda as posições para o mouse
       this.projected = [];
-      ctx.font = `${10 * dpr}px "Share Tech Mono", monospace`;
+      ctx.font = `${10 * dpr}px "JetBrains Mono", monospace`;
       for (const city of this.cities) {
         if (city.name === this.home.city) continue; // a cidade do seu fuso é desenhada como "você"
         const [x, y, z] = proj(city);

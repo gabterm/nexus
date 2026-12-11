@@ -34,7 +34,7 @@
 
   hub.register('web', {
     label: () => ['Web', host],
-    title: 'BROWSER',
+    title: 'Browser',
     show(on) {
       box.hidden = !on;
       frame.refresh();

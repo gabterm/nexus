@@ -359,8 +359,8 @@ ajuda outras pessoas a encontrarem o projeto.
   reaproveitado.
 - Feito com [Electron](https://www.electronjs.org/), [xterm.js](https://xtermjs.org/),
   [node-pty](https://github.com/microsoft/node-pty) e [systeminformation](https://systeminformation.io/).
-- Fontes [Rajdhani](https://fonts.google.com/specimen/Rajdhani) e
-  [Share Tech Mono](https://fonts.google.com/specimen/Share+Tech+Mono) via [Fontsource](https://fontsource.org/),
+- Fontes [Noto Sans](https://fonts.google.com/noto/specimen/Noto+Sans) e
+  [JetBrains Mono](https://www.jetbrains.com/lp/mono/) via [Fontsource](https://fontsource.org/),
   sob a SIL Open Font License 1.1.
 - Terra e litoral do globo do [Natural Earth](https://www.naturalearthdata.com/) (domínio público).
 

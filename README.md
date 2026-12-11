@@ -358,8 +358,8 @@ find it.
 - Built with [Electron](https://www.electronjs.org/), [xterm.js](https://xtermjs.org/),
   [node-pty](https://github.com/microsoft/node-pty) and
   [systeminformation](https://systeminformation.io/).
-- Fonts [Rajdhani](https://fonts.google.com/specimen/Rajdhani) and
-  [Share Tech Mono](https://fonts.google.com/specimen/Share+Tech+Mono) via
+- Fonts [Noto Sans](https://fonts.google.com/noto/specimen/Noto+Sans) and
+  [JetBrains Mono](https://www.jetbrains.com/lp/mono/) via
   [Fontsource](https://fontsource.org/), under the SIL Open Font License 1.1.
 - Globe land and coastlines from [Natural Earth](https://www.naturalearthdata.com/) (public domain).
 

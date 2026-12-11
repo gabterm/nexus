@@ -57,7 +57,7 @@
     tabs.replaceChildren(...els);
     plus.hidden = open.size === ORDER.length; // tudo aberto: nada para o + oferecer
     if (open.size === ORDER.length) showMenu(false);
-    title.textContent = active ? apps[active].title : 'HOME';
+    title.textContent = active ? apps[active].title : 'Home';
   }
 
   function emit() {

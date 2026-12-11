@@ -289,7 +289,7 @@
   }
   hub.register('git', {
     label: () => ['Git', st ? `${st.top.split('/').pop()} · ${st.branch || ''}` : ''],
-    title: 'GIT',
+    title: 'Git',
     show(on) {
       box.hidden = !on;
       if (on) start();

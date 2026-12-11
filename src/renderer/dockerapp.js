@@ -222,7 +222,7 @@
   }
   hub.register('docker', {
     label: () => ['Docker', data ? `${data.containers.filter((c) => c.state === 'running').length} running` : ''],
-    title: 'DOCKER',
+    title: 'Docker',
     show(on) {
       box.hidden = !on;
       if (on) start();
