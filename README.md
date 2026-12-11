@@ -71,7 +71,7 @@ security and performance in mind.
 - Connection (Ethernet speed or Wi-Fi name), interface, full IPv4 and IPv6, gateway and DNS.
 - Latency and packet loss to your gateway (local network only).
 - Live download and upload (hover it for the total since boot).
-- **Global view:** a globe with real-time day and night (computed from the sun's position), you on the map (from
+- **Global view:** a globe with the real continents and coastlines, city lights on the night side, real-time day and night (computed from the sun's position), you on the map (from
   your system time zone) and world cities. Drag to rotate, scroll to zoom, double-click to reset; hover a city for
   its local time and click it to pin a clock to the panel (up to 4). It sits under the processes
   and hides on screens under ~820 px tall.
@@ -322,6 +322,7 @@ src/
     ├── app.js       wires terminal, panels, alerts and toasts
     ├── graphs.js    canvas charts
     ├── globe.js     interactive globe: day/night, time zone, world clocks (batched rendering)
+    ├── globe-data.js  land mask and coastlines (generated from Natural Earth)
     ├── keyboard.js  on-screen ABNT2 keyboard
     ├── sound.js     synthesized UI sounds (Web Audio)
     ├── floatwin.js  floating window frame (drag, CRT open/close, stacking)
@@ -360,6 +361,7 @@ find it.
 - Fonts [Rajdhani](https://fonts.google.com/specimen/Rajdhani) and
   [Share Tech Mono](https://fonts.google.com/specimen/Share+Tech+Mono) via
   [Fontsource](https://fontsource.org/), under the SIL Open Font License 1.1.
+- Globe land and coastlines from [Natural Earth](https://www.naturalearthdata.com/) (public domain).
 
 ## License
 

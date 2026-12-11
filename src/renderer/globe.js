@@ -1,5 +1,5 @@
 'use strict';
-// Globo da "Global view": wireframe com continentes estilizados (pontos), dia e noite em tempo real (posição do sol
+// Globo da "Global view": continentes reais em pontos e litoral (Natural Earth, em globe-data.js), dia e noite em tempo real (posição do sol
 // pela hora UTC), "você está aqui" pelo fuso horário do sistema (nada sai da máquina) e cidades com a hora local.
 // Arrastar gira (com inércia), roda dá zoom, duplo clique volta à visão inicial; passar o mouse numa cidade mostra
 // a hora de lá e clicar fixa um relógio dela no rodapé do painel (até 4, salvos).
@@ -10,6 +10,22 @@
   const DOT_LEVELS = 4;
   const RAD = Math.PI / 180;
   const MAX_PINS = 4;
+  const DOTS = 9000; // pontos na esfera inteira; ~30% caem em terra
+  // outras metrópoles, só para as luzes da noite: latitude, longitude
+  const LIGHTS = [
+    [41.88, -87.63], [29.76, -95.37], [33.45, -112.07], [47.61, -122.33], [25.76, -80.19], [33.75, -84.39],
+    [45.5, -73.57], [49.28, -123.12], [39.95, -75.17], [42.36, -71.06], [-22.91, -43.17], [-19.92, -43.94],
+    [-15.79, -47.88], [-30.03, -51.23], [-25.43, -49.27], [10.48, -66.9], [-0.18, -78.47], [23.13, -82.38],
+    [53.48, -2.24], [55.95, -3.19], [53.35, -6.26], [50.85, 4.35], [48.14, 11.58], [50.11, 8.68], [45.46, 9.19],
+    [52.23, 21.01], [50.08, 14.44], [47.5, 19.04], [48.21, 16.37], [59.33, 18.07], [59.91, 10.75], [55.68, 12.57],
+    [60.17, 24.94], [44.43, 26.1], [37.98, 23.73], [41.01, 28.98], [50.45, 30.52], [59.94, 30.31], [39.93, 32.86],
+    [35.69, 51.39], [33.31, 44.36], [24.71, 46.68], [31.95, 35.93], [19.08, 72.88], [12.97, 77.59], [13.08, 80.27],
+    [22.57, 88.36], [23.81, 90.41], [24.86, 67.01], [31.55, 74.34], [13.76, 100.5], [21.03, 105.85], [10.82, 106.63],
+    [14.6, 120.98], [31.23, 121.47], [23.13, 113.26], [30.57, 104.07], [34.34, 108.94], [25.03, 121.57],
+    [34.69, 135.5], [35.18, 136.91], [43.06, 141.35], [-37.81, 144.96], [-27.47, 153.03], [-31.95, 115.86],
+    [-33.92, 18.42], [-1.29, 36.82], [9.03, 38.74], [5.6, -0.19], [14.72, -17.47], [33.57, -7.59], [36.75, 3.06],
+    [-4.32, 15.31], [-8.84, 13.23], [15.5, 32.56], [55.03, 82.92], [56.84, 60.6], [43.24, 76.95], [41.3, 69.24],
+  ];
 
   // cidades: nome, fuso IANA, latitude e longitude (graus; leste e norte positivos)
   const CITIES = [
@@ -35,13 +51,6 @@
     'Asia/Hong_Kong': [22.32, 114.17], 'Asia/Jakarta': [-6.2, 106.85], 'Pacific/Auckland': [-36.85, 174.76],
   };
 
-  function rand(seed) {
-    let s = seed;
-    return () => {
-      s = (s * 16807) % 2147483647;
-      return s / 2147483647;
-    };
-  }
   // ponto na esfera com senos/cossenos guardados; `lift` afasta da superfície (arcos)
   const point = (lat, lon, lift = 1) => ({
     lat, lon, cl: Math.cos(lat), sl: Math.sin(lat), co: Math.cos(lon), so: Math.sin(lon), lift,
@@ -88,21 +97,49 @@
       this.vrot = 0; // velocidade do arrasto (inércia)
       this.vtilt = 0;
       this.idleUntil = 0; // rotação automática volta depois de um tempo sem mexer
-      const r = rand(42);
-
-      // continentes estilizados: nuvem determinística de pontos
-      this.dots = Array.from({ length: 900 }, () => ({ lat: Math.asin(2 * r() - 1), lon: r() * Math.PI * 2 }))
-        .filter(({ lat, lon }) => Math.sin(lon * 3) * Math.cos(lat * 2.4) + Math.sin(lat * 5 + lon) > 0.15)
-        .map(({ lat, lon }) => point(lat, lon));
+      // continentes reais (Natural Earth): malha uniforme de pontos (espiral de Fibonacci), só os que caem em terra
+      const data = window.NexusGlobeData;
+      const mask = data ? Uint8Array.from(atob(data.LAND), (ch) => ch.charCodeAt(0)) : null;
+      const isLand = (lat, lon) => {
+        if (!mask) return Math.sin(lon * 3) * Math.cos(lat * 2.4) + Math.sin(lat * 5 + lon) > 0.15;
+        const row = Math.min(179, Math.max(0, Math.floor(90 - lat / RAD)));
+        const col = Math.min(359, Math.max(0, Math.floor(lon / RAD + 180)));
+        const k = row * 360 + col;
+        return (mask[k >> 3] >> (k & 7)) & 1;
+      };
+      const golden = Math.PI * (3 - Math.sqrt(5));
+      this.dots = [];
+      for (let i = 0; i < DOTS; i++) {
+        const lat = Math.asin(1 - (2 * (i + 0.5)) / DOTS);
+        const lon = Math.atan2(Math.sin(i * golden), Math.cos(i * golden));
+        if (isLand(lat, lon)) this.dots.push(point(lat, lon));
+      }
+      // litoral: anéis em quartos de grau, guardados como diferenças
+      this.coast = (data?.COAST || []).map((flat) => {
+        const pts = [];
+        let x = 0;
+        let y = 0;
+        for (let i = 0; i < flat.length; i += 2) {
+          x += flat[i];
+          y += flat[i + 1];
+          pts.push(point((y / 4) * RAD, (x / 4) * RAD));
+        }
+        return pts;
+      });
+      // grade: a cada 30° mais forte, a cada 15° bem fraca; trópicos e círculos polares tracejados
       this.lines = [];
-      for (let m = 0; m < 12; m++) {
-        const lon = (m / 12) * Math.PI * 2;
-        this.lines.push(Array.from({ length: 41 }, (_, i) => point(-Math.PI / 2 + (i / 40) * Math.PI, lon)));
+      this.minor = [];
+      for (let m = 0; m < 24; m++) {
+        const lon = (m / 24) * Math.PI * 2;
+        (m % 2 ? this.minor : this.lines).push(Array.from({ length: 49 }, (_, i) => point(-Math.PI / 2 + (i / 48) * Math.PI, lon)));
       }
-      for (let k = 1; k < 6; k++) {
-        const lat = -Math.PI / 2 + (k / 6) * Math.PI;
-        this.lines.push(Array.from({ length: 61 }, (_, i) => point(lat, (i / 60) * Math.PI * 2)));
+      for (let k = 1; k < 12; k++) {
+        const lat = -Math.PI / 2 + (k / 12) * Math.PI;
+        (k % 2 ? this.minor : this.lines).push(Array.from({ length: 73 }, (_, i) => point(lat, (i / 72) * Math.PI * 2)));
       }
+      this.special = [23.44, -23.44, 66.56, -66.56].map((d) => Array.from({ length: 73 }, (_, i) => point(d * RAD, (i / 72) * Math.PI * 2)));
+      // luzes das cidades no lado da noite
+      this.lights = [...CITIES.map((c) => [c[2], c[3]]), ...Object.values(EXTRA_TZ), ...LIGHTS].map(([la, lo]) => point(la * RAD, lo * RAD));
 
       // cidades e "você está aqui"
       this.cities = CITIES.map(([name, tz, lat, lon], i) => ({ name, tz, ...point(lat * RAD, lon * RAD), phase: i * 1.7 }));
@@ -120,7 +157,7 @@
       this.clocksEl = document.getElementById('globe-clocks');
       this.hover = null;
       this.sun = sunPoint(new Date());
-      this.dayFlags = this.dots.map((d) => isDay(d, this.sun));
+      this.dayFlags();
       this.sunAt = 0;
       this.paintClocks();
 
@@ -156,6 +193,13 @@
       this.arcs = names.map((n) => this.cities.find((c) => c.name === n)).filter(Boolean).map((c) => arcPoints(this.home, c));
     }
 
+    // dia ou noite de cada ponto, trecho de litoral e luz (o sol anda devagar: uma vez por segundo basta)
+    dayFlags() {
+      this.dotDay = this.dots.map((d) => isDay(d, this.sun));
+      this.coastDay = this.coast.map((ring) => ring.map((p) => isDay(p, this.sun)));
+      this.lightOn = this.lights.map((p) => !isDay(p, this.sun));
+    }
+
     readColors() {
       const rgb = themeRGB();
       const acc = themeRGB('--accent-rgb');
@@ -163,6 +207,12 @@
       this.colors = {
         outline: `rgba(${rgb},0.35)`,
         grid: `rgba(${rgb},0.12)`,
+        minor: `rgba(${rgb},0.05)`,
+        special: `rgba(${hud},0.22)`,
+        coast: `rgba(${acc},0.55)`,
+        coastNight: `rgba(${acc},0.2)`,
+        light: `rgba(${hud},0.9)`,
+        lightGlow: `rgba(${hud},0.18)`,
         dots: Array.from({ length: DOT_LEVELS }, (_, i) => `rgba(${rgb},${(0.25 + ((i + 0.5) / DOT_LEVELS) * 0.6).toFixed(2)})`),
         night: Array.from({ length: DOT_LEVELS }, (_, i) => `rgba(${rgb},${(0.06 + ((i + 0.5) / DOT_LEVELS) * 0.16).toFixed(2)})`),
         arc: `rgba(${acc},0.5)`,
@@ -347,7 +397,7 @@
       if (t - this.sunAt > 1000) {
         this.sunAt = t;
         this.sun = sunPoint(new Date());
-        this.dayFlags = this.dots.map((d) => isDay(d, this.sun));
+        this.dayFlags();
         this.paintClocks();
       }
       this.draw(t / 1000);
@@ -402,22 +452,71 @@
         }
       };
       ctx.beginPath();
+      for (const line of this.minor) polyline(line, 0);
+      ctx.strokeStyle = c.minor;
+      ctx.stroke();
+      ctx.beginPath();
       for (const line of this.lines) polyline(line, 0);
       ctx.strokeStyle = c.grid;
       ctx.stroke();
+      ctx.save();
+      ctx.setLineDash([2 * dpr, 3 * dpr]);
+      ctx.beginPath();
+      for (const line of this.special) polyline(line, 0);
+      ctx.strokeStyle = c.special;
+      ctx.stroke();
+      ctx.restore();
 
-      // pontos: os do lado da noite bem mais apagados
-      const size = 1.4 * dpr;
+      // pontos: os do lado da noite bem mais apagados; o tamanho acompanha o zoom
+      const size = Math.max(1.1, Math.min(2.4, (R / dpr) * 0.015)) * dpr;
+      const half = size / 2;
       const day = Array.from({ length: DOT_LEVELS }, () => new Path2D());
       const night = Array.from({ length: DOT_LEVELS }, () => new Path2D());
       this.dots.forEach((d, i) => {
         const [x, y, z] = proj(d);
         if (z < 0) return;
         const lvl = Math.min(DOT_LEVELS - 1, Math.floor(z * DOT_LEVELS));
-        (this.dayFlags[i] ? day : night)[lvl].rect(x, y, size, size);
+        (this.dotDay[i] ? day : night)[lvl].rect(x - half, y - half, size, size);
       });
       day.forEach((p, i) => { ctx.fillStyle = c.dots[i]; ctx.fill(p); });
       night.forEach((p, i) => { ctx.fillStyle = c.night[i]; ctx.fill(p); });
+
+      // litoral: forte no dia, apagado na noite
+      const coastDay = new Path2D();
+      const coastNight = new Path2D();
+      this.coast.forEach((ring, r) => {
+        const flags = this.coastDay[r];
+        let prev = null;
+        ring.forEach((p, i) => {
+          const q = proj(p);
+          if (prev && q[2] >= 0 && prev[2] >= 0) {
+            const path = flags[i] && flags[i - 1] ? coastDay : coastNight;
+            path.moveTo(prev[0], prev[1]);
+            path.lineTo(q[0], q[1]);
+          }
+          prev = q;
+        });
+      });
+      ctx.strokeStyle = c.coast;
+      ctx.stroke(coastDay);
+      ctx.strokeStyle = c.coastNight;
+      ctx.stroke(coastNight);
+
+      // luzes das cidades do lado da noite
+      const lights = new Path2D();
+      const glows = new Path2D();
+      this.lights.forEach((p, i) => {
+        if (!this.lightOn[i]) return;
+        const [x, y, z] = proj(p);
+        if (z < 0.05) return;
+        lights.rect(x - dpr, y - dpr, 2 * dpr, 2 * dpr);
+        glows.moveTo(x + 3.5 * dpr, y);
+        glows.arc(x, y, 3.5 * dpr, 0, Math.PI * 2);
+      });
+      ctx.fillStyle = c.lightGlow;
+      ctx.fill(glows);
+      ctx.fillStyle = c.light;
+      ctx.fill(lights);
 
       // terminador (linha do amanhecer/anoitecer): círculo a 90° do sol
       const s = this.sun;

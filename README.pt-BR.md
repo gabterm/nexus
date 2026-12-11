@@ -71,7 +71,7 @@ em segurança e desempenho.
 - Conexão (velocidade da Ethernet ou nome do Wi-Fi), interface, IPv4 e IPv6 completos, gateway e DNS.
 - Latência e perda de pacotes até o gateway (só a rede local).
 - Download e upload ao vivo (com o mouse em cima, o total desde o boot).
-- **Global view:** globo com dia e noite em tempo real (pela posição do sol), você no mapa (pelo fuso horário do
+- **Global view:** globo com os continentes e o litoral reais, luzes das cidades no lado da noite, dia e noite em tempo real (pela posição do sol), você no mapa (pelo fuso horário do
   sistema) e cidades do mundo. Arraste para girar, use a roda para zoom e duplo clique para voltar; passe o mouse numa
   cidade para ver a hora de lá e clique para fixar um relógio no painel (até 4). Fica abaixo dos processos
   e some em telas com menos de ~820 px de altura.
@@ -323,6 +323,7 @@ src/
     ├── app.js       liga terminal, painéis, alertas e avisos
     ├── graphs.js    gráficos em canvas
     ├── globe.js     globo interativo: dia/noite, fuso, relógios do mundo (desenho em lote)
+    ├── globe-data.js  máscara de terra e litoral (gerada do Natural Earth)
     ├── keyboard.js  teclado ABNT2 na tela
     ├── sound.js     sons de interface sintetizados (Web Audio)
     ├── floatwin.js  moldura das janelas flutuantes (arrastar, abrir/fechar como CRT, ordem)
@@ -361,6 +362,7 @@ ajuda outras pessoas a encontrarem o projeto.
 - Fontes [Rajdhani](https://fonts.google.com/specimen/Rajdhani) e
   [Share Tech Mono](https://fonts.google.com/specimen/Share+Tech+Mono) via [Fontsource](https://fontsource.org/),
   sob a SIL Open Font License 1.1.
+- Terra e litoral do globo do [Natural Earth](https://www.naturalearthdata.com/) (domínio público).
 
 ## Licença
 
