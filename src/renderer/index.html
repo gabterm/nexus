@@ -89,7 +89,7 @@
         <div class="block-title"><span>CPU usage</span><span id="cpu-model" class="dim">—</span></div>
         <div class="core-row">
           <svg id="cpu-core" class="core-svg" viewBox="-100 -100 200 200" role="img" aria-label="CPU usage"></svg>
-          <b id="cpu-txt" class="retro-only cpu-txt num" aria-hidden="true">—</b>
+          <b id="cpu-txt" class="text-only cpu-txt num" aria-hidden="true">—</b>
           <div id="cpu-avgs" class="core-side">
             <small>freq</small><b id="cpu-freq" class="num">—</b>
             <small>temp</small><b id="temp" class="num">--°C</b>
@@ -317,6 +317,13 @@
     </section>
   </main>
 
+  <!-- barra de atalhos do tema DOS (só aparece nele) -->
+  <nav id="fkeys" class="fkeys" aria-label="Shortcuts">
+    <button type="button" data-for="shot-btn"><b>2</b>Shot</button>
+    <button type="button" data-for="sound-btn"><b>3</b>Sound</button>
+    <button type="button" data-for="music-btn"><b>4</b>Music</button>
+    <button type="button" data-for="theme-btn"><b>10</b>Theme</button>
+  </nav>
   <div id="theme-menu" class="theme-menu" role="menu" aria-label="Themes" hidden></div>
   <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
 

@@ -5,10 +5,13 @@
   const { LineGraph, themeRGB } = window.NexusGraphs;
   const hud = window.NexusHud;
 
-  const THEMES = ['tron', 'cyberpunk', 'ambar', 'artico', 'toxico', 'synthwave', 'carmesim', 'imperial', 'retro'];
+  const THEMES = ['tron', 'cyberpunk', 'ambar', 'artico', 'toxico', 'synthwave', 'carmesim', 'imperial', 'retro', 'dos',
+    'planta', 'planta-noturna', 'teletipo'];
+  const TEXT_STYLE = new Set(['retro', 'dos', 'planta', 'planta-noturna', 'teletipo']);
   const THEME_NAMES = {
     tron: 'Tron', cyberpunk: 'Cyberpunk', ambar: 'Amber', artico: 'Arctic', toxico: 'Toxic', synthwave: 'Synthwave',
     carmesim: 'Crimson', imperial: 'Imperial', retro: 'Retro',
+    dos: 'DOS', planta: 'Blueprint', 'planta-noturna': 'Blueprint Dark', teletipo: 'Teletype',
   };
   const ANSI = {
     // cores ANSI do terminal no mesmo tom dessaturado da interface
@@ -31,6 +34,18 @@
     // fósforo âmbar: tudo em tons de âmbar, como no monitor monocromático (vermelho e verde só levemente puxados)
     retro: ['#140c00', '#ff8a4a', '#e0c060', '#ffc040', '#d09040', '#f0a070', '#f0c880', '#ffb84a',
       '#4a3010', '#ffa070', '#f0d888', '#ffd470', '#e8b068', '#ffbc94', '#ffdca4', '#ffe8c0'],
+    // DOS: as 16 cores do VGA, só um pouco suavizadas para o fundo azul
+    dos: ['#000000', '#c84848', '#48c848', '#c8a048', '#6a6aff', '#c848c8', '#48c8c8', '#d0d0d0',
+      '#606060', '#ff7070', '#70ff70', '#ffff70', '#9a9aff', '#ff70ff', '#70ffff', '#ffffff'],
+    // planta (azul de cópia heliográfica): tons claros que leem bem sobre o azul
+    planta: ['#0a2e5c', '#ff9a8a', '#a8e6b8', '#ffe08a', '#9cc8ff', '#d6b4ff', '#9ef0ff', '#e8f2ff',
+      '#4a6c96', '#ffb8ac', '#c4f0d0', '#fff0b4', '#bcdcff', '#e6ccff', '#c0f6ff', '#ffffff'],
+    // planta noturna (azul quase preto e cinza claro): cores apagadas, quase em escala de cinza
+    'planta-noturna': ['#0b0d1f', '#e08a8a', '#a8c8a8', '#d8d0a0', '#a0b0d8', '#c0a8d0', '#a8c8d0', '#d8d8d8',
+      '#3a3d55', '#f0a8a8', '#c4dcc4', '#ece4b8', '#bcc8ec', '#d8c4e4', '#c4dce4', '#f5f5f5'],
+    // teletipo (tinta no papel): cores escuras de fita de impressora, legíveis no papel claro
+    teletipo: ['#26241f', '#a8281e', '#2e6b2a', '#8a6410', '#1c3a8c', '#7a2a7a', '#1e6670', '#5a564c',
+      '#6e6a5e', '#c83a2e', '#3e8a38', '#a87a14', '#2a50b0', '#9a3a9a', '#28828e', '#26241f'],
   };
   const ANSI_KEYS = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white',
     'brightBlack', 'brightRed', 'brightGreen', 'brightYellow', 'brightBlue', 'brightMagenta', 'brightCyan', 'brightWhite'];
@@ -60,6 +75,8 @@
     const c = custom.get(t);
     if (c) themeVars(root, c);
     else VARS.forEach((k) => root.style.removeProperty(k));
+    // temas de "modo texto" trocam o estilo inteiro (molduras de caixa, barras em texto, etiquetas): style.css
+    root.dataset.style = TEXT_STYLE.has(t) ? 'texto' : '';
     root.dataset.theme = c ? t.replace(':', '-') : t; // muda o atributo: quem observa o tema (globo) relê as cores
     applyPageBg();
   }
@@ -756,6 +773,9 @@
   }
   window.NexusShot = takeShot;
   $('shot-btn').addEventListener('click', () => { takeShot(); hub.focus(); });
+  // barra de atalhos do tema DOS: cada botão aciona o botão de verdade do rodapé (só clique: as teclas F ficam
+  // para os programas do terminal, como mc e htop)
+  document.querySelectorAll('#fkeys button').forEach((b) => b.addEventListener('click', () => $(b.dataset.for)?.click()));
 
   // ---------- Config em arquivo (~/.config/nexus) ----------
   // Chega na abertura e de novo a cada vez que config.toml, um tema de themes/ ou as cores do pywal mudam.

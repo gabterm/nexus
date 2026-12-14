@@ -107,12 +107,15 @@ security and performance in mind.
 
 **Look and feel**
 - HUD-style layout: thin rules instead of boxes, a dot-grid backdrop, an angled terminal tab and floating keys.
-- 9 themes with muted, monitor-like palettes: **Tron**, **Cyberpunk** and **Amber**, plus five two-tone themes in
+- 13 themes with muted, monitor-like palettes: **Tron**, **Cyberpunk** and **Amber**, plus five two-tone themes in
   complementary colors (text and HUD in one, cores and frame in the other): **Arctic** (ice blue/orange), **Toxic**
   (lime/violet), **Synthwave** (lilac/cyan), **Crimson** (red/teal) and **Imperial** (gold/royal blue), and **Retro**, an
   amber-phosphor terminal that restyles everything: box-line frames with the titles cut into them, text bars
   (`[####....]`), file tags instead of icons (`<dir>`, `<md>`), bracketed buttons, reverse-video tabs, no HUD cores,
-  all monospace, with phosphor glow, heavier scanlines and a vignette. The **Theme**
+  all monospace, with phosphor glow, heavier scanlines and a vignette. Three more text-mode looks share that style:
+  **DOS** (blue screen, double-line windows with drop shadows and a clickable shortcut bar), **Blueprint** and
+  **Blueprint Dark** (drafting grid, dashed boxes and a title block) and **Teletype** (the light theme: continuous
+  paper with green bars and tractor holes). The **Theme**
   button opens a menu with a swatch of each; the terminal follows.
 - An opening sequence: the screen switches on like a CRT, the icon draws itself and the name decodes (any key skips it).
 - Synthesized UI sounds (no audio files), boot scan, theme glitch, CRT-style windows; all respect *reduce motion*,

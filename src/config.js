@@ -168,7 +168,8 @@ function readWal() {
 const DEFAULT_CONFIG = `# NEXUS — configuração. Salve o arquivo e o NEXUS recarrega sozinho.
 
 [appearance]
-# tema: tron, cyberpunk, ambar, artico, toxico, synthwave, carmesim, imperial, retro,
+# tema: tron, cyberpunk, ambar, artico, toxico, synthwave, carmesim, imperial, retro, dos, planta,
+# planta-noturna, teletipo,
 # "wal" (cores do pywal/wallust) ou o nome de um arquivo em themes/ (ex.: "gruvbox")
 # theme = "tron"
 # opacidade do fundo (0.3 a 1). Abaixo de 1 a janela fica transparente para o blur do compositor

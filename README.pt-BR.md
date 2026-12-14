@@ -108,12 +108,15 @@ em segurança e desempenho.
 
 **Visual**
 - Visual de HUD: linhas finas no lugar de caixas, fundo com grade de pontos, aba angulada no terminal e teclas flutuantes.
-- 9 temas com paletas suaves, de monitor: **Tron**, **Cyberpunk** e **Âmbar**, mais cinco de duas cores complementares
+- 13 temas com paletas suaves, de monitor: **Tron**, **Cyberpunk** e **Âmbar**, mais cinco de duas cores complementares
   (texto e HUD numa, núcleos e moldura na outra): **Ártico** (azul-gelo/laranja), **Tóxico** (limão/violeta),
   **Synthwave** (lilás/ciano), **Carmesim** (vermelho/turquesa) e **Imperial** (dourado/azul-royal), e o **Retro**, um
   terminal de fósforo âmbar que muda o estilo de tudo: molduras em linha de caixa com o título recortado, barras em
   texto (`[####....]`), etiquetas no lugar dos ícones (`<dir>`, `<md>`), botões entre colchetes, abas em vídeo
-  reverso, sem os núcleos do HUD, tudo em fonte mono, com brilho de fósforo, varredura mais forte e vinheta. O botão **Theme**
+  reverso, sem os núcleos do HUD, tudo em fonte mono, com brilho de fósforo, varredura mais forte e vinheta. Mais três
+  visuais de modo texto usam esse estilo: **DOS** (tela azul, janelas de moldura dupla com sombra e barra de atalhos
+  clicável), **Blueprint** e **Blueprint Dark** (grade de prancheta, caixas tracejadas e carimbo da folha) e
+  **Teletype** (o tema claro: papel contínuo com faixas verdes e furos). O botão **Theme**
   abre um menu com uma amostra de cada; o terminal muda junto.
 - Abertura: a tela liga como um monitor CRT, o ícone se desenha e o nome é decodificado (qualquer tecla pula).
 - Sons sintetizados (sem arquivos de áudio), varredura no boot, falha de sinal ao trocar de tema e janelas estilo CRT;
