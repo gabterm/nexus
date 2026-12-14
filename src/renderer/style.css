@@ -1596,7 +1596,7 @@ html[data-theme="retro"]::before {
 }
 [data-theme="retro"] canvas.graph.chart { border-bottom: 1px dashed rgba(var(--rgb), 0.35); }
 [data-theme="retro"] .badge { border: 0; padding: 0 4px; background: rgb(var(--rgb)); color: var(--bg); text-shadow: none; font-weight: 400; }
-[data-theme="retro"] .clock { text-shadow: 0 0 10px rgba(var(--rgb), 0.55); }
+[data-theme="retro"] .clock { text-shadow: none; } /* o brilho já vem do --bloom: sombra extra borra os dígitos */
 
 /* hub: aba ativa em vídeo reverso, sem ângulo; moldura simples */
 [data-theme="retro"] .term-frame { border: 1px solid var(--line); box-shadow: none; background: none; }
