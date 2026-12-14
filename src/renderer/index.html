@@ -63,10 +63,10 @@
       <feMerge><feMergeNode in="g2"/><feMergeNode in="g1"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
     <filter id="bloom-xl" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="b1"/>
-      <feComponentTransfer in="b1" result="g1"><feFuncA type="linear" slope="0.7"/></feComponentTransfer>
-      <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b2"/>
-      <feComponentTransfer in="b2" result="g2"><feFuncA type="linear" slope="0.35"/></feComponentTransfer>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="b1"/>
+      <feComponentTransfer in="b1" result="g1"><feFuncA type="linear" slope="0.95"/></feComponentTransfer>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="7.5" result="b2"/>
+      <feComponentTransfer in="b2" result="g2"><feFuncA type="linear" slope="0.55"/></feComponentTransfer>
       <feMerge><feMergeNode in="g2"/><feMergeNode in="g1"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </svg>
