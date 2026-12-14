@@ -19,6 +19,7 @@ CROPS = {
     "detail-files.png": ("nexus-player.png", (0, 585, 718, 895)),
 }
 THEMES = ("tron", "cyberpunk", "ambar", "artico", "toxico", "synthwave", "carmesim", "imperial")
+TEXT_THEMES = ("retro", "dos", "planta", "planta-noturna", "teletipo")
 
 
 def crop(src: str, box: tuple[int, int, int, int]) -> Image.Image:
@@ -26,12 +27,14 @@ def crop(src: str, box: tuple[int, int, int, int]) -> Image.Image:
     return im.crop(tuple(v * SCALE for v in box))
 
 
-def themes_strip() -> Image.Image:
-    """Os oito temas em grade 4x2, com um fio entre eles."""
-    w, h, gap, cols = 800, 450, 10, 4
-    rows = -(-len(THEMES) // cols)
+def themes_strip(names: tuple[str | None, ...], cols: int) -> Image.Image:
+    """Temas em grade, com um fio entre eles; a última célula pode ficar vazia."""
+    w, h, gap = 800, 450, 10
+    rows = -(-len(names) // cols)
     strip = Image.new("RGB", (cols * w + (cols - 1) * gap, rows * h + (rows - 1) * gap), (5, 8, 13))
-    for i, name in enumerate(THEMES):
+    for i, name in enumerate(names):
+        if name is None:
+            continue
         im = Image.open(SHOTS / f"nexus-{name}.png").convert("RGB").resize((w, h), Image.LANCZOS)
         strip.paste(im, ((i % cols) * (w + gap), (i // cols) * (h + gap)))
     return strip
@@ -40,5 +43,6 @@ def themes_strip() -> Image.Image:
 if __name__ == "__main__":
     for out, (src, box) in CROPS.items():
         crop(src, box).save(SHOTS / out, optimize=True)
-    themes_strip().save(SHOTS / "themes.png", optimize=True)
-    print("detalhes:", ", ".join([*CROPS, "themes.png"]))
+    themes_strip(THEMES, 4).save(SHOTS / "themes.png", optimize=True)
+    themes_strip(TEXT_THEMES[:5], 5).save(SHOTS / "themes-text.png", optimize=True)
+    print("detalhes:", ", ".join([*CROPS, "themes.png", "themes-text.png"]))

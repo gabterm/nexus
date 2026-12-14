@@ -21,11 +21,12 @@ em segurança e desempenho.
 
 [Baixar](https://github.com/gabterm/nexus/releases/latest) ·
 [Recursos](#recursos) ·
+[Temas](#temas) ·
 [Tour visual](#tour-visual) ·
 [Instalar](#instalar) ·
+[Personalização](#personalização-ricing) ·
 [Segurança](#segurança-e-privacidade) ·
-[Wiki](https://github.com/gabterm/nexus/wiki/In%C3%ADcio) ·
-[Próximos passos](#próximos-passos)
+[Wiki](https://github.com/gabterm/nexus/wiki/In%C3%ADcio)
 
 </div>
 
@@ -44,88 +45,90 @@ em segurança e desempenho.
   não no lugar.
 - **O eDEX-UI refeito para hoje.** O eDEX popularizou os terminais sci-fi, mas foi arquivado em 2021. O NEXUS começa
   do zero, com Electron atual, interface em sandbox e sem telemetria.
-- **Útil, não só bonito.** CPU por núcleo, médias de 1/5/15 min, memória, discos, GPU, rede completa, latência e
-  perda de pacotes, tudo ao vivo e com cor quando algo sai do normal.
-- **Leve na sua máquina.** O globo desenha em lote a 20 fps, as rotações de enfeite andam a ~10 fps, métricas lentas
-  ficam em cache e nada é coletado com a janela minimizada. Depois de 1 minuto sem foco o HUD pausa as rotações e
-  as métricas rápidas passam a cada 2 s, para dar para deixar aberto o dia inteiro.
+- **Útil, não só bonito.** CPU por núcleo, médias de carga, memória, discos, GPU, rede completa, latência e perda de
+  pacotes, tudo ao vivo e com cor quando algo sai do normal.
+- **Leve na sua máquina.** O desenho é feito em lote e com taxa limitada, métricas lentas ficam em cache, nada é
+  coletado com a janela minimizada e, depois de 1 minuto sem foco, o HUD desacelera: dá para deixar aberto o dia inteiro.
 
 ## Recursos
 
-**Terminal**
-- Seu shell via `node-pty` + [xterm.js](https://xtermjs.org/): WebGL, cores 24 bits, Nerd Fonts.
-- Teclado na tela (ABNT2) que acende enquanto você digita e também digita no clique.
-- Painel de arquivos que segue o seu `cd`: clique numa pasta para entrar, num arquivo para abrir no visualizador
-  (texto com números de linha, imagens, PDF e hexadecimal para binários), ou Shift+clique para colar o nome. O ícone
-  mostra o tipo do arquivo e, com o mouse sobre um item, o rodapé do painel mostra tipo, tamanho e data.
+| | |
+|---|---|
+| **Terminal** | Seu shell via `node-pty` + [xterm.js](https://xtermjs.org/) (WebGL, cores 24 bits, Nerd Fonts) e um teclado ABNT2 na tela que acende enquanto você digita e digita no clique. |
+| **Arquivos** | Um painel que segue o seu `cd`, com ícone por tipo e detalhes ao passar o mouse. Clique para abrir no visualizador (texto, imagem, PDF, hexadecimal), Shift+clique para colar o nome. |
+| **Sistema** | Núcleo de CPU animado, gráfico de 60 s, barras por núcleo, médias de 1/5/15 min, frequência e temperatura; memória e swap; todos os discos; modelo e VRAM da GPU; processos que mais usam CPU. |
+| **Rede** | Conexão, interface, IPv4/IPv6, gateway, DNS, latência e perda até o gateway, tráfego ao vivo e um globo com litoral real, dia e noite e relógios do mundo. |
+| **Hub de apps** | O centro abre apps em abas: **Terminal**, **Web**, **Git** (stage, diff, log, commit, pull, push) e **Docker** (uso, logs, iniciar/parar/reiniciar). |
+| **Mini navegador** | Em sandbox, sessão só em memória, modo escuro para qualquer site e bloqueador de anúncios e rastreadores embutido. |
+| **Música** | O site oficial do YouTube Music numa janela própria, com mini player (capa, linha do tempo, controles) e anúncios silenciados e pulados. |
+| **Visual** | 13 temas, abertura estilo CRT, sons de interface sintetizados, brilho, alertas que deixam os painéis vermelhos e respeito ao *reduzir movimento*. |
+
+<details>
+<summary><b>Todos os detalhes</b></summary>
+
+**Terminal e arquivos**
+- Fechar a aba Terminal só a esconde: o shell continua rodando.
+- O visualizador mostra texto com números de linha, imagens, PDF (leitor do Chromium, isolado) e hexadecimal para binários.
+- Com o mouse sobre um arquivo, o rodapé do painel mostra tipo, tamanho e data.
 
 **Painéis de sistema**
-- **CPU**: núcleo animado (carga, com arco de aviso quando esquenta), gráfico de área de 60 s, blocos por núcleo, médias de 1/5/15 min, frequência e temperatura
-  (amarelo a 70 °C, vermelho a 85 °C).
-- **Memória**: % de uso, usada, disponível, total e swap.
-- **Armazenamento e GPU**: cada disco real com usado/total; modelo e VRAM da GPU (uso e temperatura nos drivers que
-  informam isso sem root, como NVIDIA).
-- **Processos**: os 6 que mais usam CPU e o total de tarefas.
+- O núcleo mostra a carga, com um arco de aviso quando esquenta; a temperatura fica amarela a 70 °C e vermelha a 85 °C.
+- Uso e temperatura da GPU aparecem nos drivers que expõem isso sem root (como o da NVIDIA).
 
-**Rede**
-- Conexão (velocidade da Ethernet ou nome do Wi-Fi), interface, IPv4 e IPv6 completos, gateway e DNS.
-- Latência e perda de pacotes até o gateway (só a rede local).
-- Download e upload ao vivo (com o mouse em cima, o total desde o boot).
-- **Global view:** globo com os continentes e o litoral reais, luzes das cidades no lado da noite, dia e noite em tempo real (pela posição do sol), você no mapa (pelo fuso horário do
-  sistema) e cidades do mundo. Arraste para girar, use a roda para zoom e duplo clique para voltar; passe o mouse numa
-  cidade para ver a hora de lá e clique para fixar um relógio no painel (até 4). Fica abaixo dos processos
-  e some em telas com menos de ~820 px de altura.
+**Rede e globo**
+- Latência e perda de pacotes são medidas só até o seu gateway; passe o mouse no tráfego para ver o total desde o boot.
+- O globo tem as luzes das cidades no lado da noite e dia e noite em tempo real, calculados pela posição do sol. Você
+  aparece pelo fuso horário do sistema. Arraste para girar, role para dar zoom, duplo clique para voltar; clique numa
+  cidade para fixar o relógio dela (até 4). Some em telas com menos de ~820 px de altura.
 
 **Hub de apps**
-- O centro é um hub com apps em abas: **Terminal**, **Web**, **Git** e **Docker**; o **+** abre o que estiver fechado
-  (`Ctrl+Shift+T`, `B`, `G` e `D` também). Fechar o Terminal só esconde: o shell continua rodando.
-- Com tudo fechado aparece a tela inicial do hub, com um campo de endereço que já abre o Web.
-- **Git** trabalha no repositório da pasta atual do shell: arquivos em stage, alterados e fora do git, o diff do
-  arquivo selecionado, o log, stage/unstage (clique em **±** ou espaço), commit, fetch, pull (só fast-forward) e push
-  (pergunta antes). Usa o seu `git`; operações de rede nunca pedem senha.
-- **Docker** lista todos os containers com CPU, memória, portas e status, filtra por rodando ou projeto do Compose,
-  segue os logs do selecionado e inicia, para ou reinicia (parar e reiniciar perguntam antes). Usa o seu `docker`,
-  então o seu usuário precisa de acesso ao socket do Docker.
+- O **+** abre o app que estiver fechado, assim como `Ctrl+Shift+T`, `B`, `G` e `D`. Com tudo fechado aparece a tela
+  inicial, com um núcleo ao vivo e um campo de endereço.
+- O **Git** trabalha no repositório da pasta do shell, usa o seu `git`, faz pull só em fast-forward, pergunta antes do
+  push e nunca pede senha.
+- O **Docker** filtra por rodando ou por projeto do Compose, acompanha os logs do container selecionado e pergunta antes
+  de parar ou reiniciar. Seu usuário precisa ter acesso ao socket do Docker.
 
-**Mini navegador**
-- Aba **Web** do hub, com endereço/busca, voltar, avançar e recarregar. Com ela na frente, o teclado na tela
-  digita na página.
-- **☾** pede aos sites a versão escura e escurece os que não têm (ligado por padrão).
-- Roda isolado: sandbox, sem acesso ao app, sessão só em memória, permissões e downloads negados.
-- Bloqueador de anúncios e rastreadores embutido (botão **AdBlock**, ligado por padrão) com contador por página.
-  Corta as requisições para redes de anúncio e rastreadores conhecidos e esconde os espaços de anúncio comuns;
-  sem extensão nem download de lista de filtros.
+**Mini navegador e música**
+- Com a aba Web na frente, o teclado na tela digita na página. O **☾** pede aos sites a versão escura e escurece o resto.
+- O bloqueador (**AdBlock**, ligado por padrão) corta pedidos a redes de anúncio e rastreadores conhecidos, esconde os
+  espaços de anúncio e conta o que bloqueou, sem extensão nem download de lista de filtros.
+- A música não usa chave de API nem API não oficial: o mini player lê o que o site publica sobre a faixa e aperta os
+  próprios botões do site. Seu login fica numa sessão separada, usada só por essa janela.
 
-**Música**
-- O botão **Music** abre o site oficial do [YouTube Music](https://music.youtube.com) numa janela flutuante própria.
-  Esconda a janela e a música continua.
-- Um mini player no painel de arquivos mostra capa, faixa, artista e progresso, com anterior, tocar/pausar e próxima.
-- Sem chave de API e sem API não oficial: o mini player lê o que o site publica sobre a faixa atual e aperta os
-  botões do próprio site. O login fica numa sessão separada, usada só por essa janela.
-- O mini player tem timeline clicável (clique, arraste ou setas) para andar pela faixa.
-- O botão **AdBlock** vale também para essa janela: requisições de anúncio e rastreamento são cortadas, e
-  anúncio em áudio/vídeo é emudecido e pulado assim que o player começa um.
+**Alertas**
+- Os painéis ficam vermelhos e aparece um aviso quando CPU, temperatura ou memória batem no limite, ou quando a rede cai.
 
-**Visual**
-- Visual de HUD: linhas finas no lugar de caixas, fundo com grade de pontos, aba angulada no terminal e teclas flutuantes.
-- 13 temas com paletas suaves, de monitor: **Tron**, **Cyberpunk** e **Âmbar**, mais cinco de duas cores complementares
-  (texto e HUD numa, núcleos e moldura na outra): **Ártico** (azul-gelo/laranja), **Tóxico** (limão/violeta),
-  **Synthwave** (lilás/ciano), **Carmesim** (vermelho/turquesa) e **Imperial** (dourado/azul-royal), e o **Retro**, um
-  terminal de fósforo âmbar que muda o estilo de tudo: molduras em linha de caixa com o título recortado, barras em
-  texto (`[####....]`), etiquetas no lugar dos ícones (`<dir>`, `<md>`), botões entre colchetes, abas em vídeo
-  reverso, sem os núcleos do HUD, tudo em fonte mono, com brilho de fósforo, varredura mais forte e vinheta. Mais três
-  visuais de modo texto usam esse estilo: **DOS** (tela azul, janelas de moldura dupla com sombra e barra de atalhos
-  clicável), **Blueprint** e **Blueprint Dark** (grade de prancheta, caixas tracejadas e carimbo da folha) e
-  **Teletype** (o tema claro: papel contínuo com faixas verdes e furos). O botão **Theme**
-  abre um menu com uma amostra de cada; o terminal muda junto.
-- Abertura: a tela liga como um monitor CRT, o ícone se desenha e o nome é decodificado (qualquer tecla pula).
-- Sons sintetizados (sem arquivos de áudio), varredura no boot, falha de sinal ao trocar de tema e janelas estilo CRT;
-  tudo respeita *reduzir movimento* e o botão **Sound** desliga.
-- Alertas: o painel fica vermelho e aparece um aviso quando CPU, temperatura ou memória chegam ao limite, ou quando a
-  rede cai.
+</details>
 
-> A interface é em inglês. O teclado na tela segue o layout brasileiro ABNT2; outros layouts estão nos
+> A interface é em inglês. O teclado na tela segue o layout ABNT2; outros layouts estão nos
 > [próximos passos](#próximos-passos).
+
+## Temas
+
+Escolha um no menu **Theme** (cada item tem uma amostra); a paleta do terminal acompanha.
+
+<p align="center">
+  <img src="docs/screenshots/themes.png" alt="Os oito temas de HUD: Tron, Cyberpunk, Âmbar, Ártico, Tóxico, Synthwave, Carmesim e Imperial"><br>
+  <sub><b>Temas de HUD</b>: Tron · Cyberpunk · Âmbar · Ártico · Tóxico · Synthwave · Carmesim · Imperial</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/themes-text.png" alt="Os cinco temas de modo texto: Retro, DOS, Blueprint, Blueprint Dark e Teletype"><br>
+  <sub><b>Temas de modo texto</b>: Retro · DOS · Blueprint · Blueprint Dark · Teletype</sub>
+</p>
+
+| Tema | Estilo |
+|---|---|
+| **Tron**, **Cyberpunk**, **Âmbar** | O visual de HUD: fios finos, fundo de pontos, aba do terminal em ângulo e teclas flutuantes, em cores suaves, de monitor. |
+| **Ártico**, **Tóxico**, **Synthwave**, **Carmesim**, **Imperial** | Temas de HUD em duas cores complementares (texto e HUD numa, núcleos e moldura na outra). |
+| **Retro** | Um CRT de fósforo âmbar que muda o estilo de tudo: molduras em linha de caixa, barras em texto (`[####....]`), etiquetas de arquivo (`<dir>`, `<md>`), botões entre colchetes, fonte VT323, brilho, varredura e moldura curva. |
+| **DOS** | Tela azul, janelas com moldura dupla e sombra e uma barra de atalhos clicável. |
+| **Blueprint**, **Blueprint Dark** | Grade de prancheta, caixas tracejadas, ícones só no traço e carimbo da folha, em papel azul ou quase preto. |
+| **Teletype** | O tema claro: papel contínuo com faixas verdes e furos, cabeçalho de impressão, fita bicolor, uma tinta por seção e marca-texto nos títulos. |
+
+Quase todos os temas têm um brilho na medida das suas cores (o Teletype é tinta no papel, então não tem). Dá também
+para criar o seu ou seguir o papel de parede: veja [Personalização](#personalização-ricing).
 
 ## Tour visual
 
@@ -133,45 +136,39 @@ em segurança e desempenho.
   <tr>
     <td colspan="2" align="center">
       <img src="docs/intro.webp" width="640" alt="Abertura do NEXUS: a tela liga como um CRT, o ícone se desenha e o nome é decodificado"><br>
-      <sub><b>A abertura</b>: a tela liga como um CRT, o ícone se desenha, o nome é decodificado e o log enche a barra</sub>
+      <sub><b>A abertura</b>: a tela liga como um CRT, o ícone se desenha, o nome é decodificado e o log de boot enche a barra (qualquer tecla pula)</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="docs/screenshots/detail-system.png" alt="Painel de sistema: relógio, núcleo da CPU com réguas de ticks e faixa de carga em blocos, gráfico de CPU, blocos por núcleo, memória e armazenamento"><br>
-      <sub><b>Sistema</b>: núcleo da CPU, histórico, blocos por núcleo, médias de 1/5/15 min, faixas de memória e swap, discos e GPU</sub>
+      <img src="docs/screenshots/detail-system.png" alt="Painel de sistema: relógio, núcleo de CPU, gráfico, barras por núcleo, memória e armazenamento"><br>
+      <sub><b>Sistema</b>: núcleo de CPU, histórico, barras por núcleo, médias de carga, memória, swap, discos e GPU</sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="docs/screenshots/detail-network.png" alt="Painel de rede: conexão, IPv4, IPv6, gateway, DNS, latência, tráfego, processos com blocos de CPU e o globo"><br>
-      <sub><b>Rede</b>: endereços completos, DNS, latência e perda de pacotes, tráfego ao vivo, processos e o globo interativo</sub>
+      <img src="docs/screenshots/detail-network.png" alt="Painel de rede: conexão, endereços, DNS, latência, tráfego, processos e o globo"><br>
+      <sub><b>Rede</b>: endereços completos, DNS, latência e perda, tráfego ao vivo, processos e o globo interativo</sub>
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center">
-      <img src="docs/screenshots/detail-hub.png" alt="Tela inicial do hub: núcleo vivo com hora, CPU e memória, e cartões para abrir o Terminal ou o Web com campo de endereço"><br>
-      <sub><b>Hub de apps</b>: com tudo fechado, um núcleo vivo (hora, CPU por fora, memória por dentro) e cartões do Terminal e do Web; o <b>+</b> abre o que estiver fechado</sub>
+      <img src="docs/screenshots/detail-hub.png" alt="Tela inicial do hub: núcleo ao vivo com hora, CPU e memória, e cartões para abrir o Terminal ou o Web"><br>
+      <sub><b>Hub de apps</b>: com tudo fechado, um núcleo ao vivo e cartões para Terminal e Web; o <b>+</b> abre o que estiver fechado</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="docs/screenshots/detail-files.png" alt="Painel de arquivos com ícones por tipo, resumo da pasta e o mini player tocando uma faixa com disco girando e linha do tempo"><br>
-      <sub><b>Arquivos e música</b>: ícone por tipo, resumo da pasta ou detalhes do item sob o mouse, e o mini player do YouTube Music com linha do tempo</sub>
+      <img src="docs/screenshots/detail-files.png" alt="Painel de arquivos com ícones por tipo e o mini player tocando uma faixa"><br>
+      <sub><b>Arquivos e tocando agora</b>: ícones por tipo, resumo da pasta e o mini player do YouTube Music com linha do tempo</sub>
     </td>
     <td width="50%" align="center" valign="top">
       <img src="docs/screenshots/detail-viewer.png" alt="Visualizador de arquivos mostrando um README com números de linha"><br>
-      <sub><b>Visualizador</b>: clique num arquivo para ler dentro do HUD: texto com números de linha, imagens, PDF e hexadecimal para binários</sub>
+      <sub><b>Visualizador</b>: texto com números de linha, imagens, PDF e hexadecimal para binários</sub>
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center">
       <img src="docs/screenshots/detail-keyboard.png" alt="Teclado na tela com teclas flutuantes no tema Âmbar"><br>
       <sub><b>Teclado na tela</b>: teclas flutuantes que acendem enquanto você digita e digitam no clique</sub>
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center">
-      <img src="docs/screenshots/themes.png" alt="A mesma tela nos oito temas: Tron, Cyberpunk, Âmbar, Ártico, Tóxico, Synthwave, Carmesim e Imperial"><br>
-      <sub><b>Tron · Cyberpunk · Âmbar · Ártico · Tóxico · Synthwave · Carmesim · Imperial</b>: paletas suaves, de monitor; os cinco últimos usam cores complementares. Escolha no menu <b>Theme</b></sub>
     </td>
   </tr>
 </table>
@@ -181,7 +178,7 @@ em segurança e desempenho.
 <table>
   <tr>
     <td><img src="docs/screenshots/nexus-tron.png" alt="NEXUS no tema Tron rodando o fastfetch"></td>
-    <td><img src="docs/screenshots/nexus-web.png" alt="NEXUS com a aba Web do hub aberta neste repositório, ao lado da aba Terminal"></td>
+    <td><img src="docs/screenshots/nexus-web.png" alt="NEXUS com a aba Web do hub aberta neste repositório"></td>
   </tr>
   <tr>
     <td align="center"><b>Tron</b></td>
@@ -202,6 +199,22 @@ em segurança e desempenho.
   <tr>
     <td align="center"><b>Synthwave</b></td>
     <td align="center"><b>Carmesim</b></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/nexus-retro.png" alt="NEXUS no tema Retro: CRT de fósforo âmbar com molduras em linha de caixa"></td>
+    <td><img src="docs/screenshots/nexus-dos.png" alt="NEXUS no tema DOS: tela azul, janelas com moldura dupla e barra de atalhos"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Retro</b></td>
+    <td align="center"><b>DOS</b></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/nexus-planta.png" alt="NEXUS no tema Blueprint: grade de prancheta e ícones só no traço"></td>
+    <td><img src="docs/screenshots/nexus-teletipo.png" alt="NEXUS no tema Teletype: papel contínuo de impressora com tintas coloridas"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Blueprint</b></td>
+    <td align="center"><b>Teletype</b></td>
   </tr>
 </table>
 
@@ -310,6 +323,9 @@ dir = "~/Pictures/rice"
 
 ## Como funciona
 
+<details>
+<summary><b>Organização do código</b></summary>
+
 ```
 src/
 ├── main.js          janela, shell (node-pty), métricas (systeminformation), modos de captura
@@ -341,6 +357,8 @@ src/
     └── music.js     janela de música e mini player
 ```
 
+</details>
+
 ## Próximos passos
 
 - [x] Painéis de sistema e rede ao vivo, alertas e avisos
@@ -348,7 +366,8 @@ src/
 - [x] Pacotes `.deb` e AppImage
 - [x] Janela do YouTube Music com mini player
 - [ ] Explorador de arquivos: barra de caminho, busca, lista, ordenação, ocultos, menu de contexto
-- [ ] Personalização: seletor de temas, mais temas, intensidade das cores, transparência dos painéis
+- [x] Seletor de temas, 13 temas, temas em arquivo e pywal
+- [ ] Personalização: intensidade das cores, transparência dos painéis
 - [x] Interface em inglês
 - [ ] Outros layouts do teclado na tela (US, ISO)
 - [ ] Abas e divisão do terminal
@@ -366,7 +385,7 @@ ajuda outras pessoas a encontrarem o projeto.
 - Feito com [Electron](https://www.electronjs.org/), [xterm.js](https://xtermjs.org/),
   [node-pty](https://github.com/microsoft/node-pty) e [systeminformation](https://systeminformation.io/).
 - Fontes [Noto Sans](https://fonts.google.com/noto/specimen/Noto+Sans) e
-  [JetBrains Mono](https://www.jetbrains.com/lp/mono/) via [Fontsource](https://fontsource.org/),
+  [JetBrains Mono](https://www.jetbrains.com/lp/mono/) e [VT323](https://fonts.google.com/specimen/VT323) via [Fontsource](https://fontsource.org/),
   sob a SIL Open Font License 1.1.
 - Terra e litoral do globo do [Natural Earth](https://www.naturalearthdata.com/) (domínio público).
 

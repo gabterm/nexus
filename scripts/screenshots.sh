@@ -41,6 +41,13 @@ shot synthwave nexus-synthwave.png "clear && cd ~/projects/nexus && $FETCH"
 shot carmesim  nexus-carmesim.png  "clear && cd ~/projects/nexus && $BAT --paging=never README.md"
 shot imperial  nexus-imperial.png  "clear && cd ~/projects/nexus && $TREE"
 
+# Temas de modo texto: Retro, DOS e Teletype também viram telas cheias; Blueprint e Blueprint Dark entram na faixa
+shot retro          nexus-retro.png          "clear && cd ~/projects/nexus && $FETCH"
+shot dos            nexus-dos.png            "clear && cd ~/projects/nexus && $TREE"
+shot planta         nexus-planta.png         "clear && cd ~/projects/nexus && $FETCH"
+shot planta-noturna nexus-planta-noturna.png "clear && cd ~/projects/nexus && $BAT --paging=never README.md"
+shot teletipo       nexus-teletipo.png       "clear && cd ~/projects/nexus && $FETCH"
+
 # Tour: tela inicial do hub (tudo fechado), visualizador de arquivos e o mini player tocando (faixa fictícia)
 shot synthwave nexus-hub.png       "clear" "NexusHub.close('shell')"
 shot imperial  nexus-viewer.png    "clear && cd ~/projects/nexus" "setTimeout(() => NexusViewer.open('README.md'), 1500)"
@@ -53,4 +60,4 @@ echo "Pronto: $(ls "$OUT")"
 # Recortes de detalhe e faixa dos temas para o tour do README
 python3 scripts/details.py
 # capturas que só servem de origem para os recortes e a faixa: não vão para o repositório
-rm -f "$OUT"/nexus-{artico,toxico,imperial,hub,viewer,player}.png
+rm -f "$OUT"/nexus-{artico,toxico,imperial,planta-noturna,hub,viewer,player}.png
