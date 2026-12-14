@@ -5,10 +5,10 @@
   const { LineGraph, themeRGB } = window.NexusGraphs;
   const hud = window.NexusHud;
 
-  const THEMES = ['tron', 'cyberpunk', 'ambar', 'artico', 'toxico', 'synthwave', 'carmesim', 'imperial'];
+  const THEMES = ['tron', 'cyberpunk', 'ambar', 'artico', 'toxico', 'synthwave', 'carmesim', 'imperial', 'retro'];
   const THEME_NAMES = {
     tron: 'Tron', cyberpunk: 'Cyberpunk', ambar: 'Amber', artico: 'Arctic', toxico: 'Toxic', synthwave: 'Synthwave',
-    carmesim: 'Crimson', imperial: 'Imperial',
+    carmesim: 'Crimson', imperial: 'Imperial', retro: 'Retro',
   };
   const ANSI = {
     // cores ANSI do terminal no mesmo tom dessaturado da interface
@@ -28,6 +28,9 @@
       '#4a2020', '#ffa898', '#c0e0a8', '#f6d496', '#c2bce8', '#eca8c0', '#98ecdc', '#f8e6e4'],
     imperial: ['#0c101e', '#e8806e', '#a8d08c', '#e8c472', '#6e98f8', '#b49ae8', '#7cc8e4', '#e2d4b4',
       '#363e5a', '#f09e8e', '#c0e0a8', '#f2d696', '#94b4fa', '#cab4f2', '#a2dcf0', '#f6eedc'],
+    // fósforo âmbar: tudo em tons de âmbar, como no monitor monocromático (vermelho e verde só levemente puxados)
+    retro: ['#140c00', '#ff8a4a', '#e0c060', '#ffc040', '#d09040', '#f0a070', '#f0c880', '#ffb84a',
+      '#4a3010', '#ffa070', '#f0d888', '#ffd470', '#e8b068', '#ffbc94', '#ffdca4', '#ffe8c0'],
   };
   const ANSI_KEYS = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white',
     'brightBlack', 'brightRed', 'brightGreen', 'brightYellow', 'brightBlue', 'brightMagenta', 'brightCyan', 'brightWhite'];
@@ -131,6 +134,8 @@
     };
     ansiFor(theme).forEach((c, i) => { t[ANSI_KEYS[i]] = c; });
     if (cfg?.transparent && cfg.opacity < 1) t.background = 'rgba(0,0,0,0)'; // o fundo translúcido da página aparece
+    // Retro: fundo transparente para o brilho do fósforo (drop-shadow no CSS) pegar em cada letra, não na caixa toda
+    if (theme === 'retro') t.background = 'rgba(0,0,0,0)';
     return t;
   }
 
@@ -346,6 +351,7 @@
     $('cpu-avgs').title = `System load (load average 1/5/15 min): ${t.loadavg.map((v) => v.toFixed(2)).join(' / ')}`;
     cpuCore.set(t.load / 100);
     cpuCore.valor(`${t.load.toFixed(0)}%`);
+    $('cpu-txt').textContent = `${t.load.toFixed(0)}%`;
     cpuCore.sinal(t.temp >= 70);
     $('cpu-freq').textContent = Number.isFinite(t.ghz) && t.ghz > 0 ? `${t.ghz.toFixed(2)} GHz` : '—';
     ensureCoreBars(t.cores.length);
@@ -538,6 +544,9 @@
     btn.className = `file ${kind}`;
     btn.title = kind === 'file' ? `${name}\nClick: open · Shift+click: paste the name into the prompt` : name;
     btn.innerHTML = kind === 'up' ? ICON_UP : kind === 'dir' ? ICON_DIR : fileIcon(name); // SVG fixo; o nome só escolhe qual
+    // etiqueta em texto no lugar do ícone (tema Retro): <dir>, <..> ou a extensão
+    const ext = (name.match(/\.([^.]{1,4})$/)?.[1] || '').toLowerCase();
+    btn.dataset.tag = kind === 'up' ? '<..>' : kind === 'dir' ? '<dir>' : `<${ext || 'file'}>`;
     const label = document.createElement('span');
     label.textContent = name;
     btn.append(label);
@@ -701,6 +710,7 @@
     applyTheme(theme);
     try { localStorage.setItem('nexus.theme', theme); } catch { /* ignora */ }
     term.options.theme = termTheme();
+    applyTermFont();
     $('theme-btn').textContent = `Theme: ${themeName(theme)}`;
     if (quiet) return;
     replay($('ui'), 'glitch');
@@ -751,6 +761,24 @@
   // ---------- Config em arquivo (~/.config/nexus) ----------
   // Chega na abertura e de novo a cada vez que config.toml, um tema de themes/ ou as cores do pywal mudam.
   const TERM_FONT = '"MesloLGS NF", "JetBrains Mono", monospace';
+  // fonte do terminal: a da config; no tema Retro, a de bitmap (VT323, de terminal DEC), maior porque é baixa, com a
+  // Meslo atrás para os ícones do prompt. Espera a fonte carregar antes de medir as células.
+  function applyTermFont() {
+    const base = cfg?.font ? `"${cfg.font.replace(/"/g, '')}", ${TERM_FONT}` : TERM_FONT;
+    const size = cfg?.fontSize || 14;
+    const retro = theme === 'retro';
+    const family = retro ? `"VT323", ${base}` : base;
+    const px = retro ? Math.round(size * 1.4) : size;
+    const refit = () => {
+      if (term.options.fontFamily !== family) term.options.fontFamily = family;
+      if (term.options.fontSize !== px) term.options.fontSize = px;
+      term.options.fontWeightBold = retro ? 'normal' : 'bold'; // a VT323 não tem negrito: o falso borra as letras
+      term.options.letterSpacing = retro ? 2 : 0; // e é colada: um respiro entre as letras para ler bem
+      if (term.element && $('terminal').offsetWidth) requestAnimationFrame(() => fit.fit());
+    };
+    if (retro) document.fonts.load(`${px}px "VT323"`).then(refit, refit);
+    else refit();
+  }
   function loadConfig(snap, first) {
     if (!snap?.config) return;
     const prev = cfg;
@@ -758,9 +786,7 @@
     custom.clear();
     if (snap.wal) custom.set('wal', snap.wal);
     for (const t of snap.themes || []) custom.set(t.id, t);
-    term.options.fontFamily = cfg.font ? `"${cfg.font.replace(/"/g, '')}", ${TERM_FONT}` : TERM_FONT;
-    term.options.fontSize = cfg.fontSize || 14;
-    if (term.element && $('terminal').offsetWidth) requestAnimationFrame(() => fit.fit());
+    applyTermFont();
     const want = fromConfig(cfg.theme);
     let target = theme;
     if (first) target = FORCED ? theme : (want && known(want) ? want : known(wanted) ? wanted : theme);

@@ -88,7 +88,6 @@
   --bg: #05070f;
   --hud-rgb: var(--rgb);
 }
-
 * { box-sizing: border-box; }
 html {
   /* barras de rolagem finas na cor do tema em todo o app (a propriedade é herdada) */
@@ -1469,3 +1468,155 @@ button:focus-visible, input:focus-visible { outline: 2px solid rgba(var(--accent
   .seg { height: 10px; }
   .kb-row { max-height: 38px; }
 }
+
+/* ================= Retro: terminal de fósforo âmbar dos anos 80 =================
+   Não é só cor: o tema troca o estilo de tudo. Molduras em linha simples como caracteres de caixa, títulos
+   recortados na moldura, barras em texto ([####....]), ícones de arquivo como etiquetas (<dir>, <md>), botões e
+   teclas entre colchetes, aba ativa em vídeo reverso, núcleos e enfeites do HUD desligados. Tudo em fonte mono,
+   cantos retos, brilho de fósforo, varredura forte e vinheta. Atenção e alerta continuam com cor própria. */
+[data-theme="retro"] {
+  --rgb: 255, 184, 72;
+  --accent-rgb: 255, 222, 160;
+  --text: 0.92;       /* fósforo aceso: texto mais forte que nos outros temas */
+  --text-muted: 0.78;
+  --hud-rgb: var(--rgb);
+  --bg: #1d1407; /* marrom quente do vidro apagado, não preto */
+  --sig-rgb: var(--alert-rgb);
+  --font-num: "VT323", "JetBrains Mono", monospace; /* fonte de bitmap de terminal DEC */
+  --font-ui: var(--font-num);
+  --radius-sm: 0;
+  --radius: 0;
+  --radius-lg: 0;
+  --line: rgba(var(--rgb), 0.55);
+}
+.retro-only { display: none; }
+[data-theme="retro"] .retro-only { display: block; }
+/* tela de CRT (como o cool-retro-term): vidro marrom com o centro mais claro, brilho forte do fósforo (bloom),
+   varredura, ruído fixo, reflexo no topo e a moldura do monitor com cantos curvos por cima de tudo */
+[data-theme="retro"] body {
+  font-size-adjust: ex-height 0.56; /* a VT323 é baixa: sobe para a altura de x das outras, sem mexer em cada tamanho */
+  /* bloom do fósforo: núcleo claro, halo médio e um halo largo, como na referência do cool-retro-term */
+  text-shadow: 0 0 2px rgba(var(--accent-rgb), 0.9), 0 0 7px rgba(var(--rgb), 0.8), 0 0 18px rgba(var(--rgb), 0.45), 0 0 34px rgba(var(--rgb), 0.2);
+  background: radial-gradient(ellipse 75% 70% at 50% 45%, #2e200c 0%, #1d1407 60%, #120c04 100%);
+}
+[data-theme="retro"] #ui { padding: 34px 40px 30px; gap: 20px 18px; }
+[data-theme="retro"] body::after {
+  z-index: 50;
+  background:
+    linear-gradient(180deg, rgba(255, 240, 210, 0.05) 0%, transparent 18%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 3px);
+}
+/* moldura do monitor: o vidro tem cantos curvos e escurece nas bordas; fora dele, o plástico do gabinete */
+html[data-theme="retro"]::before {
+  content: "";
+  position: fixed;
+  inset: 14px;
+  border-radius: 44px / 52px;
+  outline: 80px solid #2a2722;
+  box-shadow:
+    inset 0 0 0 2px rgba(0, 0, 0, 0.9),
+    inset 0 0 36px 16px rgba(0, 0, 0, 0.8),
+    inset 0 0 160px 50px rgba(0, 0, 0, 0.35),
+    0 0 0 2px #0a0907,
+    0 0 0 6px #1a1814;
+  pointer-events: none;
+  z-index: 60;
+}
+[data-theme="retro"] .xterm .xterm-viewport { background: transparent !important; }
+[data-theme="retro"] #terminal { filter: brightness(1.12) drop-shadow(0 0 2px rgba(var(--accent-rgb), 0.75)) drop-shadow(0 0 8px rgba(var(--rgb), 0.6)) drop-shadow(0 0 20px rgba(var(--rgb), 0.3)); }
+/* enfeites do HUD fora: planta de fundo, réguas e entalhes, moldura desenhada do terminal, discos e núcleos */
+[data-theme="retro"] .planta-bg,
+[data-theme="retro"] .term-moldura,
+[data-theme="retro"] #cpu-core,
+[data-theme="retro"] .np-disco,
+[data-theme="retro"] .regua,
+[data-theme="retro"] .panel-head::before,
+[data-theme="retro"] .panel-head::after,
+[data-theme="retro"] .np-head::before,
+[data-theme="retro"] .np-head::after,
+[data-theme="retro"] .block::before,
+[data-theme="retro"] .block::after,
+[data-theme="retro"] .foot-btn::before { display: none; }
+
+/* colunas como janelas de texto: moldura simples e o título recortado nela ("┌─ System ───┐") */
+[data-theme="retro"] .col-left,
+[data-theme="retro"] .col-center,
+[data-theme="retro"] .col-right,
+[data-theme="retro"] .col-files { border: 1px solid var(--line); padding: 14px 10px 8px; overflow: visible; position: relative; }
+[data-theme="retro"] .panel-head {
+  position: absolute; top: -0.75em; left: 10px; right: 10px; padding: 0; overflow: visible;
+  color: rgba(var(--rgb), var(--text-strong)); font-weight: 400;
+}
+[data-theme="retro"] .panel-head span { background: var(--bg); padding: 0 6px; }
+[data-theme="retro"] .panel-head span:first-child::before { content: "┤ "; }
+[data-theme="retro"] .panel-head span:first-child::after { content: " ├"; }
+/* blocos: separador tracejado como uma linha de "-" */
+[data-theme="retro"] .block { border-top: 1px dashed rgba(var(--rgb), 0.35); padding: 8px 2px 2px; }
+[data-theme="retro"] .col > .block:first-of-type { border-top: 0; }
+[data-theme="retro"] .block-title { font-size: 14px; font-weight: 400; }
+[data-theme="retro"] .block-title > span:first-child::before { content: "» "; color: rgb(var(--accent-rgb)); }
+[data-theme="retro"] b { font-weight: 400; }
+
+/* barras em texto: cada segmento vira "#" (cheio) ou "." (vazio), entre colchetes */
+[data-theme="retro"] .seg { height: auto; gap: 0; padding: 0; font-family: var(--font-num); font-size: 13px; line-height: 1; align-items: center; }
+[data-theme="retro"] .seg::before { content: "["; }
+[data-theme="retro"] .seg::after { content: "]"; }
+[data-theme="retro"] .seg i { flex: 1; transform: none; background: none; border: 0; filter: none; text-align: center; font-style: normal; }
+[data-theme="retro"] .seg i::before { content: "."; color: rgba(var(--rgb), 0.35); }
+[data-theme="retro"] .seg i.on::before { content: "#"; color: rgb(var(--rgb)); }
+[data-theme="retro"] .seg.lv-warn i.on::before { color: rgb(var(--warn-rgb)); }
+[data-theme="retro"] .seg.lv-crit i.on::before { color: rgb(var(--alert-rgb)); }
+[data-theme="retro"] .seg.fino { font-size: 11px; }
+/* núcleos da CPU: pilhas de "#" por núcleo */
+[data-theme="retro"] .core-stack { gap: 0; }
+[data-theme="retro"] .core-stack i { background: none; border: 0; filter: none; font-style: normal; font-size: 9px; line-height: 1; text-align: center; overflow: hidden; }
+[data-theme="retro"] .core-stack i::before { content: "·"; color: rgba(var(--rgb), 0.3); }
+[data-theme="retro"] .core-stack i.on::before { content: "#"; color: rgb(var(--rgb)); }
+[data-theme="retro"] .core.hot .core-stack i.on::before { color: rgb(var(--sig-rgb)); }
+[data-theme="retro"] .mini i, [data-theme="retro"] .blk i { transform: none; background: none; border: 0; line-height: 1; width: auto; height: auto; font-style: normal; font-size: 11px; }
+[data-theme="retro"] .mini, [data-theme="retro"] .blk { gap: 0; }
+[data-theme="retro"] .mini i::before, [data-theme="retro"] .blk i::before { content: "."; color: rgba(var(--rgb), 0.35); }
+[data-theme="retro"] .mini i.on::before, [data-theme="retro"] .blk i.on::before { content: "#"; color: rgb(var(--rgb)); }
+/* CPU: o número grande no lugar do núcleo */
+[data-theme="retro"] .cpu-txt {
+  width: 100px; flex-shrink: 0; text-align: center; font-size: 34px; line-height: 1.1;
+  color: rgb(var(--accent-rgb)); border: 1px solid var(--line); padding: 14px 0;
+}
+[data-theme="retro"] canvas.graph.chart { border-bottom: 1px dashed rgba(var(--rgb), 0.35); }
+[data-theme="retro"] .badge { border: 0; padding: 0 4px; background: rgb(var(--rgb)); color: var(--bg); text-shadow: none; font-weight: 400; }
+[data-theme="retro"] .clock { text-shadow: 0 0 10px rgba(var(--rgb), 0.55); }
+
+/* hub: aba ativa em vídeo reverso, sem ângulo; moldura simples */
+[data-theme="retro"] .term-frame { border: 1px solid var(--line); box-shadow: none; background: none; }
+[data-theme="retro"] .term-tabs { border-bottom: 1px solid var(--line); }
+[data-theme="retro"] .hub-tab { clip-path: none; background: none; border-right: 1px solid var(--line); }
+[data-theme="retro"] .hub-tab.on { background: rgb(var(--rgb)); color: var(--bg); text-shadow: none; }
+
+/* arquivos: etiqueta de texto no lugar do ícone */
+[data-theme="retro"] .file svg { display: none; }
+[data-theme="retro"] .file { border-radius: 0; }
+[data-theme="retro"] .file:hover, [data-theme="retro"] .file:focus-visible { transform: none; background: rgb(var(--rgb)); color: var(--bg); text-shadow: none; }
+[data-theme="retro"] .file:hover span, [data-theme="retro"] .file:focus-visible span { color: var(--bg); }
+[data-theme="retro"] .file::before,
+[data-theme="retro"] .file:hover::before,
+[data-theme="retro"] .file:focus-visible::before {
+  content: attr(data-tag); position: static; border: 0; width: auto; height: auto; background: none;
+  font-family: var(--font-num); font-size: 15px; color: rgb(var(--accent-rgb));
+}
+[data-theme="retro"] .file:hover::before, [data-theme="retro"] .file:focus-visible::before { color: var(--bg); }
+[data-theme="retro"] .file.dir::before { color: rgb(var(--rgb)); }
+[data-theme="retro"] .file::after { display: none; }
+
+/* botões e teclas entre colchetes, sem caixa; pressionado em vídeo reverso */
+[data-theme="retro"] .foot-btn { border: 0; padding: 3px 4px; }
+[data-theme="retro"] .foot-btn::after { content: " ]"; }
+[data-theme="retro"] .foot-btn::before { display: inline; content: "[ "; position: static; width: auto; height: auto; background: none; filter: none; }
+[data-theme="retro"] .foot-btn[aria-pressed="true"] { background: rgb(var(--rgb)); color: var(--bg); text-shadow: none; }
+[data-theme="retro"] .np-ctl button { border-radius: 0; }
+[data-theme="retro"] .key { background-image: none; border: 1px solid rgba(var(--rgb), 0.22); font-weight: 400; }
+[data-theme="retro"] .key.down { background: rgb(var(--rgb)); color: var(--bg); filter: none; text-shadow: none; }
+[data-theme="retro"] .key.on::after { border-radius: 0; filter: none; }
+[data-theme="retro"] .np-eq i { width: 4px; }
+/* curvatura do tubo (crt.js): a interface inteira passa pelo filtro de barril */
+html.crt-curve #ui { filter: url(#crt-barrel); }

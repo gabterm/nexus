@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../../node_modules/@fontsource/noto-sans/latin-500.css">
   <link rel="stylesheet" href="../../node_modules/@fontsource/noto-sans/latin-600.css">
   <link rel="stylesheet" href="../../node_modules/@fontsource/jetbrains-mono/latin-400.css">
+  <link rel="stylesheet" href="../../node_modules/@fontsource/vt323/latin-400.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -56,6 +57,7 @@
         <div class="block-title"><span>CPU usage</span><span id="cpu-model" class="dim">—</span></div>
         <div class="core-row">
           <svg id="cpu-core" class="core-svg" viewBox="-100 -100 200 200" role="img" aria-label="CPU usage"></svg>
+          <b id="cpu-txt" class="retro-only cpu-txt num" aria-hidden="true">—</b>
           <div id="cpu-avgs" class="core-side">
             <small>freq</small><b id="cpu-freq" class="num">—</b>
             <small>temp</small><b id="temp" class="num">--°C</b>
@@ -337,5 +339,6 @@
   <script src="dockerapp.js"></script>
   <script src="music.js"></script>
   <script src="viewer.js"></script>
+  <script src="crt.js"></script>
 </body>
 </html>
