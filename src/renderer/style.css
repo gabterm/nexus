@@ -33,15 +33,23 @@
   --hud-rgb: var(--accent-rgb);
   /* Sinal (âmbar): só para chamar atenção */
   --sig-rgb: var(--warn-rgb);
+  /* Brilho do texto, na cor de cada texto: --glow é a força (cores escuras precisam de mais para aparecer) e
+     --term-bloom a intensidade do brilho das letras do terminal (filtros no index.html) */
+  --glow: 0.5;
+  --term-bloom: url(#bloom-s);
 }
 /* Cores dessaturadas (tom de monitor, não de LED); saturação forte só em detalhes e alertas */
 [data-theme="cyberpunk"] {
+  --glow: 0.55;
+  --term-bloom: url(#bloom-m);
   --rgb: 120, 232, 160;
   --accent-rgb: 240, 90, 190;
   --bg: #0a0612;
   --hud-rgb: var(--rgb);
 }
 [data-theme="ambar"] {
+  --glow: 0.65;
+  --term-bloom: url(#bloom-m);
   --rgb: 235, 170, 85;
   --accent-rgb: 245, 205, 140;
   --bg: #0b0700;
@@ -52,6 +60,7 @@
    na complementar. */
 /* Ártico: azul-gelo com destaque laranja (o par azul/laranja de filme de ficção) */
 [data-theme="artico"] {
+  --glow: 0.5;
   --rgb: 150, 200, 240;
   --accent-rgb: 255, 150, 70;
   --bg: #070b12;
@@ -59,6 +68,8 @@
 }
 /* Tóxico: verde-limão com destaque violeta */
 [data-theme="toxico"] {
+  --glow: 0.5;
+  --term-bloom: url(#bloom-m);
   --rgb: 190, 235, 95;
   --accent-rgb: 175, 120, 255;
   --bg: #0a0810;
@@ -66,6 +77,8 @@
 }
 /* Synthwave: lilás com destaque ciano neon sobre roxo escuro */
 [data-theme="synthwave"] {
+  --glow: 0.7;
+  --term-bloom: url(#bloom-m);
   --rgb: 205, 170, 245;
   --accent-rgb: 80, 225, 240;
   --bg: #0c0716;
@@ -73,6 +86,8 @@
 }
 /* Carmesim: vermelho com destaque turquesa; o alerta (que seria vermelho) vira amarelo-claro para se destacar */
 [data-theme="carmesim"] {
+  --glow: 0.75;
+  --term-bloom: url(#bloom-m);
   --rgb: 235, 115, 115;
   --accent-rgb: 80, 220, 200;
   --bg: #0c0405;
@@ -83,6 +98,7 @@
 }
 /* Imperial: dourado com destaque azul-royal */
 [data-theme="imperial"] {
+  --glow: 0.6;
   --rgb: 230, 195, 115;
   --accent-rgb: 95, 145, 255;
   --bg: #05070f;
@@ -111,6 +127,11 @@ html, body {
   font-size: 14px;
   font-weight: 400;
   line-height: 1.3;
+  /* brilho na cor do próprio texto (currentColor): o destaque brilha na cor de destaque, o alerta em vermelho */
+  text-shadow:
+    0 0 1px color-mix(in srgb, currentColor calc(var(--glow) * 70%), transparent),
+    0 0 6px color-mix(in srgb, currentColor calc(var(--glow) * 60%), transparent),
+    0 0 16px color-mix(in srgb, currentColor calc(var(--glow) * 28%), transparent);
   letter-spacing: 0;
   user-select: none;
 }
@@ -945,7 +966,9 @@ canvas.graph.tall { height: 46px; }
   font-family: var(--font-num);
   font-size: 11px;
 }
-#terminal { flex: 1; min-height: 0; }
+#terminal { flex: 1; min-height: 0; filter: var(--term-bloom); }
+/* o terminal é transparente (para o brilho por letra): o fundo sólido fica na moldura */
+html:not(.translucent) .term-frame { background-color: var(--bg); }
 /* moldura (hud.js): cantos grossos, entalhes e régua nas bordas */
 .term-moldura { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); pointer-events: none; overflow: visible; z-index: 1; }
 .term-moldura .forte { fill: none; stroke: rgb(var(--accent-rgb)); stroke-width: 3; filter: drop-shadow(0 0 2px rgba(var(--accent-rgb), 0.8)) drop-shadow(0 0 9px rgba(var(--accent-rgb), 0.35)); }
@@ -1620,3 +1643,5 @@ html[data-theme="retro"]::before {
 [data-theme="retro"] .np-eq i { width: 4px; }
 /* curvatura do tubo (crt.js): a interface inteira passa pelo filtro de barril */
 html.crt-curve #ui { filter: url(#crt-barrel); }
+.fx-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+html[data-theme="retro"] .term-frame { background-color: transparent; } /* no Retro o vidro marrom aparece atrás do terminal */

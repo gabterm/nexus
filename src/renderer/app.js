@@ -133,9 +133,8 @@
       selectionBackground: `rgba(${rgb},0.3)`,
     };
     ansiFor(theme).forEach((c, i) => { t[ANSI_KEYS[i]] = c; });
-    if (cfg?.transparent && cfg.opacity < 1) t.background = 'rgba(0,0,0,0)'; // o fundo translúcido da página aparece
-    // Retro: fundo transparente para o brilho do fósforo (drop-shadow no CSS) pegar em cada letra, não na caixa toda
-    if (theme === 'retro') t.background = 'rgba(0,0,0,0)';
+    // fundo transparente (o fundo fica na moldura): assim o brilho do CSS pega em cada letra, não na caixa toda
+    t.background = 'rgba(0,0,0,0)';
     return t;
   }
 

@@ -38,6 +38,31 @@
   <!-- Planta técnica de fundo (desenhada pelo hud.js) -->
   <svg id="planta" class="planta-bg" aria-hidden="true"></svg>
 
+  <!-- Brilho do fósforo no terminal: cópias desfocadas das letras, cada uma na própria cor, por baixo do texto.
+       Três intensidades; cada tema escolhe a sua em --term-bloom (style.css). -->
+  <svg class="fx-defs" aria-hidden="true" width="0" height="0">
+    <filter id="bloom-s" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="b1"/>
+      <feComponentTransfer in="b1" result="g1"><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b2"/>
+      <feComponentTransfer in="b2" result="g2"><feFuncA type="linear" slope="0.25"/></feComponentTransfer>
+      <feMerge><feMergeNode in="g2"/><feMergeNode in="g1"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="bloom-m" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="b1"/>
+      <feComponentTransfer in="b1" result="g1"><feFuncA type="linear" slope="0.75"/></feComponentTransfer>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b2"/>
+      <feComponentTransfer in="b2" result="g2"><feFuncA type="linear" slope="0.4"/></feComponentTransfer>
+      <feMerge><feMergeNode in="g2"/><feMergeNode in="g1"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="bloom-l" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="b1"/>
+      <feComponentTransfer in="b1" result="g1"><feFuncA type="linear" slope="1.0"/></feComponentTransfer>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b2"/>
+      <feComponentTransfer in="b2" result="g2"><feFuncA type="linear" slope="0.6"/></feComponentTransfer>
+      <feMerge><feMergeNode in="g2"/><feMergeNode in="g1"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </svg>
   <main id="ui" class="hidden">
     <!-- Coluna esquerda -->
     <section class="col col-left">
