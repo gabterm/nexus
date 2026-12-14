@@ -1726,7 +1726,7 @@ html:is([data-theme="planta"], [data-theme="planta-noturna"])::after {
 }
 [data-theme="teletipo"] body {
   font-size-adjust: ex-height 0.56;
-  text-shadow: 0 0 0.6px rgba(38, 36, 32, 0.7);
+  text-shadow: 0.4px 0.3px 0 rgba(38, 36, 32, 0.45), 0 0 0.6px rgba(38, 36, 32, 0.7); /* sobreimpressão: a tinta bate duas vezes */
   background: repeating-linear-gradient(180deg, #f3efe2 0 64px, #dfeadb 64px 128px);
 }
 html[data-theme="teletipo"]::before, html[data-theme="teletipo"]::after {
@@ -1735,11 +1735,23 @@ html[data-theme="teletipo"]::before, html[data-theme="teletipo"]::after {
 }
 html[data-theme="teletipo"]::before { left: 0; }
 html[data-theme="teletipo"]::after { right: 0; }
-[data-theme="teletipo"] #ui { padding: 34px 50px 30px; }
-[data-theme="teletipo"] body::after { display: none; } /* papel não tem varredura */
+[data-theme="teletipo"] #ui { padding: 52px 50px 30px; }
+/* linhas sólidas e cantos arredondados, como as caixas impressas do formulário */
 [data-theme="teletipo"] .col-left, [data-theme="teletipo"] .col-center, [data-theme="teletipo"] .col-right,
-[data-theme="teletipo"] .col-files { border-style: dashed; }
-[data-theme="teletipo"] .panel-head span { background: transparent; }
+[data-theme="teletipo"] .col-files { border-style: solid; border-radius: 14px; }
+[data-theme="teletipo"] .block { border-top-style: solid; }
+[data-theme="teletipo"] canvas.graph.chart { border-bottom-style: solid; }
+[data-theme="teletipo"] .term-frame, [data-theme="teletipo"] .cpu-txt, [data-theme="teletipo"] .key,
+[data-theme="teletipo"] .np-ctl button, [data-theme="teletipo"] .file { border-radius: 8px; }
+[data-theme="teletipo"] .hub-tab.on { border-radius: 8px 8px 0 0; }
+[data-theme="teletipo"] .badge, [data-theme="teletipo"] .foot-btn[aria-pressed="true"] { border-radius: 6px; }
+/* títulos dos painéis: etiquetas arredondadas sobre a linha (papel por baixo, a linha não atravessa o texto),
+   afastadas do canto arredondado */
+[data-theme="teletipo"] .panel-head { left: 22px; right: 22px; top: -0.85em; }
+[data-theme="teletipo"] .panel-head span {
+  background: #f3efe2; border: 1px solid var(--line); border-radius: 999px; padding: 0 10px; line-height: 1.5;
+}
+[data-theme="teletipo"] .panel-head span:first-child::before, [data-theme="teletipo"] .panel-head span:first-child::after { content: none; }
 [data-theme="teletipo"] .term-frame { background-color: transparent !important; }
 [data-theme="teletipo"] .hub-tab.on, [data-theme="teletipo"] .foot-btn[aria-pressed="true"], [data-theme="teletipo"] .badge,
 [data-theme="teletipo"] .file:hover, [data-theme="teletipo"] .key.down { background: rgb(var(--rgb)); color: var(--bg); text-shadow: none; }
@@ -1758,3 +1770,61 @@ html[data-theme="teletipo"]::after { right: 0; }
 :is([data-theme="planta"], [data-theme="planta-noturna"]) .file:focus-visible svg,
 :is([data-theme="planta"], [data-theme="planta-noturna"]) .file:hover svg .mk,
 :is([data-theme="planta"], [data-theme="planta-noturna"]) .file:hover svg .mk-s { stroke: var(--bg); }
+/* Teletype: papel não tem varredura; no lugar dela, o cabeçalho de impressão do formulário no topo */
+[data-theme="teletipo"] body::after {
+  content: "NEXUS SYSTEM REPORT        CONTINUOUS FORM 132 COL        PAGE 0001";
+  inset: 12px 50px auto; background: none; z-index: 70; opacity: 0.55; white-space: pre; text-align: center;
+  font-family: "VT323", monospace; font-size: 17px; letter-spacing: 0.12em; color: rgb(var(--rgb));
+}
+/* fita bicolor: a parte vermelha marca títulos de caixa, o uso de CPU e o selo de estado */
+[data-theme="teletipo"] { --ink-red: 168, 40, 30; }
+[data-theme="teletipo"] .panel-head span:first-child, [data-theme="teletipo"] .cpu-txt { color: rgb(var(--ink-red)); }
+[data-theme="teletipo"] .badge { background: rgb(var(--ink-red)); }
+/* ícones de arquivo de volta, em traço de tinta: pasta em azul, marca de tipo em vermelho */
+[data-theme="teletipo"] .file svg {
+  display: block; width: 30px; height: 30px; fill: none; stroke: rgb(var(--rgb)); stroke-width: 1.5; stroke-linejoin: round;
+  filter: drop-shadow(0 0 0.5px rgba(38, 36, 32, 0.7));
+}
+[data-theme="teletipo"] .file.dir svg { stroke: rgb(var(--accent-rgb)); }
+[data-theme="teletipo"] .file svg .mk, [data-theme="teletipo"] .file svg .mk-s { fill: none; stroke: rgb(var(--ink-red)); stroke-width: 1.5; }
+[data-theme="teletipo"] .file::before { display: none; }
+[data-theme="teletipo"] .file:hover svg, [data-theme="teletipo"] .file:focus-visible svg,
+[data-theme="teletipo"] .file:hover svg .mk, [data-theme="teletipo"] .file:hover svg .mk-s,
+[data-theme="teletipo"] .file:focus-visible svg .mk, [data-theme="teletipo"] .file:focus-visible svg .mk-s { stroke: var(--bg); }
+/* Teletype colorido: cada seção ganha uma tinta da fita (as mesmas da paleta ANSI do tema) e o título é marcado com
+   caneta marca-texto amarela, como num relatório revisado à mão */
+[data-theme="teletipo"] {
+  --ink-green: 46, 107, 42; --ink-ochre: 138, 100, 16; --ink-violet: 122, 42, 122; --ink-teal: 30, 102, 112;
+  --marker: rgba(255, 226, 60, 0.55);
+}
+[data-theme="teletipo"] .clock { color: rgb(var(--accent-rgb)); }
+[data-theme="teletipo"] .block { --ink: var(--rgb); }
+[data-theme="teletipo"] .block:has(#cpu-model) { --ink: var(--ink-red); }
+[data-theme="teletipo"] .block:has(#mem-seg) { --ink: var(--ink-green); }
+[data-theme="teletipo"] .block:has(#gpu-model) { --ink: var(--ink-ochre); }
+[data-theme="teletipo"] .block:has(#net-state) { --ink: var(--accent-rgb); }
+[data-theme="teletipo"] .block:has(#tasks) { --ink: var(--ink-violet); }
+[data-theme="teletipo"] .globe-block { --ink: var(--ink-teal); }
+[data-theme="teletipo"] .block-title > span:first-child {
+  color: rgb(var(--ink)); background: linear-gradient(transparent 45%, var(--marker) 45% 92%, transparent 92%); padding: 0 4px;
+}
+[data-theme="teletipo"] .block-title > span:first-child::before { color: rgb(var(--ink)); }
+[data-theme="teletipo"] .block .pct { color: rgb(var(--ink)); }
+[data-theme="teletipo"] .block .seg i.on::before { color: rgb(var(--ink)); }
+[data-theme="teletipo"] .np-seg i.on::before, [data-theme="teletipo"] #np-seg i.on::before { color: rgb(var(--ink-violet)); }
+/* arquivos: uma tinta por tipo, no contorno e na marca */
+[data-theme="teletipo"] .file[data-kind] { --ink: var(--rgb); }
+[data-theme="teletipo"] .file[data-kind="code"] { --ink: var(--ink-green); }
+[data-theme="teletipo"] .file[data-kind="image"] { --ink: var(--ink-violet); }
+[data-theme="teletipo"] .file[data-kind="pdf"] { --ink: var(--ink-red); }
+[data-theme="teletipo"] .file[data-kind="text"] { --ink: var(--accent-rgb); }
+[data-theme="teletipo"] .file[data-kind="archive"] { --ink: var(--ink-ochre); }
+[data-theme="teletipo"] .file[data-kind="audio"], [data-theme="teletipo"] .file[data-kind="video"] { --ink: var(--ink-teal); }
+[data-theme="teletipo"] .file[data-kind] svg, [data-theme="teletipo"] .file[data-kind] svg .mk,
+[data-theme="teletipo"] .file[data-kind] svg .mk-s { stroke: rgb(var(--ink)); }
+[data-theme="teletipo"] .file[data-kind]:hover { background: rgb(var(--ink)); }
+[data-theme="teletipo"] .file[data-kind]:hover svg, [data-theme="teletipo"] .file[data-kind]:hover svg .mk,
+[data-theme="teletipo"] .file[data-kind]:hover svg .mk-s { stroke: var(--bg); }
+/* teclado: teclas de função em tinta azul, como as de controle das teleimpressoras */
+[data-theme="teletipo"] .key:is([class*=" w"], [data-code="Escape"], [data-code^="Control"], [data-code^="Alt"], [data-code^="Meta"],
+  [data-code^="Arrow"]) { color: rgb(var(--accent-rgb)); }

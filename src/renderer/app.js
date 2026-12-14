@@ -563,6 +563,7 @@
     // etiqueta em texto no lugar do ícone (tema Retro): <dir>, <..> ou a extensão
     const ext = (name.match(/\.([^.]{1,4})$/)?.[1] || '').toLowerCase();
     btn.dataset.tag = kind === 'up' ? '<..>' : kind === 'dir' ? '<dir>' : `<${ext || 'file'}>`;
+    if (kind === 'file') btn.dataset.kind = kindOf(name) || 'plain'; // o Teletype pinta cada tipo com uma tinta
     const label = document.createElement('span');
     label.textContent = name;
     btn.append(label);
