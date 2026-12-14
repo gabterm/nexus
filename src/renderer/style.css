@@ -1745,3 +1745,16 @@ html[data-theme="teletipo"]::after { right: 0; }
 [data-theme="teletipo"] .file:hover, [data-theme="teletipo"] .key.down { background: rgb(var(--rgb)); color: var(--bg); text-shadow: none; }
 :is([data-theme="planta"], [data-theme="planta-noturna"], [data-theme="dos"]) body::after { display: none; } /* sem varredura */
 [data-theme="dos"] body { background: var(--bg); }
+/* Blueprint: os ícones de arquivo voltam (no lugar da etiqueta de texto), desenhados só no traço, como num desenho
+   técnico; as marcas de tipo (código, imagem, PDF…) também viram traço */
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .file svg {
+  display: block; width: 30px; height: 30px; fill: none; stroke: rgb(var(--rgb)); stroke-width: 1.1; stroke-linejoin: round;
+}
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .file.dir svg { stroke: rgb(var(--hud-rgb)); }
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .file svg .mk,
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .file svg .mk-s { fill: none; stroke: rgb(var(--rgb)); stroke-width: 1.1; }
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .file::before { display: none; }
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .file:hover svg,
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .file:focus-visible svg,
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .file:hover svg .mk,
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .file:hover svg .mk-s { stroke: var(--bg); }
