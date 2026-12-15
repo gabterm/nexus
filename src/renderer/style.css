@@ -1738,16 +1738,17 @@ html[data-theme="teletipo"]::after { right: 0; }
 [data-theme="teletipo"] #ui { padding: 52px 50px 30px; }
 /* linhas sólidas e cantos arredondados, como as caixas impressas do formulário */
 [data-theme="teletipo"] .col-left, [data-theme="teletipo"] .col-center, [data-theme="teletipo"] .col-right,
-[data-theme="teletipo"] .col-files { border-style: solid; border-radius: 14px; }
-[data-theme="teletipo"] .block { border-top-style: solid; }
-[data-theme="teletipo"] canvas.graph.chart { border-bottom-style: solid; }
+[data-theme="teletipo"] .col-files {
+  border: 1px solid var(--line); border-radius: 14px; padding: 16px 12px 6px; overflow: visible; position: relative;
+}
 [data-theme="teletipo"] .term-frame, [data-theme="teletipo"] .cpu-txt, [data-theme="teletipo"] .key,
 [data-theme="teletipo"] .np-ctl button, [data-theme="teletipo"] .file { border-radius: 8px; }
 [data-theme="teletipo"] .hub-tab.on { border-radius: 8px 8px 0 0; }
 [data-theme="teletipo"] .badge, [data-theme="teletipo"] .foot-btn[aria-pressed="true"] { border-radius: 6px; }
 /* títulos dos painéis: etiquetas arredondadas sobre a linha (papel por baixo, a linha não atravessa o texto),
    afastadas do canto arredondado */
-[data-theme="teletipo"] .panel-head { left: 22px; right: 22px; top: -0.85em; }
+[data-theme="teletipo"] .panel-head { position: absolute; left: 22px; right: 22px; top: -0.85em; padding: 0; overflow: visible; }
+[data-theme="teletipo"] .panel-head::before, [data-theme="teletipo"] .panel-head::after { display: none; } /* a etiqueta faz o papel da régua */
 [data-theme="teletipo"] .panel-head span {
   background: #f3efe2; border: 1px solid var(--line); border-radius: 999px; padding: 0 10px; line-height: 1.5;
 }
@@ -1797,9 +1798,9 @@ html[data-theme="teletipo"]::after { right: 0; }
   --ink-green: 46, 107, 42; --ink-ochre: 138, 100, 16; --ink-violet: 122, 42, 122; --ink-teal: 30, 102, 112;
   --marker: rgba(255, 226, 60, 0.55);
 }
-[data-theme="teletipo"] .clock { color: rgb(var(--accent-rgb)); }
+[data-theme="teletipo"] .clock { color: rgb(var(--accent-rgb)); padding: 0; font-size: clamp(26px, 2.3vw, 38px); text-shadow: none; }
 [data-theme="teletipo"] .block { --ink: var(--rgb); }
-[data-theme="teletipo"] .block:has(#cpu-model) { --ink: var(--ink-red); }
+[data-theme="teletipo"] .block:has(#cpu-model) { --ink: var(--ink-red); --accent-rgb: var(--ink-red); } /* núcleo e gráfico na tinta da seção */
 [data-theme="teletipo"] .block:has(#mem-seg) { --ink: var(--ink-green); }
 [data-theme="teletipo"] .block:has(#gpu-model) { --ink: var(--ink-ochre); }
 [data-theme="teletipo"] .block:has(#net-state) { --ink: var(--accent-rgb); }
@@ -1810,8 +1811,9 @@ html[data-theme="teletipo"]::after { right: 0; }
 }
 [data-theme="teletipo"] .block-title > span:first-child::before { color: rgb(var(--ink)); }
 [data-theme="teletipo"] .block .pct { color: rgb(var(--ink)); }
-[data-theme="teletipo"] .block .seg i.on::before { color: rgb(var(--ink)); }
-[data-theme="teletipo"] .np-seg i.on::before, [data-theme="teletipo"] #np-seg i.on::before { color: rgb(var(--ink-violet)); }
+[data-theme="teletipo"] .block .seg i { border-color: rgba(var(--ink), 0.3); background: rgba(var(--ink), 0.05); }
+[data-theme="teletipo"] .block .seg i.on, [data-theme="teletipo"] #np-seg i.on { background: rgba(var(--ink), 0.8); border-color: rgb(var(--ink)); filter: none; }
+[data-theme="teletipo"] #np-seg { --ink: var(--ink-violet); }
 /* arquivos: uma tinta por tipo, no contorno e na marca */
 [data-theme="teletipo"] .file[data-kind] { --ink: var(--rgb); }
 [data-theme="teletipo"] .file[data-kind="code"] { --ink: var(--ink-green); }
@@ -1828,3 +1830,5 @@ html[data-theme="teletipo"]::after { right: 0; }
 /* teclado: teclas de função em tinta azul, como as de controle das teleimpressoras */
 [data-theme="teletipo"] .key:is([class*=" w"], [data-code="Escape"], [data-code^="Control"], [data-code^="Alt"], [data-code^="Meta"],
   [data-code^="Arrow"]) { color: rgb(var(--accent-rgb)); }
+/* teclas: no papel, as teclas soltas do HUD ganham um contorno de tinta arredondado para serem lidas */
+[data-theme="teletipo"] .key { border: 1px solid rgba(var(--rgb), 0.3); background: rgba(255, 255, 255, 0.35); }

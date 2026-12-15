@@ -7,7 +7,7 @@
 
   const THEMES = ['tron', 'cyberpunk', 'ambar', 'artico', 'toxico', 'synthwave', 'carmesim', 'imperial', 'retro', 'dos',
     'planta', 'planta-noturna', 'teletipo'];
-  const TEXT_STYLE = new Set(['retro', 'dos', 'planta', 'planta-noturna', 'teletipo']);
+  const TEXT_STYLE = new Set(['retro', 'dos', 'planta', 'planta-noturna']); // o Teletype usa o layout completo do HUD, no papel
   const THEME_NAMES = {
     tron: 'Tron', cyberpunk: 'Cyberpunk', ambar: 'Amber', artico: 'Arctic', toxico: 'Toxic', synthwave: 'Synthwave',
     carmesim: 'Crimson', imperial: 'Imperial', retro: 'Retro',
