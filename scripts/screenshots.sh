@@ -41,7 +41,7 @@ shot synthwave nexus-synthwave.png "clear && cd ~/projects/nexus && $FETCH"
 shot carmesim  nexus-carmesim.png  "clear && cd ~/projects/nexus && $BAT --paging=never README.md"
 shot imperial  nexus-imperial.png  "clear && cd ~/projects/nexus && $TREE"
 
-# Temas de modo texto: Retro, DOS e Teletype também viram telas cheias; Blueprint e Blueprint Dark entram na faixa
+# Temas de modo texto (Retro, DOS, Blueprint, Blueprint Dark) e o Teletype (HUD no papel); o Blueprint Dark só entra na faixa
 shot retro          nexus-retro.png          "clear && cd ~/projects/nexus && $FETCH"
 shot dos            nexus-dos.png            "clear && cd ~/projects/nexus && $TREE"
 shot planta         nexus-planta.png         "clear && cd ~/projects/nexus && $FETCH"

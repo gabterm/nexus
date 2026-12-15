@@ -110,13 +110,13 @@ security and performance in mind.
 Pick one from the **Theme** menu (each entry has a swatch); the terminal palette follows.
 
 <p align="center">
-  <img src="docs/screenshots/themes.png" alt="The eight HUD themes: Tron, Cyberpunk, Amber, Arctic, Toxic, Synthwave, Crimson and Imperial"><br>
-  <sub><b>HUD themes</b>: Tron · Cyberpunk · Amber · Arctic · Toxic · Synthwave · Crimson · Imperial</sub>
+  <img src="docs/screenshots/themes.png" alt="The nine HUD themes: Tron, Cyberpunk, Amber, Arctic, Toxic, Synthwave, Crimson, Imperial and Teletype"><br>
+  <sub><b>HUD themes</b>: Tron · Cyberpunk · Amber · Arctic · Toxic · Synthwave · Crimson · Imperial · Teletype</sub>
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/themes-text.png" alt="The five text-mode themes: Retro, DOS, Blueprint, Blueprint Dark and Teletype"><br>
-  <sub><b>Text-mode themes</b>: Retro · DOS · Blueprint · Blueprint Dark · Teletype</sub>
+  <img src="docs/screenshots/themes-text.png" alt="The four text-mode themes: Retro, DOS, Blueprint and Blueprint Dark"><br>
+  <sub><b>Text-mode themes</b>: Retro · DOS · Blueprint · Blueprint Dark</sub>
 </p>
 
 | Theme | Style |
@@ -125,8 +125,8 @@ Pick one from the **Theme** menu (each entry has a swatch); the terminal palette
 | **Arctic**, **Toxic**, **Synthwave**, **Crimson**, **Imperial** | Two-tone HUD themes in complementary colors (text and HUD in one, cores and frame in the other). |
 | **Retro** | An amber-phosphor CRT that restyles everything: box-line frames, text bars (`[####....]`), file tags (`<dir>`, `<md>`), bracketed buttons, VT323 font, glow, scanlines and a curved bezel. |
 | **DOS** | Blue screen, double-line windows with drop shadows and a clickable shortcut bar. |
-| **Blueprint**, **Blueprint Dark** | A drafting grid, dashed boxes, outline icons and a title block, on blue or near-black paper. |
-| **Teletype** | The light theme: continuous paper with green bars and tractor holes, a print header, a two-color ribbon, one ink per section and highlighter on the titles. |
+| **Blueprint**, **Blueprint Dark** | A drafting grid, outline icons, hatched bars, dimension marks and a title block, on blue or near-black paper. |
+| **Teletype** | The light theme: the full HUD printed on continuous paper with green bars and tractor holes, a print header, rounded boxes with label tags, one ink per section and highlighter on the titles. |
 
 Most themes have a glow sized to their colors (Teletype is ink on paper, so it has none). You can also make your own or follow your wallpaper: see [Ricing](#ricing).
 

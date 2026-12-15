@@ -109,13 +109,13 @@ em segurança e desempenho.
 Escolha um no menu **Theme** (cada item tem uma amostra); a paleta do terminal acompanha.
 
 <p align="center">
-  <img src="docs/screenshots/themes.png" alt="Os oito temas de HUD: Tron, Cyberpunk, Âmbar, Ártico, Tóxico, Synthwave, Carmesim e Imperial"><br>
-  <sub><b>Temas de HUD</b>: Tron · Cyberpunk · Âmbar · Ártico · Tóxico · Synthwave · Carmesim · Imperial</sub>
+  <img src="docs/screenshots/themes.png" alt="Os nove temas de HUD: Tron, Cyberpunk, Âmbar, Ártico, Tóxico, Synthwave, Carmesim, Imperial e Teletype"><br>
+  <sub><b>Temas de HUD</b>: Tron · Cyberpunk · Âmbar · Ártico · Tóxico · Synthwave · Carmesim · Imperial · Teletype</sub>
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/themes-text.png" alt="Os cinco temas de modo texto: Retro, DOS, Blueprint, Blueprint Dark e Teletype"><br>
-  <sub><b>Temas de modo texto</b>: Retro · DOS · Blueprint · Blueprint Dark · Teletype</sub>
+  <img src="docs/screenshots/themes-text.png" alt="Os quatro temas de modo texto: Retro, DOS, Blueprint e Blueprint Dark"><br>
+  <sub><b>Temas de modo texto</b>: Retro · DOS · Blueprint · Blueprint Dark</sub>
 </p>
 
 | Tema | Estilo |
@@ -124,8 +124,8 @@ Escolha um no menu **Theme** (cada item tem uma amostra); a paleta do terminal a
 | **Ártico**, **Tóxico**, **Synthwave**, **Carmesim**, **Imperial** | Temas de HUD em duas cores complementares (texto e HUD numa, núcleos e moldura na outra). |
 | **Retro** | Um CRT de fósforo âmbar que muda o estilo de tudo: molduras em linha de caixa, barras em texto (`[####....]`), etiquetas de arquivo (`<dir>`, `<md>`), botões entre colchetes, fonte VT323, brilho, varredura e moldura curva. |
 | **DOS** | Tela azul, janelas com moldura dupla e sombra e uma barra de atalhos clicável. |
-| **Blueprint**, **Blueprint Dark** | Grade de prancheta, caixas tracejadas, ícones só no traço e carimbo da folha, em papel azul ou quase preto. |
-| **Teletype** | O tema claro: papel contínuo com faixas verdes e furos, cabeçalho de impressão, fita bicolor, uma tinta por seção e marca-texto nos títulos. |
+| **Blueprint**, **Blueprint Dark** | Grade de prancheta, ícones só no traço, barras hachuradas, cotas e carimbo da folha, em papel azul ou quase preto. |
+| **Teletype** | O tema claro: o HUD completo impresso em papel contínuo com faixas verdes e furos, cabeçalho de impressão, caixas arredondadas com etiquetas, uma tinta por seção e marca-texto nos títulos. |
 
 Quase todos os temas têm um brilho na medida das suas cores (o Teletype é tinta no papel, então não tem). Dá também
 para criar o seu ou seguir o papel de parede: veja [Personalização](#personalização-ricing).

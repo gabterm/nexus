@@ -18,8 +18,8 @@ CROPS = {
     "detail-viewer.png": ("nexus-viewer.png", (413, 67, 1179, 592)),
     "detail-files.png": ("nexus-player.png", (0, 585, 718, 895)),
 }
-THEMES = ("tron", "cyberpunk", "ambar", "artico", "toxico", "synthwave", "carmesim", "imperial")
-TEXT_THEMES = ("retro", "dos", "planta", "planta-noturna", "teletipo")
+THEMES = ("tron", "cyberpunk", "ambar", "artico", "toxico", "synthwave", "carmesim", "imperial", "teletipo")
+TEXT_THEMES = ("retro", "dos", "planta", "planta-noturna")
 
 
 def crop(src: str, box: tuple[int, int, int, int]) -> Image.Image:
@@ -43,6 +43,6 @@ def themes_strip(names: tuple[str | None, ...], cols: int) -> Image.Image:
 if __name__ == "__main__":
     for out, (src, box) in CROPS.items():
         crop(src, box).save(SHOTS / out, optimize=True)
-    themes_strip(THEMES, 4).save(SHOTS / "themes.png", optimize=True)
-    themes_strip(TEXT_THEMES[:5], 5).save(SHOTS / "themes-text.png", optimize=True)
+    themes_strip(THEMES, 3).save(SHOTS / "themes.png", optimize=True)
+    themes_strip(TEXT_THEMES, 4).save(SHOTS / "themes-text.png", optimize=True)
     print("detalhes:", ", ".join([*CROPS, "themes.png", "themes-text.png"]))
