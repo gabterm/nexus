@@ -1705,8 +1705,6 @@ html[data-theme="retro"] .term-frame { background-color: transparent; } /* no Re
 :is([data-theme="planta"], [data-theme="planta-noturna"]) .block-title > span:first-child::before { content: "◇ "; color: rgb(var(--hud-rgb)); }
 :is([data-theme="planta"], [data-theme="planta-noturna"]) .panel-head span:first-child::before { content: "A·"; }
 :is([data-theme="planta"], [data-theme="planta-noturna"]) .panel-head span:first-child::after { content: ""; }
-:is([data-theme="planta"], [data-theme="planta-noturna"]) .seg i.on::before { content: "▮"; }
-:is([data-theme="planta"], [data-theme="planta-noturna"]) .seg i::before { content: "▯"; color: rgba(var(--rgb), 0.45); }
 :is([data-theme="planta"], [data-theme="planta-noturna"]) .cpu-txt { border-style: dashed; }
 :is([data-theme="planta"], [data-theme="planta-noturna"]) .key { border-style: dashed; border-color: rgba(var(--rgb), 0.35); }
 html:is([data-theme="planta"], [data-theme="planta-noturna"])::after {
@@ -1832,3 +1830,46 @@ html[data-theme="teletipo"]::after { right: 0; }
   [data-code^="Arrow"]) { color: rgb(var(--accent-rgb)); }
 /* teclas: no papel, as teclas soltas do HUD ganham um contorno de tinta arredondado para serem lidas */
 [data-theme="teletipo"] .key { border: 1px solid rgba(var(--rgb), 0.3); background: rgba(255, 255, 255, 0.35); }
+/* Blueprint, acabamento de desenho técnico: as barras deixam de ser texto e viram retângulos de contorno fino com
+   hachura a 45° na parte cheia; os núcleos viram colunas de células hachuradas; o número da CPU ganha uma cota
+   tracejada em volta */
+:is([data-theme="planta"], [data-theme="planta-noturna"]) {
+  /* um traço diagonal por segmento: com os segmentos lado a lado, vira a hachura do desenho */
+  --hachura: linear-gradient(to top right, transparent calc(50% - 1px), rgb(var(--rgb)) calc(50% - 1px) calc(50% + 0.6px), transparent calc(50% + 0.6px));
+}
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .seg {
+  height: 12px; padding: 2px; gap: 0; border: 1px solid rgba(var(--rgb), 0.75); font-size: 0; align-items: stretch;
+}
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .seg.fino { height: 8px; padding: 1px; }
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .seg::before,
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .seg::after,
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .seg i::before,
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .seg i.on::before,
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .core-stack i::before,
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .core-stack i.on::before,
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .mini i::before,
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .mini i.on::before,
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .blk i::before,
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .blk i.on::before { content: none; }
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .seg i { border: 0; background: none; }
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .seg i.on { background: var(--hachura); }
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .seg.lv-warn i.on {
+  background: linear-gradient(to top right, transparent calc(50% - 1px), rgb(var(--warn-rgb)) calc(50% - 1px) calc(50% + 0.6px), transparent calc(50% + 0.6px));
+}
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .seg.lv-crit i.on {
+  background: rgba(var(--alert-rgb), 0.35) linear-gradient(to top right, transparent calc(50% - 1px), rgb(var(--alert-rgb)) calc(50% - 1px) calc(50% + 0.6px), transparent calc(50% + 0.6px));
+}
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .core-stack { gap: 2px; }
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .core-stack i { border: 1px solid rgba(var(--rgb), 0.22); background: none; }
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .core-stack i.on { border-color: rgba(var(--rgb), 0.85); background: var(--hachura); }
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .mini, :is([data-theme="planta"], [data-theme="planta-noturna"]) .blk { gap: 2px; }
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .mini i, :is([data-theme="planta"], [data-theme="planta-noturna"]) .blk i {
+  width: 4px; height: 9px; border: 1px solid rgba(var(--rgb), 0.35); background: none;
+}
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .mini i.on, :is([data-theme="planta"], [data-theme="planta-noturna"]) .blk i.on {
+  border-color: rgb(var(--rgb)); background: rgb(var(--rgb));
+}
+:is([data-theme="planta"], [data-theme="planta-noturna"]) .cpu-txt {
+  border-style: solid; outline: 1px dashed rgba(var(--rgb), 0.35); outline-offset: 4px; margin: 5px;
+}
+:is([data-theme="planta"], [data-theme="planta-noturna"]) canvas.graph.chart { border-bottom-style: solid; }
