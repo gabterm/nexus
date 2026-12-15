@@ -1714,46 +1714,44 @@ html:is([data-theme="planta"], [data-theme="planta-noturna"])::after {
   font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.08em; white-space: pre;
 }
 
-/* Teletype: formulário contínuo de impressora. Papel claro com faixas verdes e furos nas laterais, tinta escura
-   com um leve borrado de impressão, destaque em tinta azul; é o tema claro. */
-[data-theme="teletipo"] {
-  --bg: #f3efe2; --rgb: 38, 36, 32; --accent-rgb: 28, 58, 140; --hud-rgb: 38, 36, 32;
-  --line: rgba(38, 36, 32, 0.55); --text: 0.92; --text-muted: 0.68;
-  --font-num: "VT323", "JetBrains Mono", monospace; --font-ui: var(--font-num);
+/* Teletype: formulário contínuo de impressora, no estilo aconchegante dos ricings (unixporn). Papel com faixas,
+   fontes arredondadas (Ubuntu Sans nos rótulos, JetBrains Mono nos números), tintas pastel e caixas de cantos
+   macios com sombra leve. Três papéis: Teletype (creme, claro), Kraft (papel pardo, intermediário) e Carbon
+   (papel-carbono, escuro); as variantes só trocam as variáveis abaixo. */
+[data-theme^="teletipo"] {
+  --bg: #f3efe2; --rgb: 87, 82, 121; --accent-rgb: 40, 105, 131; --hud-rgb: 87, 82, 121;
+  --line: rgba(87, 82, 121, 0.22); --text: 0.92; --text-muted: 0.68;
+  --font-ui: "Ubuntu Sans", "Ubuntu", "Nunito", "Noto Sans", sans-serif;
+  --font-num: "JetBrains Mono", "Ubuntu Sans Mono", "Ubuntu Mono", monospace;
   --radius-sm: 0; --radius: 0; --radius-lg: 0; --bloom: none;
+  --band: #dfeadb; --tag-bg: #f7f4ea; --key-bg: #f7f4ea; --shade: 87, 82, 121;
 }
-[data-theme="teletipo"] body {
-  font-size-adjust: ex-height 0.56;
-  text-shadow: 0.4px 0.3px 0 rgba(38, 36, 32, 0.45), 0 0 0.6px rgba(38, 36, 32, 0.7); /* sobreimpressão: a tinta bate duas vezes */
-  background: repeating-linear-gradient(180deg, #f3efe2 0 64px, #dfeadb 64px 128px);
+[data-theme^="teletipo"] body { background: repeating-linear-gradient(180deg, var(--bg) 0 64px, var(--band) 64px 128px); }
+[data-theme^="teletipo"] #ui { padding: 44px 22px 22px; }
+/* linhas sólidas e cantos macios, com sombra leve de cartão */
+[data-theme^="teletipo"] .col-left, [data-theme^="teletipo"] .col-center, [data-theme^="teletipo"] .col-right,
+[data-theme^="teletipo"] .col-files {
+  border: 1px solid var(--line); border-radius: 18px; padding: 16px 12px 6px; overflow: visible; position: relative;
+  box-shadow: 0 6px 22px rgba(var(--shade), 0.10), 0 1px 2px rgba(var(--shade), 0.08);
 }
-html[data-theme="teletipo"]::before, html[data-theme="teletipo"]::after {
-  content: ""; position: fixed; top: 0; bottom: 0; width: 26px; z-index: 70; pointer-events: none;
-  background: radial-gradient(circle at 13px 16px, #b9b3a3 0 6px, transparent 6.5px) 0 0 / 26px 32px, #ece7d8;
-}
-html[data-theme="teletipo"]::before { left: 0; }
-html[data-theme="teletipo"]::after { right: 0; }
-[data-theme="teletipo"] #ui { padding: 52px 50px 30px; }
-/* linhas sólidas e cantos arredondados, como as caixas impressas do formulário */
-[data-theme="teletipo"] .col-left, [data-theme="teletipo"] .col-center, [data-theme="teletipo"] .col-right,
-[data-theme="teletipo"] .col-files {
-  border: 1px solid var(--line); border-radius: 14px; padding: 16px 12px 6px; overflow: visible; position: relative;
-}
-[data-theme="teletipo"] .term-frame, [data-theme="teletipo"] .cpu-txt, [data-theme="teletipo"] .key,
-[data-theme="teletipo"] .np-ctl button, [data-theme="teletipo"] .file { border-radius: 8px; }
-[data-theme="teletipo"] .hub-tab.on { border-radius: 8px 8px 0 0; }
-[data-theme="teletipo"] .badge, [data-theme="teletipo"] .foot-btn[aria-pressed="true"] { border-radius: 6px; }
+[data-theme^="teletipo"] .cpu-txt { border-radius: 8px; }
+[data-theme^="teletipo"] .term-frame, [data-theme^="teletipo"] .np-ctl button, [data-theme^="teletipo"] .file { border-radius: 12px; }
+[data-theme^="teletipo"] .hub-tab.on { border-radius: 8px 8px 0 0; }
+[data-theme^="teletipo"] .badge { border-radius: 6px; }
+[data-theme^="teletipo"] .foot-btn { border-radius: 99px; font-family: var(--font-ui); }
 /* títulos dos painéis: etiquetas arredondadas sobre a linha (papel por baixo, a linha não atravessa o texto),
    afastadas do canto arredondado */
-[data-theme="teletipo"] .panel-head { position: absolute; left: 22px; right: 22px; top: -0.85em; padding: 0; overflow: visible; }
-[data-theme="teletipo"] .panel-head::before, [data-theme="teletipo"] .panel-head::after { display: none; } /* a etiqueta faz o papel da régua */
-[data-theme="teletipo"] .panel-head span {
-  background: #f3efe2; border: 1px solid var(--line); border-radius: 999px; padding: 0 10px; line-height: 1.5;
+[data-theme^="teletipo"] .panel-head { position: absolute; left: 22px; right: 22px; top: -0.85em; padding: 0; overflow: visible; }
+[data-theme^="teletipo"] .panel-head::before, [data-theme^="teletipo"] .panel-head::after { display: none; } /* a etiqueta faz o papel da régua */
+[data-theme^="teletipo"] .panel-head span {
+  background: var(--tag-bg); border: 1px solid var(--line); border-radius: 999px; padding: 0 10px; line-height: 1.5;
+  font-family: var(--font-ui); font-weight: 600; font-size: 12px; text-transform: lowercase; letter-spacing: 0.04em;
+  box-shadow: 0 1px 3px rgba(var(--shade), 0.12);
 }
-[data-theme="teletipo"] .panel-head span:first-child::before, [data-theme="teletipo"] .panel-head span:first-child::after { content: none; }
-[data-theme="teletipo"] .term-frame { background-color: transparent !important; }
-[data-theme="teletipo"] .hub-tab.on, [data-theme="teletipo"] .foot-btn[aria-pressed="true"], [data-theme="teletipo"] .badge,
-[data-theme="teletipo"] .file:hover, [data-theme="teletipo"] .key.down { background: rgb(var(--rgb)); color: var(--bg); text-shadow: none; }
+[data-theme^="teletipo"] .panel-head span:first-child::before, [data-theme^="teletipo"] .panel-head span:first-child::after { content: none; }
+[data-theme^="teletipo"] .term-frame { background-color: transparent !important; }
+[data-theme^="teletipo"] .hub-tab.on, [data-theme^="teletipo"] .foot-btn[aria-pressed="true"], [data-theme^="teletipo"] .badge,
+[data-theme^="teletipo"] .file:hover, [data-theme^="teletipo"] .key.down { background: rgb(var(--rgb)); color: var(--bg); text-shadow: none; }
 :is([data-theme="planta"], [data-theme="planta-noturna"], [data-theme="dos"]) body::after { display: none; } /* sem varredura */
 [data-theme="dos"] body { background: var(--bg); }
 /* Blueprint: os ícones de arquivo voltam (no lugar da etiqueta de texto), desenhados só no traço, como num desenho
@@ -1770,66 +1768,89 @@ html[data-theme="teletipo"]::after { right: 0; }
 :is([data-theme="planta"], [data-theme="planta-noturna"]) .file:hover svg .mk,
 :is([data-theme="planta"], [data-theme="planta-noturna"]) .file:hover svg .mk-s { stroke: var(--bg); }
 /* Teletype: papel não tem varredura; no lugar dela, o cabeçalho de impressão do formulário no topo */
-[data-theme="teletipo"] body::after {
-  content: "NEXUS SYSTEM REPORT        CONTINUOUS FORM 132 COL        PAGE 0001";
-  inset: 12px 50px auto; background: none; z-index: 70; opacity: 0.55; white-space: pre; text-align: center;
-  font-family: "VT323", monospace; font-size: 17px; letter-spacing: 0.12em; color: rgb(var(--rgb));
+[data-theme^="teletipo"] body::after {
+  content: "nexus system report        continuous form 132 col        page 0001";
+  inset: 14px 50px auto; background: none; z-index: 70; opacity: 0.4; white-space: pre; text-align: center;
+  font-family: var(--font-num); font-size: 12px; letter-spacing: 0.12em; color: rgb(var(--rgb));
 }
-/* fita bicolor: a parte vermelha marca títulos de caixa, o uso de CPU e o selo de estado */
-[data-theme="teletipo"] { --ink-red: 168, 40, 30; }
-[data-theme="teletipo"] .panel-head span:first-child, [data-theme="teletipo"] .cpu-txt { color: rgb(var(--ink-red)); }
-[data-theme="teletipo"] .badge { background: rgb(var(--ink-red)); }
+/* tinta rosada: títulos de caixa, o uso de CPU e o selo de estado */
+[data-theme^="teletipo"] .panel-head span:first-child, [data-theme^="teletipo"] .cpu-txt { color: rgb(var(--ink-red)); }
+[data-theme^="teletipo"] .badge { background: rgb(var(--ink-red)); }
 /* ícones de arquivo de volta, em traço de tinta: pasta em azul, marca de tipo em vermelho */
-[data-theme="teletipo"] .file svg {
+[data-theme^="teletipo"] .file svg {
   display: block; width: 30px; height: 30px; fill: none; stroke: rgb(var(--rgb)); stroke-width: 1.5; stroke-linejoin: round;
-  filter: drop-shadow(0 0 0.5px rgba(38, 36, 32, 0.7));
 }
-[data-theme="teletipo"] .file.dir svg { stroke: rgb(var(--accent-rgb)); }
-[data-theme="teletipo"] .file svg .mk, [data-theme="teletipo"] .file svg .mk-s { fill: none; stroke: rgb(var(--ink-red)); stroke-width: 1.5; }
-[data-theme="teletipo"] .file::before { display: none; }
-[data-theme="teletipo"] .file:hover svg, [data-theme="teletipo"] .file:focus-visible svg,
-[data-theme="teletipo"] .file:hover svg .mk, [data-theme="teletipo"] .file:hover svg .mk-s,
-[data-theme="teletipo"] .file:focus-visible svg .mk, [data-theme="teletipo"] .file:focus-visible svg .mk-s { stroke: var(--bg); }
-/* Teletype colorido: cada seção ganha uma tinta da fita (as mesmas da paleta ANSI do tema) e o título é marcado com
-   caneta marca-texto amarela, como num relatório revisado à mão */
-[data-theme="teletipo"] {
-  --ink-green: 46, 107, 42; --ink-ochre: 138, 100, 16; --ink-violet: 122, 42, 122; --ink-teal: 30, 102, 112;
-  --marker: rgba(255, 226, 60, 0.55);
+[data-theme^="teletipo"] .file.dir svg { stroke: rgb(var(--accent-rgb)); }
+[data-theme^="teletipo"] .file svg .mk, [data-theme^="teletipo"] .file svg .mk-s { fill: none; stroke: rgb(var(--ink-red)); stroke-width: 1.5; }
+[data-theme^="teletipo"] .file::before { display: none; }
+[data-theme^="teletipo"] .file:hover svg, [data-theme^="teletipo"] .file:focus-visible svg,
+[data-theme^="teletipo"] .file:hover svg .mk, [data-theme^="teletipo"] .file:hover svg .mk-s,
+[data-theme^="teletipo"] .file:focus-visible svg .mk, [data-theme^="teletipo"] .file:focus-visible svg .mk-s { stroke: var(--bg); }
+/* Teletype colorido: cada seção ganha uma tinta pastel (as mesmas da paleta ANSI do tema) e o título é marcado com
+   marca-texto, como num relatório revisado à mão */
+[data-theme^="teletipo"] {
+  --ink-red: 180, 99, 122; --ink-green: 86, 148, 159; --ink-ochre: 234, 157, 52; --ink-violet: 144, 122, 169;
+  --ink-teal: 40, 105, 131; --marker: rgba(234, 157, 52, 0.22);
 }
-[data-theme="teletipo"] .clock { color: rgb(var(--accent-rgb)); padding: 0; font-size: clamp(26px, 2.3vw, 38px); text-shadow: none; }
-[data-theme="teletipo"] .block { --ink: var(--rgb); }
-[data-theme="teletipo"] .block:has(#cpu-model) { --ink: var(--ink-red); --accent-rgb: var(--ink-red); } /* núcleo e gráfico na tinta da seção */
-[data-theme="teletipo"] .block:has(#mem-seg) { --ink: var(--ink-green); }
-[data-theme="teletipo"] .block:has(#gpu-model) { --ink: var(--ink-ochre); }
-[data-theme="teletipo"] .block:has(#net-state) { --ink: var(--accent-rgb); }
-[data-theme="teletipo"] .block:has(#tasks) { --ink: var(--ink-violet); }
-[data-theme="teletipo"] .globe-block { --ink: var(--ink-teal); }
-[data-theme="teletipo"] .block-title > span:first-child {
-  color: rgb(var(--ink)); background: linear-gradient(transparent 45%, var(--marker) 45% 92%, transparent 92%); padding: 0 4px;
+[data-theme^="teletipo"] .clock {
+  color: rgb(var(--accent-rgb)); padding: 0; font-size: clamp(26px, 2.3vw, 38px); text-shadow: none;
+  font-family: var(--font-num); font-weight: 300; letter-spacing: 0.02em;
 }
-[data-theme="teletipo"] .block-title > span:first-child::before { color: rgb(var(--ink)); }
-[data-theme="teletipo"] .block .pct { color: rgb(var(--ink)); }
-[data-theme="teletipo"] .block .seg i { border-color: rgba(var(--ink), 0.3); background: rgba(var(--ink), 0.05); }
-[data-theme="teletipo"] .block .seg i.on, [data-theme="teletipo"] #np-seg i.on { background: rgba(var(--ink), 0.8); border-color: rgb(var(--ink)); filter: none; }
-[data-theme="teletipo"] #np-seg { --ink: var(--ink-violet); }
+[data-theme^="teletipo"] .block { --ink: var(--rgb); }
+[data-theme^="teletipo"] .block:has(#cpu-model) { --ink: var(--ink-red); --accent-rgb: var(--ink-red); } /* núcleo e gráfico na tinta da seção */
+[data-theme^="teletipo"] .block:has(#mem-seg) { --ink: var(--ink-green); }
+[data-theme^="teletipo"] .block:has(#gpu-model) { --ink: var(--ink-ochre); }
+[data-theme^="teletipo"] .block:has(#net-state) { --ink: var(--accent-rgb); }
+[data-theme^="teletipo"] .block:has(#tasks) { --ink: var(--ink-violet); }
+[data-theme^="teletipo"] .globe-block { --ink: var(--ink-teal); }
+[data-theme^="teletipo"] .block-title > span:first-child {
+  color: rgb(var(--ink)); background: linear-gradient(transparent 45%, var(--marker) 45% 92%, transparent 92%); padding: 0 6px;
+  font-family: var(--font-ui); font-weight: 700; text-transform: lowercase; letter-spacing: 0; border-radius: 6px;
+}
+[data-theme^="teletipo"] .block-title > span:first-child::before { color: rgb(var(--ink)); }
+[data-theme^="teletipo"] .block .pct { color: rgb(var(--ink)); }
+[data-theme^="teletipo"] .block .seg i { border-color: rgba(var(--ink), 0.3); background: rgba(var(--ink), 0.05); border-radius: 99px; }
+[data-theme^="teletipo"] .block .seg i.on, [data-theme^="teletipo"] #np-seg i.on { background: rgba(var(--ink), 0.8); border-color: rgb(var(--ink)); filter: none; }
+[data-theme^="teletipo"] #np-seg { --ink: var(--ink-violet); }
 /* arquivos: uma tinta por tipo, no contorno e na marca */
-[data-theme="teletipo"] .file[data-kind] { --ink: var(--rgb); }
-[data-theme="teletipo"] .file[data-kind="code"] { --ink: var(--ink-green); }
-[data-theme="teletipo"] .file[data-kind="image"] { --ink: var(--ink-violet); }
-[data-theme="teletipo"] .file[data-kind="pdf"] { --ink: var(--ink-red); }
-[data-theme="teletipo"] .file[data-kind="text"] { --ink: var(--accent-rgb); }
-[data-theme="teletipo"] .file[data-kind="archive"] { --ink: var(--ink-ochre); }
-[data-theme="teletipo"] .file[data-kind="audio"], [data-theme="teletipo"] .file[data-kind="video"] { --ink: var(--ink-teal); }
-[data-theme="teletipo"] .file[data-kind] svg, [data-theme="teletipo"] .file[data-kind] svg .mk,
-[data-theme="teletipo"] .file[data-kind] svg .mk-s { stroke: rgb(var(--ink)); }
-[data-theme="teletipo"] .file[data-kind]:hover { background: rgb(var(--ink)); }
-[data-theme="teletipo"] .file[data-kind]:hover svg, [data-theme="teletipo"] .file[data-kind]:hover svg .mk,
-[data-theme="teletipo"] .file[data-kind]:hover svg .mk-s { stroke: var(--bg); }
+[data-theme^="teletipo"] .file[data-kind] { --ink: var(--rgb); }
+[data-theme^="teletipo"] .file[data-kind="code"] { --ink: var(--ink-green); }
+[data-theme^="teletipo"] .file[data-kind="image"] { --ink: var(--ink-violet); }
+[data-theme^="teletipo"] .file[data-kind="pdf"] { --ink: var(--ink-red); }
+[data-theme^="teletipo"] .file[data-kind="text"] { --ink: var(--accent-rgb); }
+[data-theme^="teletipo"] .file[data-kind="archive"] { --ink: var(--ink-ochre); }
+[data-theme^="teletipo"] .file[data-kind="audio"], [data-theme^="teletipo"] .file[data-kind="video"] { --ink: var(--ink-teal); }
+[data-theme^="teletipo"] .file[data-kind] svg, [data-theme^="teletipo"] .file[data-kind] svg .mk,
+[data-theme^="teletipo"] .file[data-kind] svg .mk-s { stroke: rgb(var(--ink)); }
+[data-theme^="teletipo"] .file[data-kind]:hover { background: rgb(var(--ink)); }
+[data-theme^="teletipo"] .file[data-kind]:hover svg, [data-theme^="teletipo"] .file[data-kind]:hover svg .mk,
+[data-theme^="teletipo"] .file[data-kind]:hover svg .mk-s { stroke: var(--bg); }
 /* teclado: teclas de função em tinta azul, como as de controle das teleimpressoras */
-[data-theme="teletipo"] .key:is([class*=" w"], [data-code="Escape"], [data-code^="Control"], [data-code^="Alt"], [data-code^="Meta"],
+[data-theme^="teletipo"] .key:is([class*=" w"], [data-code="Escape"], [data-code^="Control"], [data-code^="Alt"], [data-code^="Meta"],
   [data-code^="Arrow"]) { color: rgb(var(--accent-rgb)); }
-/* teclas: no papel, as teclas soltas do HUD ganham um contorno de tinta arredondado para serem lidas */
-[data-theme="teletipo"] .key { border: 1px solid rgba(var(--rgb), 0.3); background: rgba(255, 255, 255, 0.35); }
+/* teclas: no papel, as teclas soltas do HUD viram botões macios com um leve relevo */
+[data-theme^="teletipo"] .key {
+  border: 1px solid var(--line); border-radius: 12px; background: var(--key-bg); font-family: var(--font-ui);
+  box-shadow: 0 2px 0 rgba(var(--shade), 0.12);
+}
+/* Kraft: papel pardo, o meio-termo entre o creme e o escuro; tintas mais fundas para ler no pardo */
+[data-theme="teletipo-kraft"] {
+  --bg: #d8c7a8; --band: #ccb995; --tag-bg: #e3d5ba; --key-bg: #e3d5ba;
+  --rgb: 66, 52, 62; --hud-rgb: 66, 52, 62; --accent-rgb: 30, 84, 108; --shade: 66, 52, 62;
+  --line: rgba(66, 52, 62, 0.28);
+  --ink-red: 150, 62, 88; --ink-green: 52, 112, 92; --ink-ochre: 150, 92, 18; --ink-violet: 108, 82, 140;
+  --ink-teal: 30, 84, 108; --marker: rgba(255, 240, 200, 0.45);
+}
+/* Carbon: papel-carbono, o escuro; tintas claras e sombra preta */
+[data-theme="teletipo-carbono"] {
+  --bg: #191724; --band: #1f1d2e; --tag-bg: #26233a; --key-bg: #1f1d2e;
+  --rgb: 224, 222, 244; --hud-rgb: 224, 222, 244; --accent-rgb: 156, 207, 216; --shade: 0, 0, 0;
+  --line: rgba(224, 222, 244, 0.16); --text: 0.9; --text-muted: 0.6;
+  --ink-red: 235, 111, 146; --ink-green: 140, 196, 170; --ink-ochre: 246, 193, 119; --ink-violet: 196, 167, 231;
+  --ink-teal: 156, 207, 216; --marker: rgba(246, 193, 119, 0.16);
+}
+[data-theme="teletipo-carbono"] .col-left, [data-theme="teletipo-carbono"] .col-center, [data-theme="teletipo-carbono"] .col-right,
+[data-theme="teletipo-carbono"] .col-files { box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35); }
 /* Blueprint, acabamento de desenho técnico: as barras deixam de ser texto e viram retângulos de contorno fino com
    hachura a 45° na parte cheia; os núcleos viram colunas de células hachuradas; o número da CPU ganha uma cota
    tracejada em volta */

@@ -6,12 +6,13 @@
   const hud = window.NexusHud;
 
   const THEMES = ['tron', 'cyberpunk', 'ambar', 'artico', 'toxico', 'synthwave', 'carmesim', 'imperial', 'retro', 'dos',
-    'planta', 'planta-noturna', 'teletipo'];
+    'planta', 'planta-noturna', 'teletipo', 'teletipo-kraft', 'teletipo-carbono'];
   const TEXT_STYLE = new Set(['retro', 'dos', 'planta', 'planta-noturna']); // o Teletype usa o layout completo do HUD, no papel
   const THEME_NAMES = {
     tron: 'Tron', cyberpunk: 'Cyberpunk', ambar: 'Amber', artico: 'Arctic', toxico: 'Toxic', synthwave: 'Synthwave',
     carmesim: 'Crimson', imperial: 'Imperial', retro: 'Retro',
     dos: 'DOS', planta: 'Blueprint', 'planta-noturna': 'Blueprint Dark', teletipo: 'Teletype',
+    'teletipo-kraft': 'Teletype Kraft', 'teletipo-carbono': 'Teletype Carbon',
   };
   const ANSI = {
     // cores ANSI do terminal no mesmo tom dessaturado da interface
@@ -43,9 +44,15 @@
     // planta noturna (azul quase preto e cinza claro): cores apagadas, quase em escala de cinza
     'planta-noturna': ['#0b0d1f', '#e08a8a', '#a8c8a8', '#d8d0a0', '#a0b0d8', '#c0a8d0', '#a8c8d0', '#d8d8d8',
       '#3a3d55', '#f0a8a8', '#c4dcc4', '#ece4b8', '#bcc8ec', '#d8c4e4', '#c4dce4', '#f5f5f5'],
-    // teletipo (tinta no papel): cores escuras de fita de impressora, legíveis no papel claro
-    teletipo: ['#26241f', '#a8281e', '#2e6b2a', '#8a6410', '#1c3a8c', '#7a2a7a', '#1e6670', '#5a564c',
-      '#6e6a5e', '#c83a2e', '#3e8a38', '#a87a14', '#2a50b0', '#9a3a9a', '#28828e', '#26241f'],
+    // teletipo (tinta pastel no papel creme): as tintas das seções, fundas o bastante para ler no claro
+    teletipo: ['#464261', '#b4637a', '#3f7f63', '#b87a1c', '#286983', '#907aa9', '#3f8592', '#797593',
+      '#9893a5', '#c97b91', '#56967a', '#d08c26', '#3a7fa0', '#a48fbd', '#56949f', '#575279'],
+    // teletipo kraft (papel pardo): as mesmas tintas, um tom mais fundas
+    'teletipo-kraft': ['#3a2f38', '#963e58', '#2f6a54', '#8a5410', '#1e546c', '#6c528c', '#2a6a74', '#5a4a52',
+      '#7a6a70', '#ac4c68', '#3a7c62', '#a06418', '#286a86', '#7e64a0', '#347c88', '#42343e'],
+    // teletipo carbono (papel-carbono): tintas claras sobre o escuro
+    'teletipo-carbono': ['#26233a', '#eb6f92', '#8cc4aa', '#f6c177', '#31748f', '#c4a7e7', '#9ccfd8', '#e0def4',
+      '#6e6a86', '#f08aa8', '#a8d8c0', '#f8d29a', '#4a90b0', '#d4bef0', '#b8e0e8', '#ffffff'],
   };
   const ANSI_KEYS = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white',
     'brightBlack', 'brightRed', 'brightGreen', 'brightYellow', 'brightBlue', 'brightMagenta', 'brightCyan', 'brightWhite'];
