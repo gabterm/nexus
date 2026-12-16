@@ -61,7 +61,7 @@ em segurança e desempenho.
 | **Hub de apps** | O centro abre apps em abas: **Terminal**, **Web**, **Git** (stage, diff, log, commit, pull, push) e **Docker** (uso, logs, iniciar/parar/reiniciar). |
 | **Mini navegador** | Em sandbox, sessão só em memória, modo escuro para qualquer site e bloqueador de anúncios e rastreadores embutido. |
 | **Música** | O site oficial do YouTube Music numa janela própria, com mini player (capa, linha do tempo, controles) e anúncios silenciados e pulados. |
-| **Visual** | 13 temas, abertura estilo CRT, sons de interface sintetizados, brilho, alertas que deixam os painéis vermelhos e respeito ao *reduzir movimento*. |
+| **Visual** | 15 temas, abertura estilo CRT, sons de interface sintetizados, brilho, alertas que deixam os painéis vermelhos e respeito ao *reduzir movimento*. |
 
 <details>
 <summary><b>Todos os detalhes</b></summary>
@@ -109,8 +109,13 @@ em segurança e desempenho.
 Escolha um no menu **Theme** (cada item tem uma amostra); a paleta do terminal acompanha.
 
 <p align="center">
-  <img src="docs/screenshots/themes.png" alt="Os nove temas de HUD: Tron, Cyberpunk, Âmbar, Ártico, Tóxico, Synthwave, Carmesim, Imperial e Teletype"><br>
-  <sub><b>Temas de HUD</b>: Tron · Cyberpunk · Âmbar · Ártico · Tóxico · Synthwave · Carmesim · Imperial · Teletype</sub>
+  <img src="docs/screenshots/themes.png" alt="Os oito temas de HUD: Tron, Cyberpunk, Âmbar, Ártico, Tóxico, Synthwave, Carmesim e Imperial"><br>
+  <sub><b>Temas de HUD</b>: Tron · Cyberpunk · Âmbar · Ártico · Tóxico · Synthwave · Carmesim · Imperial</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/themes-paper.png" alt="Os três papéis do Teletype: creme, Kraft e Carbon"><br>
+  <sub><b>Temas Teletype</b>: Teletype · Teletype Kraft · Teletype Carbon</sub>
 </p>
 
 <p align="center">
@@ -125,9 +130,9 @@ Escolha um no menu **Theme** (cada item tem uma amostra); a paleta do terminal a
 | **Retro** | Um CRT de fósforo âmbar que muda o estilo de tudo: molduras em linha de caixa, barras em texto (`[####....]`), etiquetas de arquivo (`<dir>`, `<md>`), botões entre colchetes, fonte VT323, brilho, varredura e moldura curva. |
 | **DOS** | Tela azul, janelas com moldura dupla e sombra e uma barra de atalhos clicável. |
 | **Blueprint**, **Blueprint Dark** | Grade de prancheta, ícones só no traço, barras hachuradas, cotas e carimbo da folha, em papel azul ou quase preto. |
-| **Teletype** | O tema claro: o HUD completo impresso em papel contínuo com faixas verdes e furos, cabeçalho de impressão, caixas arredondadas com etiquetas, uma tinta por seção e marca-texto nos títulos. |
+| **Teletype**, **Teletype Kraft**, **Teletype Carbon** | A família aconchegante, no estilo dos ricings: o HUD completo em papel contínuo com faixas, fontes arredondadas (Ubuntu Sans e JetBrains Mono), caixas macias com etiquetas, uma tinta pastel por seção e marca-texto nos títulos. Em papel creme (claro), pardo (intermediário) ou carbono (escuro). |
 
-Quase todos os temas têm um brilho na medida das suas cores (o Teletype é tinta no papel, então não tem). Dá também
+Quase todos os temas têm um brilho na medida das suas cores (os Teletype são tinta no papel, então não têm). Dá também
 para criar o seu ou seguir o papel de parede: veja [Personalização](#personalização-ricing).
 
 ## Tour visual
@@ -210,7 +215,7 @@ para criar o seu ou seguir o papel de parede: veja [Personalização](#personali
   </tr>
   <tr>
     <td><img src="docs/screenshots/nexus-planta.png" alt="NEXUS no tema Blueprint: grade de prancheta e ícones só no traço"></td>
-    <td><img src="docs/screenshots/nexus-teletipo.png" alt="NEXUS no tema Teletype: papel contínuo de impressora com tintas coloridas"></td>
+    <td><img src="docs/screenshots/nexus-teletipo.png" alt="NEXUS no tema Teletype: fontes arredondadas e tintas pastel em papel creme com faixas"></td>
   </tr>
   <tr>
     <td align="center"><b>Blueprint</b></td>
@@ -366,7 +371,7 @@ src/
 - [x] Pacotes `.deb` e AppImage
 - [x] Janela do YouTube Music com mini player
 - [ ] Explorador de arquivos: barra de caminho, busca, lista, ordenação, ocultos, menu de contexto
-- [x] Seletor de temas, 13 temas, temas em arquivo e pywal
+- [x] Seletor de temas, 15 temas, temas em arquivo e pywal
 - [ ] Personalização: intensidade das cores, transparência dos painéis
 - [x] Interface em inglês
 - [ ] Outros layouts do teclado na tela (US, ISO)

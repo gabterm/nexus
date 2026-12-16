@@ -41,12 +41,15 @@ shot synthwave nexus-synthwave.png "clear && cd ~/projects/nexus && $FETCH"
 shot carmesim  nexus-carmesim.png  "clear && cd ~/projects/nexus && $BAT --paging=never README.md"
 shot imperial  nexus-imperial.png  "clear && cd ~/projects/nexus && $TREE"
 
-# Temas de modo texto (Retro, DOS, Blueprint, Blueprint Dark) e o Teletype (HUD no papel); o Blueprint Dark só entra na faixa
+# Temas de modo texto (Retro, DOS, Blueprint, Blueprint Dark) e os Teletype (HUD no papel); Blueprint Dark, Kraft e
+# Carbon só entram nas faixas
 shot retro          nexus-retro.png          "clear && cd ~/projects/nexus && $FETCH"
 shot dos            nexus-dos.png            "clear && cd ~/projects/nexus && $TREE"
 shot planta         nexus-planta.png         "clear && cd ~/projects/nexus && $FETCH"
 shot planta-noturna nexus-planta-noturna.png "clear && cd ~/projects/nexus && $BAT --paging=never README.md"
 shot teletipo       nexus-teletipo.png       "clear && cd ~/projects/nexus && $FETCH"
+shot teletipo-kraft   nexus-teletipo-kraft.png   "clear && cd ~/projects/nexus && $TREE"
+shot teletipo-carbono nexus-teletipo-carbono.png "clear && cd ~/projects/nexus && $BAT --paging=never README.md"
 
 # Tour: tela inicial do hub (tudo fechado), visualizador de arquivos e o mini player tocando (faixa fictícia)
 shot synthwave nexus-hub.png       "clear" "NexusHub.close('shell')"
@@ -60,4 +63,4 @@ echo "Pronto: $(ls "$OUT")"
 # Recortes de detalhe e faixa dos temas para o tour do README
 python3 scripts/details.py
 # capturas que só servem de origem para os recortes e a faixa: não vão para o repositório
-rm -f "$OUT"/nexus-{artico,toxico,imperial,planta-noturna,hub,viewer,player}.png
+rm -f "$OUT"/nexus-{artico,toxico,imperial,planta-noturna,teletipo-kraft,teletipo-carbono,hub,viewer,player}.png

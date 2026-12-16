@@ -61,7 +61,7 @@ security and performance in mind.
 | **App hub** | The center hosts apps in tabs: **Terminal**, **Web**, **Git** (stage, diff, log, commit, pull, push) and **Docker** (stats, logs, start/stop/restart). |
 | **Mini browser** | Sandboxed, in-memory session, dark mode for every site and a built-in ad and tracker blocker. |
 | **Music** | The official YouTube Music site in its own window, with a mini player (cover, timeline, controls) and ads muted and skipped. |
-| **Look and feel** | 13 themes, a CRT-style opening, synthesized UI sounds, glow, alerts that turn panels red, and *reduce motion* respected everywhere. |
+| **Look and feel** | 15 themes, a CRT-style opening, synthesized UI sounds, glow, alerts that turn panels red, and *reduce motion* respected everywhere. |
 
 <details>
 <summary><b>All the details</b></summary>
@@ -110,8 +110,13 @@ security and performance in mind.
 Pick one from the **Theme** menu (each entry has a swatch); the terminal palette follows.
 
 <p align="center">
-  <img src="docs/screenshots/themes.png" alt="The nine HUD themes: Tron, Cyberpunk, Amber, Arctic, Toxic, Synthwave, Crimson, Imperial and Teletype"><br>
-  <sub><b>HUD themes</b>: Tron · Cyberpunk · Amber · Arctic · Toxic · Synthwave · Crimson · Imperial · Teletype</sub>
+  <img src="docs/screenshots/themes.png" alt="The eight HUD themes: Tron, Cyberpunk, Amber, Arctic, Toxic, Synthwave, Crimson and Imperial"><br>
+  <sub><b>HUD themes</b>: Tron · Cyberpunk · Amber · Arctic · Toxic · Synthwave · Crimson · Imperial</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/themes-paper.png" alt="The three Teletype papers: cream, Kraft and Carbon"><br>
+  <sub><b>Teletype themes</b>: Teletype · Teletype Kraft · Teletype Carbon</sub>
 </p>
 
 <p align="center">
@@ -126,9 +131,9 @@ Pick one from the **Theme** menu (each entry has a swatch); the terminal palette
 | **Retro** | An amber-phosphor CRT that restyles everything: box-line frames, text bars (`[####....]`), file tags (`<dir>`, `<md>`), bracketed buttons, VT323 font, glow, scanlines and a curved bezel. |
 | **DOS** | Blue screen, double-line windows with drop shadows and a clickable shortcut bar. |
 | **Blueprint**, **Blueprint Dark** | A drafting grid, outline icons, hatched bars, dimension marks and a title block, on blue or near-black paper. |
-| **Teletype** | The light theme: the full HUD printed on continuous paper with green bars and tractor holes, a print header, rounded boxes with label tags, one ink per section and highlighter on the titles. |
+| **Teletype**, **Teletype Kraft**, **Teletype Carbon** | The cozy, ricing-style family: the full HUD on continuous paper with bands, rounded fonts (Ubuntu Sans and JetBrains Mono), soft rounded cards with label tags, one pastel ink per section and highlighter on the titles. On cream (light), kraft (in between) or carbon (dark) paper. |
 
-Most themes have a glow sized to their colors (Teletype is ink on paper, so it has none). You can also make your own or follow your wallpaper: see [Ricing](#ricing).
+Most themes have a glow sized to their colors (the Teletype papers are ink on paper, so they have none). You can also make your own or follow your wallpaper: see [Ricing](#ricing).
 
 ## Visual tour
 
@@ -210,7 +215,7 @@ Most themes have a glow sized to their colors (Teletype is ink on paper, so it h
   </tr>
   <tr>
     <td><img src="docs/screenshots/nexus-planta.png" alt="NEXUS with the Blueprint theme: drafting grid and outline icons"></td>
-    <td><img src="docs/screenshots/nexus-teletipo.png" alt="NEXUS with the Teletype theme: continuous printer paper with colored inks"></td>
+    <td><img src="docs/screenshots/nexus-teletipo.png" alt="NEXUS with the Teletype theme: rounded fonts and pastel inks on banded cream paper"></td>
   </tr>
   <tr>
     <td align="center"><b>Blueprint</b></td>
@@ -366,7 +371,7 @@ src/
 - [x] `.deb` and AppImage packages
 - [x] YouTube Music window with a mini player
 - [ ] File explorer: path bar, search, list view, sorting, hidden files, right-click menu
-- [x] Theme picker, 13 themes, file themes and pywal
+- [x] Theme picker, 15 themes, file themes and pywal
 - [ ] Customization: color intensity, panel transparency
 - [x] English interface
 - [ ] More on-screen keyboard layouts (US, ISO)
