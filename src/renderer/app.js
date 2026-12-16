@@ -6,13 +6,13 @@
   const hud = window.NexusHud;
 
   const THEMES = ['tron', 'cyberpunk', 'ambar', 'artico', 'toxico', 'synthwave', 'carmesim', 'imperial', 'retro', 'dos',
-    'planta', 'planta-noturna', 'teletipo', 'teletipo-kraft', 'teletipo-carbono'];
+    'planta', 'planta-noturna', 'teletipo', 'teletipo-kraft', 'teletipo-carbono', 'console'];
   const TEXT_STYLE = new Set(['retro', 'dos', 'planta', 'planta-noturna']); // o Teletype usa o layout completo do HUD, no papel
   const THEME_NAMES = {
     tron: 'Tron', cyberpunk: 'Cyberpunk', ambar: 'Amber', artico: 'Arctic', toxico: 'Toxic', synthwave: 'Synthwave',
     carmesim: 'Crimson', imperial: 'Imperial', retro: 'Retro',
     dos: 'DOS', planta: 'Blueprint', 'planta-noturna': 'Blueprint Dark', teletipo: 'Teletype',
-    'teletipo-kraft': 'Teletype Kraft', 'teletipo-carbono': 'Teletype Carbon',
+    'teletipo-kraft': 'Teletype Kraft', 'teletipo-carbono': 'Teletype Carbon', console: 'Console',
   };
   const ANSI = {
     // cores ANSI do terminal no mesmo tom dessaturado da interface
@@ -50,6 +50,9 @@
     // teletipo kraft (papel pardo): as mesmas tintas, um tom mais fundas
     'teletipo-kraft': ['#3a2f38', '#963e58', '#2f6a54', '#8a5410', '#1e546c', '#6c528c', '#2a6a74', '#5a4a52',
       '#7a6a70', '#ac4c68', '#3a7c62', '#a06418', '#286a86', '#7e64a0', '#347c88', '#42343e'],
+    // console (tela inicial de videogame): cores vivas e claras sobre o azul-noite
+    console: ['#1a2440', '#ff6b81', '#3ddc97', '#ffc44d', '#4da3ff', '#a78bfa', '#38d6e0', '#dfe7ff',
+      '#4a5a80', '#ff8fa0', '#6fe8b4', '#ffd57a', '#7fbcff', '#c2abff', '#6fe4ec', '#ffffff'],
     // teletipo carbono (papel-carbono): tintas claras sobre o escuro
     'teletipo-carbono': ['#26233a', '#eb6f92', '#8cc4aa', '#f6c177', '#31748f', '#c4a7e7', '#9ccfd8', '#e0def4',
       '#6e6a86', '#f08aa8', '#a8d8c0', '#f8d29a', '#4a90b0', '#d4bef0', '#b8e0e8', '#ffffff'],
@@ -253,7 +256,11 @@
   // ---------- Relógio ----------
   function clock() {
     const d = new Date();
-    $('clock').textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    // segundos num span à parte: o tema Console mostra só hora e minuto, como a tela inicial de um videogame
+    const sec = document.createElement('span');
+    sec.className = 'clock-s';
+    sec.textContent = `:${pad(d.getSeconds())}`;
+    $('clock').replaceChildren(`${pad(d.getHours())}:${pad(d.getMinutes())}`, sec);
     $('year').textContent = d.getFullYear();
     $('date').textContent = `${pad(d.getDate())} ${MESES[d.getMonth()]}`;
   }

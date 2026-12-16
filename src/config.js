@@ -169,7 +169,7 @@ const DEFAULT_CONFIG = `# NEXUS — configuração. Salve o arquivo e o NEXUS re
 
 [appearance]
 # tema: tron, cyberpunk, ambar, artico, toxico, synthwave, carmesim, imperial, retro, dos, planta,
-# planta-noturna, teletipo, teletipo-kraft, teletipo-carbono,
+# planta-noturna, teletipo, teletipo-kraft, teletipo-carbono, console,
 # "wal" (cores do pywal/wallust) ou o nome de um arquivo em themes/ (ex.: "gruvbox")
 # theme = "tron"
 # opacidade do fundo (0.3 a 1). Abaixo de 1 a janela fica transparente para o blur do compositor

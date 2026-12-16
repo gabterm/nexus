@@ -1894,3 +1894,104 @@ html:is([data-theme="planta"], [data-theme="planta-noturna"])::after {
   border-style: solid; outline: 1px dashed rgba(var(--rgb), 0.35); outline-offset: 4px; margin: 5px;
 }
 :is([data-theme="planta"], [data-theme="planta-noturna"]) canvas.graph.chart { border-bottom-style: solid; }
+/* Console: tela inicial de videogame. Fundo azul-noite com luzes difusas, cartões de vidro bem arredondados, fonte
+   sem serifa em tudo (menos no terminal), arquivos como blocos de app coloridos, relógio de hora e minuto, núcleo do
+   HUD reduzido a um anel de progresso, e o item em foco fica branco com um anel azul, como o cursor de menu. */
+[data-theme="console"] {
+  --bg: #070c1c; --rgb: 232, 238, 255; --accent-rgb: 77, 163, 255; --hud-rgb: 77, 163, 255; --sig-rgb: 255, 196, 77;
+  --font-ui: "Ubuntu Sans", "Noto Sans", sans-serif; --font-num: var(--font-ui);
+  --text: 0.86; --text-muted: 0.6; --bloom: none;
+  --radius-sm: 10px; --radius: 14px; --radius-lg: 22px;
+  --glass: linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.035));
+  --focus: 0 0 0 3px #fff, 0 0 18px rgba(77, 163, 255, 0.75);
+  --tile-ink: 11, 24, 56; /* azul-escuro do texto sobre o branco do foco */
+}
+[data-theme="console"] body {
+  font-variant-numeric: tabular-nums;
+  background:
+    radial-gradient(60% 50% at 18% 12%, rgba(77, 163, 255, 0.28), transparent 70%),
+    radial-gradient(50% 60% at 85% 90%, rgba(140, 90, 255, 0.22), transparent 70%),
+    radial-gradient(40% 40% at 70% 20%, rgba(0, 210, 200, 0.1), transparent 70%),
+    linear-gradient(160deg, #0b1838, #070c1c 55%, #0a0820);
+}
+[data-theme="console"] body::before, [data-theme="console"] body::after { display: none; } /* sem grade nem varredura */
+/* cartões de vidro */
+[data-theme="console"] .col-left, [data-theme="console"] .col-center, [data-theme="console"] .col-right,
+[data-theme="console"] .col-files {
+  background: var(--glass); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 22px; padding: 14px 14px 8px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+[data-theme="console"] .panel-head::before, [data-theme="console"] .panel-head::after,
+[data-theme="console"] .panel-head span:first-child::before, [data-theme="console"] .panel-head span:first-child::after,
+[data-theme="console"] .block-title > span:first-child::before, [data-theme="console"] .foot-btn::before { display: none; content: none; }
+[data-theme="console"] .panel-head span { font-weight: 700; font-size: 13px; letter-spacing: 0.02em; text-transform: none; opacity: 0.9; }
+[data-theme="console"] .panel-head span:first-child { color: rgb(var(--accent-rgb)); }
+[data-theme="console"] .block-title > span:first-child { font-weight: 700; font-size: 15px; letter-spacing: 0; text-transform: none; color: #fff; }
+/* relógio da tela inicial: hora e minuto grandes e finos; a data vira a linha de baixo */
+[data-theme="console"] .clock {
+  font-family: var(--font-ui); font-weight: 300; font-size: clamp(36px, 3.3vw, 54px); letter-spacing: 0.01em; color: #fff; padding: 0;
+  text-shadow: 0 0 28px rgba(77, 163, 255, 0.5);
+}
+[data-theme="console"] .clock-s { display: none; }
+/* núcleo do HUD vira um anel de progresso: só a faixa medidora e o valor */
+[data-theme="console"] .core-svg .g-planta, [data-theme="console"] .core-svg g.entra:not(.e2):not(.e4),
+[data-theme="console"] .core-svg .g-tick, [data-theme="console"] .core-svg .interno, [data-theme="console"] .core-svg .fino { display: none; }
+[data-theme="console"] .core-svg .bloco { fill: rgba(255, 255, 255, 0.1); stroke: none; }
+[data-theme="console"] .core-svg .bloco.on { fill: rgb(var(--accent-rgb)); filter: drop-shadow(0 0 4px rgba(77, 163, 255, 0.7)); }
+[data-theme="console"] .core-svg .valor { fill: #fff; font-family: var(--font-ui); font-weight: 300; font-size: 30px; }
+[data-theme="console"] .core-svg .rot { fill: rgba(255, 255, 255, 0.55); letter-spacing: 0.04em; }
+/* barras em pílula com degradê */
+[data-theme="console"] .seg i { border-radius: 99px; border: none; background: rgba(255, 255, 255, 0.1); }
+[data-theme="console"] .seg i.on {
+  background: linear-gradient(90deg, rgb(77, 163, 255), rgb(130, 110, 255)); box-shadow: 0 0 8px rgba(77, 163, 255, 0.6); filter: none;
+}
+[data-theme="console"] .term-frame { border-radius: 16px; background: rgba(4, 8, 20, 0.55) !important; border: 1px solid rgba(255, 255, 255, 0.08); }
+[data-theme="console"] .hub-tab.on, [data-theme="console"] .foot-btn[aria-pressed="true"] { border-radius: 99px; background: #fff; color: rgb(var(--tile-ink)); }
+[data-theme="console"] .badge { border-radius: 99px; background: rgb(61, 220, 151); color: #04160c; }
+/* teclas: botões de vidro; a apertada fica em foco */
+[data-theme="console"] .key {
+  border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.06);
+  font-weight: 600; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+[data-theme="console"] .key.down { background: #fff; color: rgb(var(--tile-ink)); box-shadow: var(--focus); }
+/* arquivos como blocos de app: um quadrado arredondado colorido por tipo, com o desenho em branco */
+[data-theme="console"] .file { border-radius: 16px; gap: 5px; }
+[data-theme="console"] .file::before { display: none; }
+[data-theme="console"] .file svg {
+  display: block; width: 32px; height: 32px; padding: 7px; flex-shrink: 0; box-sizing: border-box; border-radius: 10px;
+  fill: #fff; stroke: none; background: var(--tile, linear-gradient(135deg, #4da3ff, #2f6bdc));
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25); filter: none;
+}
+[data-theme="console"] .file svg .mk { fill: var(--tile-cut, #2f6bdc); }
+[data-theme="console"] .file svg .mk-s { fill: none; stroke: var(--tile-cut, #2f6bdc); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+[data-theme="console"] .file.up { --tile: linear-gradient(135deg, #5a6a92, #3a4668); }
+[data-theme="console"] .file[data-kind] { --tile: linear-gradient(135deg, #8a97b8, #5d6a8c); --tile-cut: #5d6a8c; }
+[data-theme="console"] .file[data-kind="code"] { --tile: linear-gradient(135deg, #3ddc97, #1f9e6c); --tile-cut: #1f9e6c; }
+[data-theme="console"] .file[data-kind="image"] { --tile: linear-gradient(135deg, #c2abff, #7c5ce0); --tile-cut: #7c5ce0; }
+[data-theme="console"] .file[data-kind="pdf"] { --tile: linear-gradient(135deg, #ff8fa0, #e0445e); --tile-cut: #e0445e; }
+[data-theme="console"] .file[data-kind="text"] { --tile: linear-gradient(135deg, #6fe4ec, #1f9fb0); --tile-cut: #1f9fb0; }
+[data-theme="console"] .file[data-kind="archive"] { --tile: linear-gradient(135deg, #ffd57a, #e09a1f); --tile-cut: #e09a1f; }
+[data-theme="console"] .file[data-kind="audio"], [data-theme="console"] .file[data-kind="video"] {
+  --tile: linear-gradient(135deg, #ff9ad5, #d0459a); --tile-cut: #d0459a;
+}
+/* no arquivo o anel fica por dentro: a lista rola e cortaria o anel de fora */
+[data-theme="console"] .file:hover, [data-theme="console"] .file:focus-visible {
+  background: rgba(255, 255, 255, 0.1); box-shadow: inset 0 0 0 3px #fff, inset 0 0 14px rgba(77, 163, 255, 0.6);
+}
+/* rodapé: dicas de botão de controle, uma letra num círculo antes de cada ação */
+[data-theme="console"] .foot-btn { border-radius: 99px; font-weight: 600; background: rgba(255, 255, 255, 0.08); border: none; }
+[data-theme="console"] .foot-btn:hover, [data-theme="console"] .np-ctl button:hover { box-shadow: var(--focus); }
+[data-theme="console"] :is(#shot-btn, #sound-btn, #music-btn, #theme-btn)::after {
+  display: inline-grid; place-items: center; width: 17px; height: 17px; margin-left: 7px; border-radius: 50%;
+  font-size: 10px; font-weight: 700; color: rgb(var(--tile-ink)); background: rgba(255, 255, 255, 0.85); vertical-align: 1px;
+}
+[data-theme="console"] :is(#shot-btn, #sound-btn, #music-btn, #theme-btn)[aria-pressed="true"]::after { color: #fff; background: rgb(var(--tile-ink)); }
+[data-theme="console"] #shot-btn::after { content: "X"; }
+[data-theme="console"] #sound-btn::after { content: "Y"; }
+[data-theme="console"] #music-btn::after { content: "B"; }
+[data-theme="console"] #theme-btn::after { content: "A"; }
+[data-theme="console"] .np-ctl button { border-radius: 50%; }
+/* disco do player: só a faixa de progresso e a capa, sem a régua do HUD */
+[data-theme="console"] .np-disco .g-tick, [data-theme="console"] .np-disco .fino, [data-theme="console"] .np-disco .tk { display: none; }
+[data-theme="console"] .np-disco .bloco { fill: rgba(255, 255, 255, 0.1); stroke: none; }
+[data-theme="console"] .np-disco .bloco.on { fill: rgb(var(--accent-rgb)); }
