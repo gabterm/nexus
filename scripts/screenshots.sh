@@ -40,6 +40,7 @@ shot toxico    nexus-toxico.png    "clear && cd ~/projects/nexus && $TREE"
 shot synthwave nexus-synthwave.png "clear && cd ~/projects/nexus && $FETCH"
 shot carmesim  nexus-carmesim.png  "clear && cd ~/projects/nexus && $BAT --paging=never README.md"
 shot imperial  nexus-imperial.png  "clear && cd ~/projects/nexus && $TREE"
+shot console   nexus-console.png   "clear && cd ~/projects/nexus && $FETCH"
 
 # Temas de modo texto (Retro, DOS, Blueprint, Blueprint Dark) e os Teletype (HUD no papel); Blueprint Dark, Kraft e
 # Carbon só entram nas faixas
@@ -63,4 +64,4 @@ echo "Pronto: $(ls "$OUT")"
 # Recortes de detalhe e faixa dos temas para o tour do README
 python3 scripts/details.py
 # capturas que só servem de origem para os recortes e a faixa: não vão para o repositório
-rm -f "$OUT"/nexus-{artico,toxico,imperial,planta-noturna,teletipo-kraft,teletipo-carbono,hub,viewer,player}.png
+rm -f "$OUT"/nexus-{artico,toxico,imperial,console,planta-noturna,teletipo-kraft,teletipo-carbono,hub,viewer,player}.png

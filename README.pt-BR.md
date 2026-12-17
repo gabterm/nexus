@@ -61,7 +61,7 @@ em segurança e desempenho.
 | **Hub de apps** | O centro abre apps em abas: **Terminal**, **Web**, **Git** (stage, diff, log, commit, pull, push) e **Docker** (uso, logs, iniciar/parar/reiniciar). |
 | **Mini navegador** | Em sandbox, sessão só em memória, modo escuro para qualquer site e bloqueador de anúncios e rastreadores embutido. |
 | **Música** | O site oficial do YouTube Music numa janela própria, com mini player (capa, linha do tempo, controles) e anúncios silenciados e pulados. |
-| **Visual** | 15 temas, abertura estilo CRT, sons de interface sintetizados, brilho, alertas que deixam os painéis vermelhos e respeito ao *reduzir movimento*. |
+| **Visual** | 16 temas, abertura estilo CRT, sons de interface sintetizados, brilho, alertas que deixam os painéis vermelhos e respeito ao *reduzir movimento*. |
 
 <details>
 <summary><b>Todos os detalhes</b></summary>
@@ -109,8 +109,8 @@ em segurança e desempenho.
 Escolha um no menu **Theme** (cada item tem uma amostra); a paleta do terminal acompanha.
 
 <p align="center">
-  <img src="docs/screenshots/themes.png" alt="Os oito temas de HUD: Tron, Cyberpunk, Âmbar, Ártico, Tóxico, Synthwave, Carmesim e Imperial"><br>
-  <sub><b>Temas de HUD</b>: Tron · Cyberpunk · Âmbar · Ártico · Tóxico · Synthwave · Carmesim · Imperial</sub>
+  <img src="docs/screenshots/themes.png" alt="Os nove temas de HUD: Tron, Cyberpunk, Âmbar, Ártico, Tóxico, Synthwave, Carmesim, Imperial e Console"><br>
+  <sub><b>Temas de HUD</b>: Tron · Cyberpunk · Âmbar · Ártico · Tóxico · Synthwave · Carmesim · Imperial · Console</sub>
 </p>
 
 <p align="center">
@@ -127,6 +127,7 @@ Escolha um no menu **Theme** (cada item tem uma amostra); a paleta do terminal a
 |---|---|
 | **Tron**, **Cyberpunk**, **Âmbar** | O visual de HUD: fios finos, fundo de pontos, aba do terminal em ângulo e teclas flutuantes, em cores suaves, de monitor. |
 | **Ártico**, **Tóxico**, **Synthwave**, **Carmesim**, **Imperial** | Temas de HUD em duas cores complementares (texto e HUD numa, núcleos e moldura na outra). |
+| **Console** | A tela inicial de um videogame: cartões de vidro sobre azul-noite, arquivos como blocos de app coloridos, relógio de hora e minuto, o núcleo do HUD reduzido a um anel de progresso, foco branco com anel e dicas de botão de controle no rodapé. |
 | **Retro** | Um CRT de fósforo âmbar que muda o estilo de tudo: molduras em linha de caixa, barras em texto (`[####....]`), etiquetas de arquivo (`<dir>`, `<md>`), botões entre colchetes, fonte VT323, brilho, varredura e moldura curva. |
 | **DOS** | Tela azul, janelas com moldura dupla e sombra e uma barra de atalhos clicável. |
 | **Blueprint**, **Blueprint Dark** | Grade de prancheta, ícones só no traço, barras hachuradas, cotas e carimbo da folha, em papel azul ou quase preto. |
@@ -371,7 +372,7 @@ src/
 - [x] Pacotes `.deb` e AppImage
 - [x] Janela do YouTube Music com mini player
 - [ ] Explorador de arquivos: barra de caminho, busca, lista, ordenação, ocultos, menu de contexto
-- [x] Seletor de temas, 15 temas, temas em arquivo e pywal
+- [x] Seletor de temas, 16 temas, temas em arquivo e pywal
 - [ ] Personalização: intensidade das cores, transparência dos painéis
 - [x] Interface em inglês
 - [ ] Outros layouts do teclado na tela (US, ISO)

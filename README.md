@@ -61,7 +61,7 @@ security and performance in mind.
 | **App hub** | The center hosts apps in tabs: **Terminal**, **Web**, **Git** (stage, diff, log, commit, pull, push) and **Docker** (stats, logs, start/stop/restart). |
 | **Mini browser** | Sandboxed, in-memory session, dark mode for every site and a built-in ad and tracker blocker. |
 | **Music** | The official YouTube Music site in its own window, with a mini player (cover, timeline, controls) and ads muted and skipped. |
-| **Look and feel** | 15 themes, a CRT-style opening, synthesized UI sounds, glow, alerts that turn panels red, and *reduce motion* respected everywhere. |
+| **Look and feel** | 16 themes, a CRT-style opening, synthesized UI sounds, glow, alerts that turn panels red, and *reduce motion* respected everywhere. |
 
 <details>
 <summary><b>All the details</b></summary>
@@ -110,8 +110,8 @@ security and performance in mind.
 Pick one from the **Theme** menu (each entry has a swatch); the terminal palette follows.
 
 <p align="center">
-  <img src="docs/screenshots/themes.png" alt="The eight HUD themes: Tron, Cyberpunk, Amber, Arctic, Toxic, Synthwave, Crimson and Imperial"><br>
-  <sub><b>HUD themes</b>: Tron · Cyberpunk · Amber · Arctic · Toxic · Synthwave · Crimson · Imperial</sub>
+  <img src="docs/screenshots/themes.png" alt="The nine HUD themes: Tron, Cyberpunk, Amber, Arctic, Toxic, Synthwave, Crimson, Imperial and Console"><br>
+  <sub><b>HUD themes</b>: Tron · Cyberpunk · Amber · Arctic · Toxic · Synthwave · Crimson · Imperial · Console</sub>
 </p>
 
 <p align="center">
@@ -128,6 +128,7 @@ Pick one from the **Theme** menu (each entry has a swatch); the terminal palette
 |---|---|
 | **Tron**, **Cyberpunk**, **Amber** | The HUD look: thin rules, a dot-grid backdrop, an angled terminal tab and floating keys, in muted, monitor-like colors. |
 | **Arctic**, **Toxic**, **Synthwave**, **Crimson**, **Imperial** | Two-tone HUD themes in complementary colors (text and HUD in one, cores and frame in the other). |
+| **Console** | A game-console home screen: glass cards on a night-blue glow, files as colored app tiles, an hour-and-minute clock, the HUD core reduced to a progress ring, a white focus ring and controller button hints in the footer. |
 | **Retro** | An amber-phosphor CRT that restyles everything: box-line frames, text bars (`[####....]`), file tags (`<dir>`, `<md>`), bracketed buttons, VT323 font, glow, scanlines and a curved bezel. |
 | **DOS** | Blue screen, double-line windows with drop shadows and a clickable shortcut bar. |
 | **Blueprint**, **Blueprint Dark** | A drafting grid, outline icons, hatched bars, dimension marks and a title block, on blue or near-black paper. |
@@ -371,7 +372,7 @@ src/
 - [x] `.deb` and AppImage packages
 - [x] YouTube Music window with a mini player
 - [ ] File explorer: path bar, search, list view, sorting, hidden files, right-click menu
-- [x] Theme picker, 15 themes, file themes and pywal
+- [x] Theme picker, 16 themes, file themes and pywal
 - [ ] Customization: color intensity, panel transparency
 - [x] English interface
 - [ ] More on-screen keyboard layouts (US, ISO)
